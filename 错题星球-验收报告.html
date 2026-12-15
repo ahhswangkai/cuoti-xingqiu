@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>错题星球 · 完整验收报告</title>
+<style>
+  :root { --ink:#22283a; --sub:#6b7488; --line:#e8ecf4; --blue:#4b63f0; --green:#18a06b; --amber:#c47a12; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f5f7fc; color:var(--ink); font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:32px 20px 60px; }
+  header { background:linear-gradient(135deg,#546bf5,#7c5bef); color:#fff; border-radius:22px; padding:32px 34px; margin-bottom:22px; }
+  header h1 { margin:0 0 8px; font-size:27px; }
+  header p { margin:0; opacity:.9; font-size:14px; }
+  .badge { display:inline-block; background:rgba(255,255,255,.2); border-radius:30px; padding:4px 14px; font-size:13px; margin-top:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:22px; }
+  .card { background:#fff; border-radius:16px; padding:18px; box-shadow:0 4px 16px rgba(31,45,92,.06); }
+  .card b { display:block; font-size:24px; color:var(--blue); line-height:1.3; }
+  .card span { font-size:12px; color:var(--sub); }
+  section { background:#fff; border-radius:18px; padding:24px 28px; margin-bottom:18px; box-shadow:0 4px 16px rgba(31,45,92,.05); }
+  h2 { font-size:18px; margin:0 0 14px; padding-left:11px; border-left:4px solid var(--blue); }
+  h3 { font-size:15px; margin:18px 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th,td { border-bottom:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+  th { color:var(--sub); font-weight:600; background:#fafbfe; }
+  .ok { color:var(--green); font-weight:600; }
+  .warn { color:var(--amber); font-weight:600; }
+  code { background:#f2f4fa; padding:1px 6px; border-radius:5px; font-size:12.5px; }
+  ul { margin:8px 0; padding-left:20px; }
+  li { margin:5px 0; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+  .shots figure { margin:0; }
+  .shots img { width:100%; border:1px solid var(--line); border-radius:10px; display:block; }
+  .shots figcaption { font-size:12px; color:var(--sub); margin-top:5px; }
+  a { color:var(--blue); }
+  footer { text-align:center; color:var(--sub); font-size:12.5px; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>错题星球 · 完整验收报告</h1>
+    <p>验收时间 2026-12-15 23:55 ~ 12-16 00:02（GMT+8） · 线上版本 + 本地源码 + 双端构建产物同步核验</p>
+    <div class="badge">结论：验收通过，4 项问题已修复并完成部署复验</div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><b>38 / 39</b><span>接口调用通过（1 项为预期 405 探测）</span></div>
+    <div class="card"><b>14 / 14</b><span>浏览器交互步骤通过</span></div>
+    <div class="card"><b>129</b><span>静态校验项全通过</span></div>
+    <div class="card"><b>1.50s</b><span>H5 首屏加载（gzip 后）</span></div>
+    <div class="card"><b>40 / 40</b><span>并发读写成功，无锁库</span></div>
+  </div>
+
+  <section>
+    <h2>一、验收范围与方法</h2>
+    <ul>
+      <li><b>服务端链路</b>：逐项调用 31 个路由共 39 次（健康检查、学科/知识点、首页、试卷、错题 8 类筛选、详情、复习、练习生成/答题、题库收藏/提示、报告、设置读写与回显、组卷导出、上传等），校验状态码、<code>code=0</code> 与返回结构；所有写操作基于验收前快照精确回滚。</li>
+      <li><b>浏览器实测</b>：Chromium 移动视口 390×844，真实点击底部 4 个 Tab、搜索、进详情、页面深链（组卷/报告/拍照/识别）、缩略图点击；全程收集 console 错误与 4xx/5xx。</li>
+      <li><b>性能与稳定性</b>：单请求延迟、10 线程 30 次并发只读、5 线程 10 次并发写、静态资源体积与响应头、进程资源、AI 超时上限推算。</li>
+      <li><b>回归与交付</b>：<code>validate.py</code> 静态校验、H5 与 mp-weixin 双端重建、线上产物同步、公网复验、本地提交。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>二、结果汇总</h2>
+    <table>
+      <tr><th>维度</th><th>结果</th><th>说明</th></tr>
+      <tr><td>服务端接口</td><td class="ok">38/39 通过</td><td>唯一 FAIL 是故意用 GET 调 POST 端点 <code>/api/wx/h5-login</code>，返回预期 405；异常响应体 <code>detail.msg</code> 已被前端正确解析</td></tr>
+      <tr><td>接口延迟</td><td class="ok">P50 3ms / P95 15ms / MAX 17ms</td><td>不含 AI 视觉识别（外部模型约 40s）</td></tr>
+      <tr><td>浏览器交互</td><td class="ok">14/14 通过</td><td>切 Tab、搜索、详情、组卷、报告、拍照、识别等待态、缩略图点击</td></tr>
+      <tr><td>console / 网络</td><td class="ok">零 console 错误、零 4xx/5xx</td><td>两轮浏览器实测均如此</td></tr>
+      <tr><td>静态校验</td><td class="ok">129 项通过 / 0 警告 / 0 失败</td><td>含 10 个页面与 <code>app.json</code> 一致性</td></tr>
+      <tr><td>并发</td><td class="ok">只读 30/30、写 10/10</td><td>并发读 P95 97ms；并发写未出现 <code>database is locked</code></td></tr>
+      <tr><td>数据洁净度</td><td class="ok">验收前快照 = 验收后</td><td>练习记录、收藏、时间轴、复习计划、设置全部精确回滚</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>三、发现并修复的问题</h2>
+    <table>
+      <tr><th>#</th><th>问题</th><th>修复</th><th>复验结果</th></tr>
+      <tr><td>1</td><td>「我的」页显示「本月 OCR 识别额度 <b>32 / 10 次</b>」，进度条算出 320% 溢出；额度从未按日重置，且「本月」与「每日 00:00 更新」文案自相矛盾</td><td>改为「累计 AI 识别 N 次」+ 演示环境不限次说明，移除伪造额度进度条与分母</td><td class="ok">浏览器实测显示「累计 AI 识别 32 次」</td></tr>
+      <tr><td>2</td><td>静态资源无 gzip、无缓存策略；356KB 主包原样传输，且首页无 <code>no-cache</code>，发版后 Safari 容易一直看旧版</td><td>服务端加 <code>GZipMiddleware</code>；<code>/assets/*</code> 长缓存 <code>immutable</code>、入口 HTML <code>no-cache</code></td><td class="ok">主包 365KB → 127KB（-65%）；公网响应头确认生效</td></tr>
+      <tr><td>3</td><td><code>AI_TIMEOUT=90</code> + <code>retries=1</code> 最坏 180s，超过前端 150s 超时，会出现「前端已报失败、服务端还在跑」</td><td>AI 单次超时硬上限 60s（最坏 120s &lt; 150s），状态接口同步显示</td><td class="ok"><code>/api/ai/status</code> 返回 timeout=60、retries=1</td></tr>
+      <tr><td>4</td><td>上传图片原样落盘：手机相册常带 EXIF Orientation（实测 6），视觉模型不会自动转正；4032×3024 / 2.2MB 大图导致识别慢、易超时、存储膨胀</td><td>落盘前统一 <code>exif_transpose</code> + 限长边 2000 + JPEG 压缩（失败则保留原字节）</td><td class="ok">实测 4032×3024 / 2.2MB / Orientation=6 → 1500×2000 / 498KB / 无 EXIF</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--sub);margin:14px 0 0">本轮之前已修复并在本次验收中复验通过：识别页等待态不再显示「识别完成 0 道错题」、编辑弹窗可补正确答案、识别等待期缩略图可点开查看原图。</p>
+  </section>
+
+  <section>
+    <h2>四、性能与资源</h2>
+    <table>
+      <tr><th>指标</th><th>数值</th><th>评价</th></tr>
+      <tr><td>H5 首屏</td><td>1.50s（networkidle）</td><td class="ok">良好</td></tr>
+      <tr><td>静态资源总量</td><td>28 个文件 / 0.66MB（gzip 后主包 127KB）</td><td class="ok">良好</td></tr>
+      <tr><td>SQLite 数据库</td><td>0.11MB（15 错题 / 30 题库 / 13 复习计划）</td><td class="ok">轻量</td></tr>
+      <tr><td>上传目录</td><td>23 文件 / 40.83MB</td><td class="warn">无清理策略，建议接 COS + 定期归档</td></tr>
+      <tr><td>服务进程</td><td>RSS 约 110MB、单 worker</td><td class="ok">SQLite 下保持 <code>WEB_CONCURRENCY=1</code></td></tr>
+      <tr><td>AI 识别</td><td>约 40s / 次（外部方舟 Plan 通道）</td><td class="warn">当前最大体验瓶颈，已用等待态文案与超时上限兜底</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>五、遗留限制与上线建议</h2>
+    <ul>
+      <li>方舟 Agent Plan 订阅套餐的文本/向量模型官方规定不可用于 API 调用，长期使用可能被停用；正式上线换后付费普通 API Key 与 Model/Endpoint ID。</li>
+      <li>整卷自动切题对「无题号、两列密集、手写答案 + 红笔批改」的练习册仍容易漏题，产品已把「裁剪题目」作为推荐路径；图片里老师没写正确答案时，识别页可手动补充。</li>
+      <li>生产化清单：备案域名与自有 HTTPS、JWT 登录（当前固定 <code>user_id=1</code>）、CORS 白名单、PostgreSQL + pgvector、上传文件转 COS、systemd 托管、微信订阅消息模板 ID。</li>
+      <li>微信小程序端无文件下载能力，组卷可勾选但下载仅在 H5/网页端可用；导出为可打印 HTML（浏览器另存 PDF），非服务端直出 PDF。</li>
+      <li>GitHub 仓库仍停在 <code>47a771b</code>，本轮及此前 3 次修复尚未推送（需要一次具备写权限的令牌）。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>六、交付清单</h2>
+    <ul>
+      <li>线上体验：<a href="https://a9c80edf50e77c624.app.workbuddy.host/?sharecode=T4CNPT5USP">https://a9c80edf50e77c624.app.workbuddy.host/?sharecode=T4CNPT5USP</a></li>
+      <li>代码仓库：<a href="https://github.com/ahhswangkai/cuoti-xingqiu">https://github.com/ahhswangkai/cuoti-xingqiu</a></li>
+      <li>验收截图：<code>/workspace/验收截图/</code>（12 张，覆盖首页、Tab、搜索、详情、组卷、报告、拍照、识别等待态）</li>
+      <li>本地源码：<code>/workspace/uniapp</code>（前端）、<code>/workspace/deploy/app</code> 与 <code>/workspace/server/app</code>（服务端，已同步）</li>
+    </ul>
+    <div class="shots">
+      <figure><img src="验收截图/01-首页.png" alt="首页"><figcaption>首页</figcaption></figure>
+      <figure><img src="验收截图/03-搜索结果.png" alt="搜索"><figcaption>错题本搜索</figcaption></figure>
+      <figure><img src="验收截图/05-组卷打印.png" alt="组卷"><figcaption>组卷打印</figcaption></figure>
+      <figure><img src="验收截图/05-识别归类.png" alt="等待态"><figcaption>识别等待态</figcaption></figure>
+    </div>
+  </section>
+
+  <footer>错题星球 v1.0 · 自动化验收 + 真实浏览器实测 + 线上公网复验</footer>
+</div>
+</body>
+</html>

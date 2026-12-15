@@ -17,6 +17,7 @@ from typing import Optional, List
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
@@ -46,6 +47,21 @@ _OCR_TAGS = {}
 app = FastAPI(title="错题星球 · 服务端 API", version="1.0.0",
               description="拍照录入 → AI 归类 → 错题本 → 复习计划 → 举一反三题库 → 学情报告")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+# 静态主包 356KB 未压缩，开启 gzip 后首屏传输量降到约 1/3
+app.add_middleware(GZipMiddleware, minimum_size=1024)
+
+
+@app.middleware("http")
+async def _static_cache_headers(request, call_next):
+    """带内容 hash 的 assets 可长缓存；入口 HTML 必须 no-cache，否则发版后用户看不到新版。"""
+    resp = await call_next(request)
+    path = request.url.path
+    if "Cache-Control" not in resp.headers:
+        if path.startswith("/assets/"):
+            resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        elif path == "/" or path.endswith("/index.html"):
+            resp.headers["Cache-Control"] = "no-cache"
+    return resp
 
 
 @app.on_event("startup")
@@ -917,6 +933,23 @@ def upload_image(req: UploadImageReq):
     name = re.sub(r"[^a-zA-Z0-9_.-]", "_", req.name or "paper.jpg")
     # 多页并发上传时毫秒时间戳会撞车 → 加随机后缀，避免第 2 页覆盖第 1 页
     name = f"{int(time.time() * 1000)}_{secrets.token_hex(4)}_{name}"
+    # 手机相册常带 EXIF Orientation（如 6），视觉模型不会自动旋转，
+    # 直接发原字节会造成版面理解偏差；4032×3024 大图还会让识别变成 60s+。
+    # 落盘前统一转正 + 限长边 2000 + JPEG 压缩，兼顾识别准确率、延迟与存储。
+    try:
+        import io
+        from PIL import Image, ImageOps
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(blob))).convert("RGB")
+        if max(im.size) > 2000:
+            im.thumbnail((2000, 2000), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=88, optimize=True)
+        out = buf.getvalue()
+        if out and len(out) < len(blob) * 1.1:
+            blob = out
+            name = os.path.splitext(name)[0] + ".jpg"
+    except Exception:
+        pass  # 非图片或处理失败时保留原字节，不影响原有流程
     with open(os.path.join(UPLOAD_DIR, name), "wb") as f:
         f.write(blob)
     public = os.getenv("PUBLIC_BASE_URL", "").rstrip("/")

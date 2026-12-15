@@ -43,7 +43,7 @@ def snapshot() -> dict:
         "vision_model": os.getenv("AI_VISION_MODEL", ""),
         "text_model": os.getenv("AI_TEXT_MODEL", "") or os.getenv("AI_VISION_MODEL", ""),
         "embed_model": os.getenv("AI_EMBED_MODEL", ""),
-        "timeout": int(os.getenv("AI_TIMEOUT", "40")),
+        "timeout": min(60, max(10, int(os.getenv("AI_TIMEOUT", "40")))),
         "retries": int(os.getenv("AI_MAX_RETRIES", "1")),
     }
 
@@ -51,7 +51,9 @@ def snapshot() -> dict:
 def _post(path: str, payload: dict) -> dict:
     base = os.getenv("AI_BASE_URL", "").rstrip("/")
     key = os.getenv("AI_API_KEY", "")
-    timeout = int(os.getenv("AI_TIMEOUT", "40"))
+    # 硬上限 60s：retries=1 时最坏 120s，仍小于前端 REQUEST_TIMEOUT(150s)，
+    # 避免「前端已提示识别失败、服务端还在跑」的状态不一致。
+    timeout = min(60, max(10, int(os.getenv("AI_TIMEOUT", "40"))))
     retries = max(0, int(os.getenv("AI_MAX_RETRIES", "1")))
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     last = AIError("未知错误")

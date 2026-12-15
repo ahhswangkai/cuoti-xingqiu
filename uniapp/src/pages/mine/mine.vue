@@ -19,11 +19,10 @@
   
     <view class="card">
       <view class="row between">
-        <text class="small bold">本月 OCR 识别额度</text>
-        <text class="small" style="color:#4B63F0">{{me.quota_used || 0}} / {{me.daily_quota || 10}} 次</text>
+        <text class="small bold">累计 AI 识别</text>
+        <text class="small" style="color:#4B63F0">{{me.quota_used || 0}} 次</text>
       </view>
-      <view class="pbar" style="margin-top:12rpx"><view class="fill" :style="'width:' + (quotaPct || 0) + '%;background:linear-gradient(90deg,#546BF5,#8A5CF5)'"></view></view>
-      <view class="tiny muted" style="margin-top:12rpx">每日 00:00 更新免费 10 次，会员不限次</view>
+      <view class="tiny muted" style="margin-top:12rpx">当前演示环境不限次；正式上线可在此配置每日额度与会员权益</view>
     </view>
   
     <view class="mode-card" @click="showDeploy">
@@ -126,7 +125,7 @@ export default createPage({
   load: function () {
     const that = this;
     api.get('/me', { user_id: 1 }).then(function (d) {
-      that.setData({ me: d, quotaPct: Math.round((d.quota_used || 0) / (d.daily_quota || 10) * 100) });
+      that.setData({ me: d });
     }).catch(function () {});
     // 已保存的设置回显到列表，刷新后不丢失
     api.get('/me/settings', { user_id: 1 }).then(function (s) {
