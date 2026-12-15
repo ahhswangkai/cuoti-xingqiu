@@ -1,1 +1,1 @@
-"use strict";const t={API_BASE_URL:"http://127.0.0.1:8000"};exports.config=t;
+"use strict";const t={API_BASE_URL:"http://127.0.0.1:8000",REQUEST_TIMEOUT:15e4};exports.config=t;

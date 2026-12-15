@@ -77,7 +77,10 @@
       <view v-for="(opt, index) in sheetOptions" :key="opt" :class="['sheet-opt', (editText === opt ? 'on' : '')]" @click="onOptionTap" :data-value="opt">{{opt}}</view>
     </template>
     <template v-else>
+      <view class="sheet-label">题干</view>
       <textarea class="edit-area" :value="editText" @input="onEditInput" maxlength="500" auto-height=""></textarea>
+      <view class="sheet-label">正确答案（红笔未写答案时在这里补）</view>
+      <textarea class="edit-area edit-area-sm" :value="editAnswer" @input="onEditAnswer" maxlength="200" auto-height="" placeholder="例如 0.46 / ≈0.5"></textarea>
       <view class="btn" style="margin-top:24rpx" @click="confirmEdit">保存并重新归类</view>
     </template>
     <view class="btn gray" style="margin-top:20rpx" @click="closeSheet">取消</view>
@@ -140,6 +143,7 @@ export default createPage({
     sheetOptions: [],
     activeOcrId: 0,
     editText: '',
+    editAnswer: '',
   },
 
   onLoad: function (options) {
@@ -195,7 +199,7 @@ export default createPage({
     } else if (type === 'stem') {
       this.setData({ sheetShow: true, sheetType: type, activeOcrId: id,
                      sheetTitle: '编辑题干 / 补正确答案', sheetOptions: [],
-                     editText: card.stem || '' });
+                     editText: card.stem || '', editAnswer: card.right_answer || '' });
     } else {
       this.reshoot(e);
     }
@@ -260,16 +264,29 @@ export default createPage({
     this.setData({ editText: v });
   },
 
+  onEditAnswer: function (e) {
+    const v = (e && e.detail && e.detail.value !== undefined) ? e.detail.value
+            : (e && e.target && e.target.value !== undefined) ? e.target.value : '';
+    this.setData({ editAnswer: v });
+  },
+
   confirmEdit: function () {
     const id = this.activeOcrId;
     const text = this.editText;
+    const answer = this.editAnswer || '';
     const that = this;
-    api.patch('/ocr-questions/' + id, { stem: text }).then(function () {}).catch(function () {});
+    // 服务端 patch 同时支持 stem / right_answer，保存后会重新归类
+    api.patch('/ocr-questions/' + id, { stem: text, right_answer: answer })
+      .then(function () {}).catch(function () {});
     const cards = this.cards.map(function (c) {
-      return c.ocr_id === id ? Object.assign({}, c, { stem: text }) : c;
+      if (c.ocr_id !== id) return c;
+      const nc = Object.assign({}, c, { stem: text, right_answer: answer });
+      // 补齐正确答案后去掉「缺正确答案」黄条，置信度仍偏低时保留
+      if (answer.trim() && c.confidence >= 0.70) nc.needs_review = false;
+      return nc;
     });
     that.setData({ cards: cards, sheetShow: false });
-    util.toast('题干已修正并重新归类');
+    util.toast(answer.trim() ? '题干与正确答案已保存，已重新归类' : '题干已修正并重新归类');
   },
 
   confirmIn: function () {
@@ -348,4 +365,6 @@ export default createPage({
 .qf-b { font-size: 21rpx; color: #8A93A6; display: flex; align-items: center; gap: 6rpx; }
 .edit-area { width: 100%; min-height: 180rpx; background: #F7F8FC; border-radius: 18rpx;
              padding: 20rpx; font-size: 24rpx; line-height: 1.6; box-sizing: border-box; }
+.edit-area-sm { min-height: 96rpx; margin-bottom: 8rpx; }
+.sheet-label { font-size: 22rpx; font-weight: 700; color: #39415A; margin: 16rpx 0 8rpx; }
 </style>
