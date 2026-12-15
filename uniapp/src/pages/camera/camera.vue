@@ -720,15 +720,21 @@ export default {
             image_urls: urls,
             selections: prep.selections,
             crop_only: prep.cropOnly,
+          }).then(function (p) {
+            // 把首图地址带到识别页，AI 等待期间也能点开看原图
+            return { paperId: p.paper_id, urls: urls, cropOnly: prep.cropOnly };
           });
         });
-      }).then(function (p) {
+      }).then(function (res) {
         uni.hideLoading();
         self.uploading = false;
         pages.forEach(revokePreview);
         self.pending = [];
         self.activeBoxIds = [];
-        uni.navigateTo({ url: '/pages/recognize/recognize?paperId=' + p.paper_id });
+        const first = (res.urls || [])[0] || '';
+        uni.navigateTo({ url: '/pages/recognize/recognize?paperId=' + res.paperId
+          + (first ? '&img=' + encodeURIComponent(first) : '')
+          + (res.cropOnly ? '&crop=1' : '') });
       }).catch(function (e) {
         uni.hideLoading();
         self.uploading = false;

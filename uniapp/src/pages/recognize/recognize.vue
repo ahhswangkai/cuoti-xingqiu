@@ -14,7 +14,7 @@
       <view v-else class="ph"><view class="ic ic-image"></view></view>
       <view class="grow">
         <view class="small bold">{{paperName}}.jpg</view>
-        <view class="tiny muted">{{cropOnly ? '只上传了 ' + (selectionBoxCount || cards.length) + ' 张裁剪图 · 无整卷原图' : (pageCount > 1 ? '共 ' + pageCount + ' 页 · ' : '') + '整卷原图已保留 · 点击逐页查看'}}</view>
+        <view class="tiny muted">{{loading ? '已上传图片 · 点击可查看' : (cropOnly ? '只上传了 ' + (selectionBoxCount || cards.length) + ' 张裁剪图 · 无整卷原图' : (pageCount > 1 ? '共 ' + pageCount + ' 页 · ' : '') + '整卷原图已保留 · 点击逐页查看')}}</view>
       </view>
       <view class="ic ic-right ic-sm"></view>
     </view>
@@ -151,7 +151,15 @@ export default createPage({
   },
 
   onLoad: function (options) {
-    this.setData({ paperId: Number(options.paperId || 2) });
+    // 上传页把首图地址带过来，AI 等待期间缩略图就能显示真图并可点开
+    let img = options.img || '';
+    try { img = img ? decodeURIComponent(img) : ''; } catch (e) { img = ''; }
+    this.setData({
+      paperId: Number(options.paperId || 2),
+      paperImage: img ? fileUrl(img) : '',
+      paperUrls: img ? [fileUrl(img)] : [],
+      cropOnly: options.crop === '1',
+    });
     this.recognize();
   },
 
@@ -214,7 +222,11 @@ export default createPage({
   previewPaper: function () {
     const urls = this.paperUrls && this.paperUrls.length
       ? this.paperUrls : (this.paperImage ? [this.paperImage] : []);
-    if (urls.length) uni.previewImage({ urls: urls, current: urls[0] });
+    if (!urls.length) { util.toast('图片地址尚未就绪，请稍候或重新上传'); return; }
+    uni.previewImage({
+      urls: urls, current: urls[0],
+      fail: function () { util.toast('图片预览失败，请检查网络后重试'); },
+    });
   },
 
   goCamera: function () { uni.reLaunch({ url: '/pages/camera/camera' }); },
