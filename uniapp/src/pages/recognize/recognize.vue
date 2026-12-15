@@ -1,11 +1,11 @@
 <template>
 <view class="uni-root">
   <view class="page-wrap has-floatbar">
-    <view class="ocr-head">
-      <view class="ic ic-check-on"></view>
+    <view :class="['ocr-head', (loading ? 'pending' : '')]">
+      <view :class="['ic', (loading ? 'ic-sparkle-on' : 'ic-check-on')]"></view>
       <view class="grow">
-        <view class="t">识别完成，共切分出 {{cards.length}} 道错题</view>
-        <view class="s">{{elapsed}} · {{cropOnly ? '按裁剪图录入 ' + selectionCount + ' 道题' : (selectionMode ? '按圈选录入 ' + selectionCount + ' 道题' : '已过滤手写笔迹')}}{{crossPageCount && !cropOnly ? ' · 含 ' + crossPageCount + ' 道跨页题' : ''}}，请核对后入库</view>
+        <view class="t">{{loading ? 'AI 正在识别，请稍候' : '识别完成，共切分出 ' + cards.length + ' 道错题'}}</view>
+        <view class="s">{{loading ? '视觉切题 + 归类打标，通常需 30~60 秒，请勿关闭页面' : (elapsed + ' · ' + (cropOnly ? '按裁剪图录入 ' + selectionCount + ' 道题' : (selectionMode ? '按圈选录入 ' + selectionCount + ' 道题' : '已过滤手写笔迹')) + (crossPageCount && !cropOnly ? ' · 含 ' + crossPageCount + ' 道跨页题' : '') + '，请核对后入库')}}</view>
       </view>
     </view>
   
@@ -19,7 +19,11 @@
       <view class="ic ic-right ic-sm"></view>
     </view>
   
-    <view v-if="loading" class="loading">AI 正在切题与归类…</view>
+    <view v-if="loading" class="loading">
+      <view class="loading-dot"></view>
+      <view>AI 正在切题与归类…</view>
+      <view class="loading-sub">完成后这里会列出待确认的题目卡片，现在还没有结果</view>
+    </view>
 
     <view v-if="!loading && cards.length === 0" class="empty-tip">
       <view class="ic ic-image"></view>
@@ -325,6 +329,14 @@ export default createPage({
             border: 2rpx solid #D6F1E5; border-radius: 22rpx; padding: 18rpx 22rpx; margin-bottom: 24rpx; }
 .ocr-head .t { font-size: 24rpx; font-weight: 600; color: #18805B; }
 .ocr-head .s { font-size: 21rpx; color: #5FA88B; }
+.ocr-head.pending { background: #F0F3FF; border-color: #DDE4FF; }
+.ocr-head.pending .t { color: #3C50C8; }
+.ocr-head.pending .s { color: #7B88C9; }
+.loading { text-align: center; padding: 80rpx 24rpx; font-size: 26rpx; color: #4B63F0; font-weight: 600; }
+.loading-dot { width: 32rpx; height: 32rpx; border-radius: 50%; margin: 0 auto 24rpx;
+                border: 5rpx solid #DDE4FF; border-top-color: #4B63F0; animation: ocrspin .9s linear infinite; }
+.loading-sub { font-size: 21rpx; color: #8A93A6; font-weight: 400; margin-top: 14rpx; line-height: 1.6; }
+@keyframes ocrspin { to { transform: rotate(360deg); } }
 .paper-thumb { display: flex; gap: 18rpx; align-items: center; background: #fff;
                border-radius: 24rpx; padding: 16rpx; margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); }
 .paper-thumb .ph { width: 88rpx; height: 112rpx; background: #F2F3F7; border-radius: 10rpx;
