@@ -1,0 +1,69 @@
+<view class="page-wrap">
+  <view class="searchbar">
+    <view class="ic ic-search"></view>
+    <input placeholder="搜索题目、知识点或试卷名" value="{{keyword}}"
+           bindinput="onSearch" bindconfirm="doSearch" confirm-type="search" />
+    <view class="sbtn" bindtap="doSearch">搜索</view>
+  </view>
+
+  <scroll-view scroll-x class="chip-row">
+    <block wx:for="{{subjectChips}}" wx:key="id">
+      <view class="chip {{subjectIndex === index ? 'on' : ''}}" bindtap="onSubject" data-idx="{{index}}">{{item.name}}</view>
+    </block>
+  </scroll-view>
+
+  <view class="stat-strip">
+    <view class="s"><view class="v">{{countTotal || 0}}</view><view class="l">全部错题</view></view>
+    <view class="s"><view class="v" style="color:#F5524C">{{counts['未掌握'] || 0}}</view><view class="l">未掌握</view></view>
+    <view class="s"><view class="v" style="color:#F5A623">{{counts['巩固中'] || 0}}</view><view class="l">巩固中</view></view>
+    <view class="s"><view class="v" style="color:#22B07D">{{counts['已掌握'] || 0}}</view><view class="l">已掌握</view></view>
+  </view>
+
+  <scroll-view scroll-x class="chip-row" style="margin-bottom:20rpx">
+    <block wx:for="{{statusChips}}" wx:key="*this">
+      <view class="chip {{statusIndex === index ? 'soft' : ''}}" bindtap="onStatus" data-idx="{{index}}">{{item}}</view>
+    </block>
+  </scroll-view>
+
+  <view class="filter-row">
+    <view class="f" bindtap="openFilter" data-type="kp">{{filterLabels.kp}} <view class="ic ic-right ic-sm"></view></view>
+    <view class="f" bindtap="openFilter" data-type="cause">{{filterLabels.cause}} <view class="ic ic-right ic-sm"></view></view>
+    <view class="f" bindtap="openFilter" data-type="source">{{filterLabels.source}} <view class="ic ic-right ic-sm"></view></view>
+    <view class="f" bindtap="openFilter" data-type="sort">{{filterLabels.sort}} <view class="ic ic-right ic-sm"></view></view>
+  </view>
+
+  <view class="result-line">共 {{total}} 条结果</view>
+
+  <view class="mcard" wx:for="{{items}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="strip" style="background:{{item.strip}}"></view>
+    <view class="grow">
+      <view class="row between" style="margin-bottom:10rpx">
+        <text class="tiny muted">{{item.subject}} · 第{{item.q_no}}题</text>
+        <text class="tag {{item.masteryTag}}">{{item.mastery}}</text>
+      </view>
+      <view class="stem ell2">{{item.short}}</view>
+      <view class="tagline">
+        <text class="tag blue" wx:for="{{item.kpNames}}" wx:for-item="kn" wx:key="*this">{{kn}}</text>
+        <text class="tag red">{{item.cause}}</text>
+        <text class="tag gray">{{item.stars}}</text>
+      </view>
+      <view class="meta">
+        <text>{{item.date}} 录入 · 错 {{item.error_count}} 次</text>
+        <text>下次 {{item.nextText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && items.length === 0}}" class="empty">没有符合条件的错题，换个筛选试试</view>
+  <view class="btn ghost" style="margin-top:16rpx" bindtap="goCamera"><view class="ic ic-plus-on ic-sm"></view>继续录入错题</view>
+  <view class="safe-tip">下拉可刷新 · 数据由 /api/mistakes 提供</view>
+</view>
+
+<view wx:if="{{sheetShow}}" class="sheet-mask" bindtap="closeSheet"></view>
+<view wx:if="{{sheetShow}}" class="sheet">
+  <view class="sheet-title">{{sheetTitle}}</view>
+  <view class="sheet-sub">选择后自动刷新错题列表</view>
+  <view class="sheet-opt" wx:for="{{sheetOptions}}" wx:key="*this"
+        bindtap="onFilterOption" data-value="{{item}}">{{item}}</view>
+  <view class="btn gray" style="margin-top:20rpx" bindtap="closeSheet">取消</view>
+</view>

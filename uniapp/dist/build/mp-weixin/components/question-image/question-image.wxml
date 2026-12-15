@@ -1,0 +1,1 @@
+<view wx:if="{{a}}" class="qimg-wrap"><view class="qimg-head"><text class="{{['qimg-flag', c]}}">{{b}}</text><text wx:if="{{d}}" class="qimg-link" catchtap="{{f}}">{{e}}</text></view><image class="qimg" src="{{g}}" mode="widthFix" catchtap="{{h}}"/><view wx:if="{{i}}" class="{{['qimg-tip', k]}}">{{j}}</view></view>

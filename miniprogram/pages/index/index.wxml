@@ -1,0 +1,70 @@
+<view class="page-wrap">
+  <view class="greet">
+    <view class="h1">{{greeting}}</view>
+    <view class="h2">距离期末考还有 {{daysLeft}} 天，今天也要加油呀</view>
+  </view>
+
+  <view class="hero">
+    <view class="hero-l">
+      <view class="t">今日复习任务</view>
+      <view class="n">{{today.pending_count || 0}}<text class="unit"> 题待攻克</text></view>
+      <view class="pbar hero-bar"><view class="fill" style="width:{{today.pct || 0}}%;background:#fff"></view></view>
+      <view class="f">已完成 {{today.completed_today || 0}} / {{today.total_planned || 0}} · 连续打卡 7 天</view>
+    </view>
+    <view class="ring">
+      <view class="ring-num">{{today.pct || 0}}%</view>
+      <view class="ring-cap">完成度</view>
+    </view>
+  </view>
+
+  <view class="quick">
+    <view class="q" bindtap="goCamera"><view class="qi" style="background:#FFF0E6"><view class="ic ic-camera-on"></view></view><text>拍照录题</text></view>
+    <view class="q" bindtap="goPractice"><view class="qi" style="background:#EEF1FF"><view class="ic ic-refresh-on"></view></view><text>错题再练</text></view>
+    <view class="q" bindtap="goPractice"><view class="qi" style="background:#F2EEFF"><view class="ic ic-target-on"></view></view><text>专项突破</text></view>
+    <view class="q" bindtap="goMine"><view class="qi" style="background:#EAF8F2"><view class="ic ic-print-on"></view></view><text>导出打印</text></view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <view class="card-title"><view class="bar"></view>薄弱知识点</view>
+      <view class="card-more" bindtap="goReport">近 30 天 <view class="ic ic-right ic-sm"></view></view>
+    </view>
+    <view class="weak-row" wx:for="{{weak}}" wx:key="kp_id">
+      <text class="wk">{{item.name}}</text>
+      <view class="pbar"><view class="fill" style="width:{{item.pct}}%;background:{{item.color}}"></view></view>
+      <text class="pct" style="color:{{item.color}}">{{item.pct}}%</text>
+    </view>
+    <view class="tip">建议：优先攻克「{{weak[0].name}}」，已为你生成 5 道变式题</view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <view class="card-title"><view class="bar"></view>最近录入</view>
+      <view class="card-more" bindtap="goMistakes">查看全部 <view class="ic ic-right ic-sm"></view></view>
+    </view>
+    <view class="mini" wx:for="{{recent}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="mm-strip" style="background:{{item.strip}}"></view>
+      <view class="grow">
+        <view class="small ell2">{{item.short}}</view>
+        <view class="tiny muted mt4">{{item.subject}} · {{item.cause}} · {{item.date}}</view>
+      </view>
+      <view class="ic ic-right ic-sm"></view>
+    </view>
+  </view>
+
+  <view class="card" bindtap="goReport">
+    <view class="card-head">
+      <view class="card-title"><view class="bar"></view>本周学情</view>
+      <view class="card-more">完整报告 <view class="ic ic-right ic-sm"></view></view>
+    </view>
+    <view class="wk-stat">
+      <view><view class="v" style="color:#4B63F0">{{week.practiced || 0}}</view><view class="l">练习题</view></view>
+      <view><view class="v" style="color:#22B07D">{{week.accuracyText || '0%'}}</view><view class="l">正确率</view></view>
+      <view><view class="v" style="color:#FF8A3D">9</view><view class="l">新错题</view></view>
+      <view><view class="v">7</view><view class="l">打卡天数</view></view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+  <view class="safe-tip">错题星球 v1.0 · 数据由服务端 /api/home 提供</view>
+</view>

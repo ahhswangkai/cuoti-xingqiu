@@ -1,0 +1,14 @@
+<view class="tabbar">
+  <block wx:for="{{list}}" wx:key="path">
+    <view class="tab {{selected === index ? 'on' : ''}}"
+          bindtap="onTap" data-path="{{item.path}}" data-idx="{{index}}">
+      <view class="ic {{selected === index ? item.iconOn : item.iconOff}}"></view>
+      <text>{{item.text}}</text>
+    </view>
+    <view wx:if="{{index === 1}}" class="tab mid"></view>
+  </block>
+  <view class="fab" bindtap="goCamera">
+    <view class="ic ic-camera-white ic-lg"></view>
+  </view>
+  <view class="fab-label">拍照录题</view>
+</view>

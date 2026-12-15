@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "错题星球",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "tab-bar": "../../components/tab-bar/tab-bar"
+  }
+}

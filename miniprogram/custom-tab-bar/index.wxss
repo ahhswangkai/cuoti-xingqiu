@@ -1,0 +1,19 @@
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 112rpx;
+  background: #fff; border-top: 2rpx solid #EFF1F6;
+  display: flex; align-items: flex-start; padding-top: 12rpx;
+  padding-bottom: env(safe-area-inset-bottom); z-index: 30;
+}
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center;
+       gap: 4rpx; font-size: 20rpx; color: #9AA3B5; padding-top: 6rpx; }
+.tab.on { color: #4B63F0; font-weight: 600; }
+.tab .ic { width: 42rpx; height: 42rpx; flex-basis: 42rpx; }
+.tab.mid { pointer-events: none; }
+.fab { position: absolute; left: 50%; top: -44rpx; transform: translateX(-50%);
+       width: 112rpx; height: 112rpx; border-radius: 50%;
+       background: linear-gradient(135deg, #FF9A4D, #FF6B3D);
+       border: 8rpx solid #fff; box-shadow: 0 10rpx 28rpx rgba(255,120,60,.4);
+       display: flex; align-items: center; justify-content: center; z-index: 32; }
+.fab .ic { width: 50rpx; height: 50rpx; flex-basis: 50rpx; }
+.fab-label { position: absolute; left: 50%; top: 76rpx; transform: translateX(-50%);
+             font-size: 20rpx; color: #9AA3B5; white-space: nowrap; z-index: 31; }

@@ -1,0 +1,71 @@
+<view class="page-wrap has-floatbar">
+  <view class="ocr-head">
+    <view class="ic ic-check-on"></view>
+    <view class="grow">
+      <view class="t">识别完成，共切分出 {{cards.length}} 道错题</view>
+      <view class="s">耗时 2.4s · 已过滤手写笔迹，请核对后入库</view>
+    </view>
+  </view>
+
+  <view class="paper-thumb">
+    <view class="ph"><view class="ic ic-image"></view></view>
+    <view class="grow">
+      <view class="small bold">{{paperName}}.jpg</view>
+      <view class="tiny muted">原图已保存 · 可回到相机重新框选</view>
+    </view>
+    <view class="ic ic-right ic-sm"></view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">AI 正在切题与归类…</view>
+
+  <view class="qcard {{item.selected ? 'sel' : ''}} {{item.needs_review ? 'warn' : ''}}"
+        wx:for="{{cards}}" wx:key="ocr_id">
+    <view class="qh" bindtap="toggleCard" data-id="{{item.ocr_id}}">
+      <view class="qno">
+        <view class="qcheck {{item.selected ? 'on' : ''}}"><view wx:if="{{item.selected}}" class="ic ic-check-on ic-sm"></view></view>
+        <text>第 {{item.q_no}} 题</text>
+      </view>
+      <text class="tag {{item.levelTag}}">置信度 {{item.confidence}}</text>
+    </view>
+
+    <view class="qstem">{{item.stem}}</view>
+    <view class="qans">
+      <view class="ab wrong"><view class="lab">我的答案</view>{{item.my_answer || '未作答'}}</view>
+      <view class="ab right"><view class="lab">正确答案</view>{{item.right_answer || '待补充'}}</view>
+    </view>
+
+    <view class="ai-line"><view class="ic ic-sparkle-on ic-sm"></view>AI 自动归类（可修改）</view>
+    <view class="tagline">
+      <block wx:for="{{item.tagList}}" wx:for-item="tg" wx:key="text">
+        <text class="tag {{tg.cls}}">{{tg.text}}</text>
+      </block>
+    </view>
+    <view wx:if="{{item.needs_review}}" class="warn-tip">置信度偏低或缺正确答案，建议核对后勾选</view>
+
+    <view class="qfoot">
+      <view class="qf-b" bindtap="openSheet" data-type="tag" data-id="{{item.ocr_id}}"><view class="ic ic-edit ic-sm"></view>改标签</view>
+      <view class="qf-b" bindtap="openSheet" data-type="stem" data-id="{{item.ocr_id}}"><view class="ic ic-edit ic-sm"></view>编辑题干</view>
+      <view class="qf-b" bindtap="openSheet" data-type="image" data-id="{{item.ocr_id}}"><view class="ic ic-camera-on ic-sm"></view>补拍图形</view>
+    </view>
+  </view>
+</view>
+
+<view class="floatbar">
+  <view class="small muted" style="white-space:nowrap">已选 <text style="color:#4B63F0;font-weight:700">{{selectedCount}}</text> 题</view>
+  <view class="btn" bindtap="confirmIn"><view class="ic ic-check-on ic-sm"></view>确认入库</view>
+</view>
+
+<view wx:if="{{sheetShow}}" class="sheet-mask" bindtap="closeSheet"></view>
+<view wx:if="{{sheetShow}}" class="sheet">
+  <view class="sheet-title">{{sheetTitle}}</view>
+  <view class="sheet-sub">{{sheetType === 'tag' ? '标签会影响后续推题与复习计划' : 'OCR 有误可手动修正'}}</view>
+  <block wx:if="{{sheetType === 'tag'}}">
+    <view class="sheet-opt {{editText === opt ? 'on' : ''}}" wx:for="{{sheetOptions}}" wx:for-item="opt"
+          wx:key="*this" bindtap="onOptionTap" data-value="{{opt}}">{{opt}}</view>
+  </block>
+  <block wx:else>
+    <textarea class="edit-area" value="{{editText}}" bindinput="onEditInput" maxlength="500" auto-height></textarea>
+    <view class="btn" style="margin-top:24rpx" bindtap="confirmEdit">保存并重新归类</view>
+  </block>
+  <view class="btn gray" style="margin-top:20rpx" bindtap="closeSheet">取消</view>
+</view>

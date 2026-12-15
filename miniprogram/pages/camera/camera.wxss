@@ -1,0 +1,50 @@
+.cam-page { position: relative; width: 100%; min-height: 100vh; background: #0E1016; color: #fff;
+            display: flex; flex-direction: column; }
+.cam-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.cam-placeholder { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+                   background: linear-gradient(160deg, #1B2030, #0E1016);
+                   display: flex; flex-direction: column; align-items: center; justify-content: center;
+                   gap: 20rpx; color: rgba(255,255,255,.5); font-size: 22rpx; text-align: center; padding: 0 80rpx; }
+.cam-placeholder .ic { opacity: .5; }
+
+.cam-top { height: 96rpx; display: flex; align-items: center; justify-content: space-between;
+           padding: 0 32rpx; position: relative; z-index: 2; }
+.ct-l { display: flex; align-items: center; gap: 10rpx; min-width: 140rpx; }
+.ct-txt { font-size: 21rpx; opacity: .8; }
+.ct-title { font-size: 26rpx; font-weight: 600; }
+.cam-tip { text-align: center; color: rgba(255,255,255,.7); font-size: 22rpx; position: relative; z-index: 2; }
+
+.cam-frame { position: relative; margin: 32rpx 40rpx; height: 700rpx; border-radius: 16rpx; z-index: 2; }
+.corner { position: absolute; width: 52rpx; height: 52rpx; border: 5rpx solid #FFD08A; }
+.c1 { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 12rpx 0 0 0; }
+.c2 { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 12rpx 0 0; }
+.c3 { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 12rpx; }
+.c4 { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 12rpx 0; }
+.paper { position: absolute; inset: 32rpx 24rpx; background: #F7F7F4; border-radius: 6rpx;
+         transform: rotate(-1.5deg); padding: 32rpx 28rpx; box-shadow: 0 16rpx 56rpx rgba(0,0,0,.4);
+         color: #3A3A3A; overflow: hidden; }
+.pt { font-size: 20rpx; text-align: center; font-weight: 700; margin-bottom: 18rpx; letter-spacing: 2rpx; }
+.pl { height: 10rpx; background: #D9D9D5; border-radius: 6rpx; margin-bottom: 14rpx; }
+.pl.s { width: 72%; } .pl.m { width: 88%; } .pl.xs { width: 45%; }
+.pq { margin: 22rpx 0 12rpx; font-size: 19rpx; font-weight: 700; }
+.paper-block { background: rgba(75,99,240,.13); border: 3rpx dashed rgba(120,150,255,.9);
+               border-radius: 8rpx; padding: 16rpx; margin-top: 16rpx; position: relative; }
+.paper-block .badge { position: absolute; top: -18rpx; left: 12rpx; background: #4B63F0;
+                      color: #fff; font-size: 15rpx; padding: 2rpx 10rpx; border-radius: 6rpx; }
+.bl { height: 8rpx; background: #C9CCD6; border-radius: 4rpx; margin-bottom: 10rpx; }
+.bl.short { width: 80%; } .bl.xshort { width: 55%; }
+
+.cam-modes { display: flex; justify-content: center; gap: 40rpx; color: rgba(255,255,255,.6);
+             font-size: 24rpx; padding: 8rpx 0 24rpx; position: relative; z-index: 2; }
+.cam-modes .on { color: #fff; font-weight: 600; border-bottom: 4rpx solid #FFD08A; padding-bottom: 8rpx; }
+
+.cam-bottom { height: 200rpx; display: flex; align-items: center; justify-content: space-around;
+              padding: 0 68rpx; position: relative; z-index: 2; }
+.cam-side { width: 84rpx; height: 84rpx; border-radius: 50%; background: rgba(255,255,255,.12);
+            display: flex; align-items: center; justify-content: center; }
+.shutter { width: 140rpx; height: 140rpx; border-radius: 50%; background: #fff;
+           box-shadow: 0 0 0 10rpx rgba(255,255,255,.22);
+           display: flex; align-items: center; justify-content: center; }
+.shutter-inner { width: 116rpx; height: 116rpx; border-radius: 50%; background: #fff; }
+.cam-hint { text-align: center; color: rgba(255,255,255,.45); font-size: 21rpx;
+            padding-bottom: calc(40rpx + env(safe-area-inset-bottom)); position: relative; z-index: 2; }

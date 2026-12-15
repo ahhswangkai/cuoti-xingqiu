@@ -1,0 +1,35 @@
+.ocr-head { display: flex; align-items: center; gap: 16rpx; background: #EAF8F2;
+            border: 2rpx solid #D6F1E5; border-radius: 22rpx; padding: 18rpx 22rpx; margin-bottom: 24rpx; }
+.ocr-head .t { font-size: 24rpx; font-weight: 600; color: #18805B; }
+.ocr-head .s { font-size: 21rpx; color: #5FA88B; }
+.paper-thumb { display: flex; gap: 18rpx; align-items: center; background: #fff;
+               border-radius: 24rpx; padding: 16rpx; margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); }
+.paper-thumb .ph { width: 88rpx; height: 112rpx; background: #F2F3F7; border-radius: 10rpx;
+                   display: flex; align-items: center; justify-content: center; flex: 0 0 88rpx; }
+
+.qcard { background: #fff; border-radius: 28rpx; padding: 24rpx; margin-bottom: 20rpx;
+         box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); border: 3rpx solid transparent; }
+.qcard.sel { border-color: #C9D3FF; }
+.qcard.warn { border-color: #FFE1B0; }
+.qh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16rpx; }
+.qno { display: flex; align-items: center; gap: 14rpx; font-size: 24rpx; font-weight: 700; }
+.qcheck { width: 34rpx; height: 34rpx; border-radius: 10rpx; border: 3rpx solid #CDD4E3;
+          display: flex; align-items: center; justify-content: center; }
+.qcheck.on { background: #4B63F0; border-color: #4B63F0; }
+.qcheck .ic { width: 22rpx; height: 22rpx; flex-basis: 22rpx; }
+.qstem { font-size: 24rpx; line-height: 1.65; color: #39415A; background: #F7F8FC;
+         border-radius: 16rpx; padding: 18rpx; margin-bottom: 16rpx; }
+.qans { display: flex; gap: 16rpx; margin-bottom: 18rpx; }
+.qans .ab { flex: 1; border-radius: 16rpx; padding: 12rpx 16rpx; font-size: 21rpx; }
+.qans .lab { font-size: 20rpx; font-weight: 700; margin-bottom: 4rpx; }
+.qans .wrong { background: #FFF0EF; color: #F5524C; }
+.qans .right { background: #EAF8F2; color: #22B07D; }
+.ai-line { display: flex; align-items: center; gap: 8rpx; font-size: 20rpx; color: #7B5CF0;
+           background: #F5F1FF; border-radius: 12rpx; padding: 8rpx 14rpx; margin-bottom: 18rpx; }
+.warn-tip { font-size: 20rpx; color: #C8860F; background: #FFF7E8; padding: 10rpx 14rpx;
+            border-radius: 12rpx; margin-top: 14rpx; }
+.qfoot { display: flex; justify-content: space-between; align-items: center;
+         border-top: 2rpx solid #EDF0F6; padding-top: 16rpx; margin-top: 18rpx; }
+.qf-b { font-size: 21rpx; color: #8A93A6; display: flex; align-items: center; gap: 6rpx; }
+.edit-area { width: 100%; min-height: 180rpx; background: #F7F8FC; border-radius: 18rpx;
+             padding: 20rpx; font-size: 24rpx; line-height: 1.6; box-sizing: border-box; }

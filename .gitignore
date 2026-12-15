@@ -1,0 +1,27 @@
+# ---- 依赖与缓存 ----
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+*.log
+
+# ---- 本地运行数据（含上传的试卷图片、SQLite 库）----
+/deploy/data/
+/server/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- 密钥与本地配置（.env.example 保留）----
+.env
+.env.*
+!.env.example
+
+# ---- 编辑器 / 沙箱元数据 ----
+.codebuddy/
+.cloudstudio
+.idea/
+.vscode/

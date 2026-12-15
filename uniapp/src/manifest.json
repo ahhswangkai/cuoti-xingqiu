@@ -1,0 +1,36 @@
+{
+  "name": "错题星球",
+  "appid": "",
+  "description": "多学科错题本 · 一码双端（微信小程序 + H5）",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "vueVersion": "3",
+  "mp-weixin": {
+    "appid": "wxYOUR_APPID_HERE",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true,
+      "postcss": true
+    },
+    "usingComponents": true,
+    "lazyCodeLoading": "requiredComponents",
+    "permission": {
+      "scope.camera": { "desc": "拍摄试卷以录入错题" }
+    }
+  },
+  "h5": {
+    "title": "错题星球",
+    "router": { "mode": "hash", "base": "./" },
+    "publicPath": "./",
+    "optimization": { "treeShaking": { "enable": false } },
+    "devServer": {
+      "port": 5173,
+      "https": false,
+      "proxy": {
+        "/api": { "target": "http://127.0.0.1:8000", "changeOrigin": true, "secure": false }
+      }
+    }
+  }
+}

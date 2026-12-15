@@ -1,0 +1,91 @@
+<view class="page-wrap has-floatbar">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <block wx:if="{{!loading}}">
+    <view class="breadcrumb">{{d.subject}} › {{d.kpText}}</view>
+
+    <view class="card">
+      <view class="row between" style="margin-bottom:20rpx">
+        <view class="row gap8">
+          <text class="tag blue">{{d.question_type}}</text>
+          <text class="tag gray">{{d.stars}}</text>
+        </view>
+        <text class="tiny muted">第{{d.q_no}}题</text>
+      </view>
+      <view class="qtitle">{{d.stem}}</view>
+      <view class="ansbox">
+        <view class="ab w"><view class="lab"><view class="ic ic-close ic-sm"></view>我的答案</view>{{d.my_answer || '未作答'}}</view>
+        <view class="ab r"><view class="lab"><view class="ic ic-check-on ic-sm"></view>正确答案</view>{{d.right_answer || '待补充'}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title"><view class="bar"></view>AI 分步解析</view>
+        <text class="tag purple">智能生成</text>
+      </view>
+      <view class="analyse">
+        <view class="step" wx:for="{{d.steps}}" wx:key="step">
+          <view class="sn">{{item.step}}</view>
+          <view class="grow">{{item.text}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title"><view class="bar"></view>错因与笔记</view>
+        <view class="card-more" bindtap="openSheet" data-type="tag">修改 <view class="ic ic-right ic-sm"></view></view>
+      </view>
+      <view class="tagline" style="margin-bottom:20rpx">
+        <text class="tag red">{{d.cause}}</text>
+        <text class="tag amber">错 {{d.error_count}} 次</text>
+        <text class="tag {{d.masteryTag}}">{{d.mastery}}</text>
+      </view>
+      <view class="note-box" bindtap="openSheet" data-type="note">{{d.noteText || '记一笔：写下这次的易错点，复习时会一并展示…'}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <view class="card-title"><view class="bar"></view>复习记录</view>
+        <text class="tag {{d.masteryTag}}">下次 {{d.nextText}}</text>
+      </view>
+      <view class="timeline">
+        <view class="tl-item" wx:for="{{d.timeline}}" wx:key="created_at">
+          <view class="bold">{{item.event}}</view>
+          <view class="tiny muted">{{item.detail}} · {{item.date}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="similar" bindtap="goPractice">
+      <view class="si"><view class="ic ic-sparkle-on"></view></view>
+      <view class="grow">
+        <view class="small bold">为你找到 {{d.similar_questions || 0}} 道同类变式题</view>
+        <view class="tiny muted">同知识点 · 难度相近 · 已排除原题</view>
+      </view>
+      <view class="ic ic-right ic-sm"></view>
+    </view>
+  </block>
+</view>
+
+<view class="floatbar" wx:if="{{!loading}}">
+  <view class="btn gray" style="flex:0 0 42%" bindtap="openSheet" data-type="plan"><view class="ic ic-calendar-on ic-sm"></view>复习打卡</view>
+  <view class="btn" bindtap="goPractice"><view class="ic ic-target-on ic-sm"></view>举一反三</view>
+</view>
+
+<view wx:if="{{sheetShow}}" class="sheet-mask" bindtap="closeSheet"></view>
+<view wx:if="{{sheetShow}}" class="sheet">
+  <view class="sheet-title">{{sheetTitle}}</view>
+  <view class="sheet-sub">{{sheetType === 'note' ? '仅自己可见，复习时一并展示' : '选择后立即生效'}}</view>
+  <block wx:if="{{sheetType === 'note'}}">
+    <textarea class="edit-area" value="{{editText}}" bindinput="onEditInput" maxlength="300" auto-height
+              placeholder="写下这次的易错点…"></textarea>
+    <view class="btn" style="margin-top:24rpx" bindtap="saveNote">保存笔记</view>
+  </block>
+  <block wx:else>
+    <view class="sheet-opt" wx:for="{{sheetOptions}}" wx:key="*this"
+          bindtap="onOptionTap" data-value="{{item}}">{{item}}</view>
+  </block>
+  <view class="btn gray" style="margin-top:20rpx" bindtap="closeSheet">取消</view>
+</view>

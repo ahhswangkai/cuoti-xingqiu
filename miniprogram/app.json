@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/mistakes/mistakes",
+    "pages/practice/practice",
+    "pages/mine/mine",
+    "pages/camera/camera",
+    "pages/recognize/recognize",
+    "pages/detail/detail",
+    "pages/quiz/quiz",
+    "pages/report/report"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "错题星球",
+    "backgroundColor": "#F4F6FB",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9AA3B5",
+    "selectedColor": "#4B63F0",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/mistakes/mistakes", "text": "错题本" },
+      { "pagePath": "pages/practice/practice", "text": "练习" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

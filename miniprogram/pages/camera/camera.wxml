@@ -1,0 +1,43 @@
+<view class="cam-page">
+  <camera wx:if="{{cameraReady}}" device-position="back" flash="{{flash}}"
+          binderror="onCameraError" class="cam-layer"></camera>
+  <view wx:else class="cam-placeholder">
+    <view class="ic ic-image ic-lg"></view>
+    <text>开发者工具不支持相机，请点「相册导入」或用真机预览</text>
+  </view>
+
+  <view class="cam-top">
+    <view class="ct-l" bindtap="close"><view class="ic ic-close"></view></view>
+    <text class="ct-title">拍照录入错题</text>
+    <view class="ct-l" bindtap="toggleFlash"><view class="ic ic-flash"></view><text class="ct-txt">{{flash === 'off' ? '闪光灯' : '已开启'}}</text></view>
+  </view>
+  <view class="cam-tip">请对准试卷，保持光线充足 · 自动识别题目边界</view>
+
+  <view class="cam-frame">
+    <view class="corner c1"></view><view class="corner c2"></view>
+    <view class="corner c3"></view><view class="corner c4"></view>
+    <view class="paper">
+      <view class="pt">高二年级 12 月月考 · 数学</view>
+      <view class="pl"></view><view class="pl s"></view><view class="pl m"></view>
+      <view class="pq">11. 已知函数 f(x) 的解析式…</view>
+      <view class="pl m"></view><view class="pl xs"></view>
+      <view class="paper-block"><view class="badge">识别中 · 第12题</view>
+        <view class="bl"></view><view class="bl short"></view><view class="bl xshort"></view></view>
+      <view class="pq">13. 如图，在 △ABC 中…</view>
+      <view class="pl"></view><view class="pl s"></view>
+    </view>
+  </view>
+
+  <view class="cam-modes">
+    <block wx:for="{{modes}}" wx:key="*this">
+      <text class="{{modeIndex === index ? 'on' : ''}}" bindtap="switchMode" data-idx="{{index}}">{{item}}</text>
+    </block>
+  </view>
+
+  <view class="cam-bottom">
+    <view class="cam-side" bindtap="chooseFromAlbum"><view class="ic ic-image"></view></view>
+    <view class="shutter" bindtap="takePhoto"><view class="shutter-inner"></view></view>
+    <view class="cam-side" bindtap="submitDemo"><view class="ic ic-layers"></view></view>
+  </view>
+  <view class="cam-hint">整卷扫描会自动切分题目，并过滤手写笔迹</view>
+</view>

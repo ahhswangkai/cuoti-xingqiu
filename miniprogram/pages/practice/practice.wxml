@@ -1,0 +1,75 @@
+<view class="page-wrap">
+  <view class="ph">
+    <view class="ph-tag"><view class="ic ic-sparkle-on ic-sm"></view>基于你的错题智能生成</view>
+    <view class="ph-t">今日「举一反三」练习</view>
+    <view class="ph-s">从近期错题中匹配同知识点变式题，覆盖 二次函数 / 牛顿第二定律 / 氧化还原</view>
+    <view class="ph-b">
+      <text class="tiny muted">5 题 · 约 8 分钟 · 难度自适应</text>
+      <view class="btn sm" bindtap="startPractice">开始练习</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <view class="card-title"><view class="bar"></view>专项突破</view>
+      <view class="card-more" bindtap="openSheet" data-type="bank">知识点树 <view class="ic ic-right ic-sm"></view></view>
+    </view>
+    <view class="grid2">
+      <view class="kp-cell" wx:for="{{kpCells}}" wx:key="kp_id" bindtap="onKpTap" data-id="{{item.kp_id}}">
+        <view class="kn">{{item.name}}</view>
+        <view class="pbar"><view class="fill" style="width:{{item.pct}}%;background:{{item.color}}"></view></view>
+        <view class="ks"><text>掌握度 {{item.pct}}%</text><text>{{item.count}} 题</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head"><view class="card-title"><view class="bar"></view>练习方式</view></view>
+    <view class="entry" bindtap="openSheet" data-type="review">
+      <view class="ei" style="background:#EEF1FF"><view class="ic ic-refresh-on"></view></view>
+      <view class="grow"><view class="et">错题再练</view><view class="ed">按艾宾浩斯计划重做原错题，隐藏答案</view></view>
+      <view class="ic ic-right ic-sm"></view>
+    </view>
+    <view class="entry" bindtap="openSheet" data-type="export">
+      <view class="ei" style="background:#FFF0E6"><view class="ic ic-print-on"></view></view>
+      <view class="grow"><view class="et">组卷打印</view><view class="ed">按学科/知识点/错因生成 PDF 试卷</view></view>
+      <view class="ic ic-right ic-sm"></view>
+    </view>
+    <view class="entry" bindtap="openSheet" data-type="bank">
+      <view class="ei" style="background:#EAF8F2"><view class="ic ic-layers-on"></view></view>
+      <view class="grow"><view class="et">同步题库</view><view class="ed">人教版 · 教材章节 + 近 5 年真题</view></view>
+      <view class="ic ic-right ic-sm"></view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <view class="card-title"><view class="bar"></view>本周练习</view>
+      <view class="card-more" bindtap="openSheet" data-type="bank">学情报告 <view class="ic ic-right ic-sm"></view></view>
+    </view>
+    <view class="wk-stat">
+      <view><view class="v" style="color:#4B63F0">{{week.practiced || 0}}</view><view class="l">已练题目</view></view>
+      <view><view class="v" style="color:#22B07D">{{week.accuracyText || '0%'}}</view><view class="l">正确率</view></view>
+      <view><view class="v" style="color:#FF8A3D">6</view><view class="l">攻克知识点</view></view>
+      <view><view class="v">3.2h</view><view class="l">学习时长</view></view>
+    </view>
+  </view>
+  <view class="safe-tip">题库与错题本共用知识点树，推题基于 /api/practice/generate</view>
+</view>
+
+<view wx:if="{{sheetShow}}" class="sheet-mask" bindtap="closeSheet"></view>
+<view wx:if="{{sheetShow}}" class="sheet">
+  <view class="sheet-title">{{sheetTitle}}</view>
+  <view class="sheet-sub">{{sheetType === 'bank' ? '题目均挂到知识点树叶子' : '选择后立即生效'}}</view>
+  <block wx:if="{{sheetType === 'bank'}}">
+    <view class="bank-item" wx:for="{{bankQuestions}}" wx:key="id">
+      <view class="small bold ell2">{{item.short}}</view>
+      <view class="tiny muted">{{item.source}} · 难度 {{item.difficulty}}</view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="sheet-opt" wx:for="{{sheetOptions}}" wx:key="*this"
+          bindtap="onOptionTap" data-value="{{item}}">{{item}}</view>
+  </block>
+  <view class="btn gray" style="margin-top:20rpx" bindtap="closeSheet">关闭</view>
+</view>

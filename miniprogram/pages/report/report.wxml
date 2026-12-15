@@ -1,0 +1,62 @@
+<view class="page-wrap">
+  <view class="seg">
+    <block wx:for="{{periods}}" wx:key="key">
+      <view class="{{periodIndex === index ? 'on' : ''}}" bindtap="onPeriod" data-idx="{{index}}">{{item.name}}</view>
+    </block>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">统计中…</view>
+
+  <block wx:if="{{!loading}}">
+    <view class="stat4">
+      <view class="s"><view class="v">{{r.summary.total_mistakes}}</view><view class="l">累计错题</view></view>
+      <view class="s"><view class="v" style="color:#22B07D">{{r.summary.mastered}}<text class="unit"> 道</text></view><view class="l">已掌握 · {{r.summary.masteryText}}</view></view>
+      <view class="s"><view class="v" style="color:#4B63F0">{{r.summary.practiced}}<text class="unit"> 题</text></view><view class="l">本周练习</view></view>
+      <view class="s"><view class="v" style="color:#FF8A3D">{{r.summary.accuracyText}}</view><view class="l">正确率 ↑6%</view></view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><view class="card-title"><view class="bar"></view>学科掌握度</view><text class="tiny muted">按错题掌握度加权</text></view>
+      <view class="bar-row" wx:for="{{radar}}" wx:key="subject_id">
+        <text class="bn">{{item.subject}}</text>
+        <view class="pbar"><view class="fill" style="width:{{item.score}}%;background:{{item.color}}"></view></view>
+        <text class="bv" style="color:{{item.color}}">{{item.score}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><view class="card-title"><view class="bar"></view>错因分布</view><text class="tiny muted">共 {{r.summary.total_mistakes}} 题</text></view>
+      <view class="bar-row" wx:for="{{causes}}" wx:key="cause">
+        <text class="bn">{{item.cause}}</text>
+        <view class="pbar"><view class="fill" style="width:{{item.pct}}%;background:{{item.color}}"></view></view>
+        <text class="bv">{{item.count}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><view class="card-title"><view class="bar"></view>正确率趋势</view><text class="tiny muted">近 6 周</text></view>
+      <view class="chart">
+        <view class="col" wx:for="{{trend}}" wx:key="week">
+          <text class="cv">{{item.label}}</text>
+          <view class="bar" style="height:{{item.barH}}rpx"></view>
+          <text class="cl">{{item.week}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head"><view class="card-title"><view class="bar"></view>薄弱学科排行</view></view>
+      <view class="rank" wx:for="{{r.weak_ranking}}" wx:key="subject">
+        <view class="rk {{item.rank <= 2 ? 'top' : ''}}">{{item.rank}}</view>
+        <view class="grow">
+          <view class="small bold">{{item.subject}}</view>
+          <view class="tiny muted">{{item.mistakes}} 题未掌握</view>
+        </view>
+        <text class="tag {{item.score < 65 ? 'red' : 'amber'}}">{{item.score}} 分</text>
+      </view>
+    </view>
+
+    <view class="advice">{{r.advice}}</view>
+  </block>
+  <view class="safe-tip">数据由 /api/report 聚合，支持周 / 月 / 学期切换</view>
+</view>

@@ -1,0 +1,69 @@
+<view class="page-wrap">
+  <view class="profile">
+    <view class="avatar">林</view>
+    <view class="grow">
+      <view class="pn">{{me.nickname || '林同学'}}</view>
+      <view class="pd">{{me.grade || '高二'}} · {{me.textbook_version || '人教版'}} · 已加入 86 天</view>
+      <view class="vip">进阶版会员</view>
+    </view>
+    <view class="ic ic-right ic-sm"></view>
+  </view>
+
+  <view class="m3">
+    <view><view class="v">{{me.stats.total_mistakes || 0}}</view><view class="l">累计错题</view></view>
+    <view><view class="v">{{me.stats.week_practiced || 0}}</view><view class="l">本周练习</view></view>
+    <view><view class="v">7</view><view class="l">连续打卡</view></view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <text class="small bold">本月 OCR 识别额度</text>
+      <text class="small" style="color:#4B63F0">{{me.quota_used || 0}} / {{me.daily_quota || 10}} 次</text>
+    </view>
+    <view class="pbar" style="margin-top:12rpx"><view class="fill" style="width:{{quotaPct || 0}}%;background:linear-gradient(90deg,#546BF5,#8A5CF5)"></view></view>
+    <view class="tiny muted" style="margin-top:12rpx">每日 00:00 更新免费 10 次，会员不限次</view>
+  </view>
+
+  <view class="mode-card" bindtap="showDeploy">
+    <view class="row gap12">
+      <view class="mode-dot" style="background:{{modeText === '离线演示模式' ? '#F5A623' : '#22B07D'}}"></view>
+      <view class="grow">
+        <view class="small bold">{{modeText}}</view>
+        <view class="tiny muted">{{modeDesc}}</view>
+      </view>
+      <view class="ic ic-right ic-sm"></view>
+    </view>
+  </view>
+
+  <view class="list">
+    <view class="li" wx:for="{{items}}" wx:key="key" bindtap="openItem" data-key="{{item.key}}">
+      <view class="lic" style="background:{{item.bg}}"><view class="ic {{item.icon}}"></view></view>
+      <view class="lt">{{item.title}}</view>
+      <view class="lv">{{item.value}}</view>
+      <view class="ic ic-right ic-sm"></view>
+    </view>
+    <view class="li" bindtap="subscribe">
+      <view class="lic" style="background:#FFF7E8"><view class="ic ic-bell-on"></view></view>
+      <view class="lt">开启复习提醒</view>
+      <view class="lv">订阅消息</view>
+      <view class="ic ic-right ic-sm"></view>
+    </view>
+    <view class="li" bindtap="goReport">
+      <view class="lic" style="background:#EEF1FF"><view class="ic ic-chart-on"></view></view>
+      <view class="lt">学情报告</view>
+      <view class="lv">查看完整数据</view>
+      <view class="ic ic-right ic-sm"></view>
+    </view>
+  </view>
+
+  <view class="safe-tip">错题星球 v1.0.0 · 小程序正式工程</view>
+</view>
+
+<view wx:if="{{sheetShow}}" class="sheet-mask" bindtap="closeSheet"></view>
+<view wx:if="{{sheetShow}}" class="sheet">
+  <view class="sheet-title">{{sheetTitle}}</view>
+  <view class="sheet-sub">选择后立即生效</view>
+  <view class="sheet-opt" wx:for="{{sheetOptions}}" wx:key="*this"
+        bindtap="onOption" data-value="{{item}}">{{item}}</view>
+  <view class="btn gray" style="margin-top:20rpx" bindtap="closeSheet">关闭</view>
+</view>

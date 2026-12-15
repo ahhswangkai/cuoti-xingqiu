@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/mistakes/mistakes",
+    "pages/practice/practice",
+    "pages/mine/mine",
+    "pages/camera/camera",
+    "pages/recognize/recognize",
+    "pages/detail/detail",
+    "pages/quiz/quiz",
+    "pages/report/report",
+    "pages/export/export"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "错题星球",
+    "backgroundColor": "#F4F6FB",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.camera": {
+      "desc": "拍摄试卷以录入错题"
+    }
+  },
+  "usingComponents": {}
+}

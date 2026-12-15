@@ -1,0 +1,15 @@
+{
+  "name": "mistake-notebook-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "错题星球 · 智能错题本微信小程序",
+  "scripts": {
+    "validate": "python3 scripts/validate.py",
+    "icons": "python3 scripts/gen_icons.py",
+    "preview": "node scripts/preview.js",
+    "upload": "node scripts/upload.js"
+  },
+  "devDependencies": {
+    "miniprogram-ci": "^2.1.0"
+  }
+}

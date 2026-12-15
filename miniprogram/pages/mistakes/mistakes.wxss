@@ -1,0 +1,8 @@
+.sbtn { border-left: 2rpx solid #EDF0F6; padding-left: 20rpx; font-size: 23rpx; color: #4B63F0; }
+.filter-row { display: flex; gap: 12rpx; margin-bottom: 20rpx; }
+.filter-row .f { flex: 1; background: #fff; border-radius: 18rpx; padding: 14rpx 4rpx;
+                 text-align: center; font-size: 21rpx; color: #606B82;
+                 box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06);
+                 display: flex; align-items: center; justify-content: center; gap: 4rpx; }
+.result-line { font-size: 21rpx; color: #B4BBC9; padding: 0 4rpx 12rpx; }
+.mcard .grow { flex: 1; min-width: 0; }

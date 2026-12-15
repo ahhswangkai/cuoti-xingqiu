@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>错题星球 · 错题本微信小程序 高保真交互原型</title>
+<style>
+:root{
+  --primary:#4B63F0; --primary-d:#3A50D8; --primary-l:#EEF1FF;
+  --orange:#FF8A3D; --bg:#F4F6FB; --card:#FFFFFF;
+  --text:#1B2233; --sub:#8A93A6; --mute:#B4BBC9; --line:#EDF0F6;
+  --red:#F5524C; --red-l:#FFF0EF; --amber:#F5A623; --amber-l:#FFF7E8;
+  --green:#22B07D; --green-l:#EAF8F2; --purple:#7B5CF0; --teal:#12B3A8;
+  --shadow:0 6px 20px rgba(31,45,92,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#E9EDF6;color:var(--text);font-size:14px;line-height:1.55}
+button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
+.app{display:flex;min-height:100vh}
+
+/* ---------- 左侧设计导航 ---------- */
+.side{width:246px;flex:0 0 246px;background:#fff;border-right:1px solid #E2E7F1;padding:22px 14px 20px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand-logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#5B72FF,#8A5CF5);display:grid;place-items:center;color:#fff;font-size:19px;font-weight:700;box-shadow:0 4px 12px rgba(91,114,255,.35)}
+.brand-t{font-size:15px;font-weight:700;letter-spacing:.3px}
+.brand-s{font-size:11px;color:var(--sub);margin-top:1px}
+.nav-label{font-size:11px;color:var(--mute);padding:12px 10px 6px;letter-spacing:1px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:9px;font-size:13px;color:#5A6478;text-align:left;margin-bottom:2px;transition:.15s}
+.nav-item:hover{background:#F5F7FC}
+.nav-item.on{background:var(--primary-l);color:var(--primary);font-weight:600}
+.nav-item .n{width:22px;height:22px;border-radius:6px;background:#F0F2F8;display:grid;place-items:center;font-size:11px;color:var(--sub);flex:0 0 22px}
+.nav-item.on .n{background:#fff;color:var(--primary)}
+.nav-item svg{width:15px;height:15px;flex:0 0 15px}
+.side-note{margin-top:18px;background:#F7F9FE;border:1px solid #EDF1FA;border-radius:12px;padding:12px;font-size:11.5px;color:#6C768C;line-height:1.7}
+.side-note b{color:var(--primary)}
+.legend{margin-top:14px;padding:0 8px;font-size:11px;color:var(--mute);line-height:2}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+
+/* ---------- 右侧舞台 ---------- */
+.stage{flex:1;min-width:0;padding:26px 30px 40px;display:flex;flex-direction:column;align-items:center}
+.stage-head{width:100%;max-width:760px;margin-bottom:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.stage-title{font-size:20px;font-weight:700;letter-spacing:.2px}
+.stage-title span{font-size:12px;font-weight:500;color:var(--primary);background:var(--primary-l);padding:3px 9px;border-radius:20px;margin-left:9px;vertical-align:3px}
+.stage-desc{font-size:12.5px;color:#78839A;margin-top:5px;max-width:560px}
+.stage-badge{font-size:11px;color:#9AA4B8;white-space:nowrap;border:1px solid #DCE2EF;padding:5px 10px;border-radius:8px;background:#fff}
+
+/* ---------- 手机 ---------- */
+.phone{width:390px;flex:0 0 390px;height:812px;background:#1C2030;border-radius:46px;padding:9px;box-shadow:0 26px 60px rgba(28,38,74,.28),0 4px 12px rgba(28,38,74,.16);position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:104px;height:25px;background:#1C2030;border-radius:14px;z-index:20}
+.phone-inner{width:100%;height:100%;background:var(--bg);border-radius:38px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.statusbar{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;font-weight:600;color:var(--text);z-index:5;background:transparent}
+.statusbar .sb-r{display:flex;align-items:center;gap:5px;font-size:11px}
+.statusbar svg{width:15px;height:14px}
+.navbar{height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;position:relative;background:transparent;z-index:4}
+.navbar .nb-title{font-size:15.5px;font-weight:600}
+.navbar .nb-left{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text)}
+.navbar .nb-left svg{width:18px;height:18px}
+.capsule{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:0;width:78px;height:30px;border:1px solid rgba(0,0,0,.08);border-radius:16px;background:rgba(255,255,255,.75)}
+.capsule div{flex:1;display:grid;place-items:center;height:100%;font-size:15px;color:#333;line-height:1}
+.capsule div+div{border-left:1px solid rgba(0,0,0,.09)}
+.capsule .c-circle{width:15px;height:15px;border:2px solid #333;border-radius:50%;display:block}
+.capsule .c-dots{letter-spacing:1px;font-size:13px}
+.screen{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+.screen::-webkit-scrollbar{display:none}
+.page{display:none;padding:6px 14px 22px;min-height:100%;position:relative}
+.page.active{display:block}
+.page.dark-bg{background:#0E1016;margin:-6px -14px -22px;padding:0;height:100%;min-height:650px}
+
+/* ---------- 通用组件 ---------- */
+.card{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-title{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+.card-title i{width:3px;height:14px;border-radius:2px;background:var(--primary);display:block}
+.card-more{font-size:11.5px;color:var(--sub);display:flex;align-items:center;gap:2px}
+.card-more svg{width:12px;height:12px}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.muted{color:var(--sub)}
+.small{font-size:11.5px}
+.tiny{font-size:10.5px}
+.bold{font-weight:700}
+.ell2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:20px;background:#F2F4F9;color:#69738A;font-size:11.5px;white-space:nowrap;transition:.15s;border:1px solid transparent}
+.chip.on{background:var(--primary);color:#fff;font-weight:600;box-shadow:0 3px 8px rgba(75,99,240,.28)}
+.chip.soft-on{background:var(--primary-l);color:var(--primary);font-weight:600;border-color:#D8DFFF}
+.chip-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
+.chip-row::-webkit-scrollbar{display:none}
+.tag{display:inline-flex;align-items:center;padding:2.5px 7px;border-radius:5px;font-size:10.5px;line-height:1.4;white-space:nowrap}
+.tag.blue{background:var(--primary-l);color:var(--primary)}
+.tag.red{background:var(--red-l);color:var(--red)}
+.tag.amber{background:var(--amber-l);color:#C8860F}
+.tag.green{background:var(--green-l);color:var(--green)}
+.tag.gray{background:#F1F3F8;color:#7A8397}
+.tag.purple{background:#F2EEFF;color:var(--purple)}
+.tag.teal{background:#E7F8F6;color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:12px;background:var(--primary);color:#fff;font-size:13.5px;font-weight:600;width:100%;box-shadow:0 5px 14px rgba(75,99,240,.25)}
+.btn.ghost{background:#fff;color:var(--primary);border:1px solid #D9E0FF;box-shadow:none}
+.btn.gray{background:#F2F4F9;color:#616B80;box-shadow:none}
+.btn svg{width:16px;height:16px}
+.btn-sm{height:32px;font-size:12px;border-radius:9px;width:auto;padding:0 14px}
+.divider{height:1px;background:var(--line);margin:12px 0}
+.icon{width:18px;height:18px;display:inline-block;vertical-align:-4px}
+.empty-h{height:6px}
+
+/* ---------- 首页 ---------- */
+.greet{padding:8px 2px 12px}
+.greet .h1{font-size:19px;font-weight:700}
+.greet .h2{font-size:11.5px;color:var(--sub);margin-top:3px}
+.hero{background:linear-gradient(135deg,#546BF5 0%,#7C5BEF 100%);border-radius:18px;padding:16px;color:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 24px rgba(80,98,235,.28);margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-60px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero .hl{position:relative;z-index:1}
+.hero .t{font-size:12px;opacity:.88}
+.hero .n{font-size:29px;font-weight:700;line-height:1.2;margin:3px 0 8px}
+.hero .n span{font-size:12px;font-weight:400;opacity:.9;margin-left:4px}
+.pbar{height:6px;border-radius:6px;background:rgba(255,255,255,.25);width:180px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#fff;border-radius:6px}
+.hero .f{font-size:10.5px;opacity:.9;margin-top:8px}
+.ring{width:76px;height:76px;position:relative;z-index:1;flex:0 0 76px}
+.ring text{font-size:17px;font-weight:700;fill:#fff}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.quick .q{background:#fff;border-radius:14px;padding:12px 4px 10px;text-align:center;box-shadow:var(--shadow);font-size:11px;color:#4E586D}
+.quick .q .qi{width:36px;height:36px;border-radius:11px;margin:0 auto 6px;display:grid;place-items:center}
+.quick .q svg{width:19px;height:19px}
+.weak-row{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.weak-row:last-child{margin-bottom:2px}
+.weak-row .wk{font-size:11.5px;width:118px;flex:0 0 118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weak-row .bar{flex:1;height:7px;background:#F0F2F8;border-radius:6px;overflow:hidden}
+.weak-row .bar i{display:block;height:100%;border-radius:6px}
+.weak-row .pct{font-size:11px;font-weight:700;width:32px;text-align:right}
+.mini-mistake{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}
+.mini-mistake:last-child{border:0;padding-bottom:0}
+.mini-mistake:first-child{padding-top:0}
+.mm-strip{width:3px;border-radius:3px;flex:0 0 3px}
+
+/* ---------- 相机页 ---------- */
+.cam-top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff}
+.cam-top .ct-l{display:flex;align-items:center;gap:7px;font-size:12px;opacity:.85}
+.cam-top svg{width:18px;height:18px}
+.cam-tip{text-align:center;color:rgba(255,255,255,.72);font-size:11.5px;margin-top:2px}
+.cam-frame{position:relative;margin:16px 20px;height:390px;border-radius:8px}
+.corner{position:absolute;width:26px;height:26px;border:2.5px solid #FFD08A}
+.c1{top:0;left:0;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.c2{top:0;right:0;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+.c3{bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 6px}
+.c4{bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.paper{position:absolute;inset:16px 12px;background:#F7F7F4;border-radius:3px;transform:rotate(-1.5deg);padding:16px 14px;box-shadow:0 8px 28px rgba(0,0,0,.4);color:#3A3A3A;overflow:hidden}
+.paper .pt{font-size:10px;text-align:center;font-weight:700;margin-bottom:9px;letter-spacing:1px}
+.paper .pl{height:5px;background:#D9D9D5;border-radius:3px;margin-bottom:7px;width:100%}
+.paper .pl.s{width:72%}
+.paper .pl.m{width:88%}
+.paper .pl.xs{width:45%}
+.paper .pq{margin:11px 0 6px;font-size:9.5px;font-weight:700;display:flex;gap:5px}
+.paper .pq span{background:#FEE3E0;color:#D9544C;padding:1px 4px;border-radius:3px;font-size:8px}
+.paper-block{background:rgba(75,99,240,.13);border:1.5px dashed rgba(120,150,255,.9);border-radius:4px;padding:8px;margin-top:8px;position:relative}
+.paper-block .bl{height:4px;background:#C9CCD6;border-radius:2px;margin-bottom:5px}
+.paper-block .badge{position:absolute;top:-9px;left:6px;background:var(--primary);color:#fff;font-size:7.5px;padding:1px 5px;border-radius:3px}
+.cam-modes{display:flex;justify-content:center;gap:20px;color:rgba(255,255,255,.6);font-size:12px;padding:4px 0 12px}
+.cam-modes .on{color:#fff;font-weight:600;position:relative}
+.cam-modes .on::after{content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:18px;height:2.5px;background:#FFD08A;border-radius:2px}
+.cam-bottom{height:118px;display:flex;align-items:center;justify-content:space-around;padding:0 34px}
+.cam-side{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff}
+.cam-side svg{width:20px;height:20px}
+.shutter{width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 5px rgba(255,255,255,.22)}
+.shutter i{width:58px;height:58px;border-radius:50%;background:#fff;display:block}
+.cam-hint{text-align:center;color:rgba(255,255,255,.45);font-size:10.5px;padding-bottom:14px}
+
+/* ---------- 识别结果 ---------- */
+.ocr-head{display:flex;align-items:center;gap:8px;background:var(--green-l);border:1px solid #D6F1E5;border-radius:11px;padding:9px 11px;margin-bottom:12px}
+.ocr-head svg{width:17px;height:17px;color:var(--green);flex:0 0 17px}
+.ocr-head .t{font-size:12px;font-weight:600;color:#18805B}
+.ocr-head .s{font-size:10.5px;color:#5FA88B}
+.paper-thumb{display:flex;gap:9px;align-items:center;background:#fff;border-radius:12px;padding:8px;margin-bottom:12px;box-shadow:var(--shadow)}
+.paper-thumb .ph{width:44px;height:56px;background:#F2F3F7;border-radius:5px;display:grid;place-items:center;color:#B9C0CE;flex:0 0 44px}
+.paper-thumb .ph svg{width:20px;height:20px}
+.qcard{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow);border:1.5px solid transparent;transition:.15s}
+.qcard.sel{border-color:#C9D3FF;background:#FCFDFF}
+.qcard .qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.qno{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700}
+.qcheck{width:17px;height:17px;border-radius:5px;border:1.5px solid #CDD4E3;display:grid;place-items:center;color:#fff}
+.qcard.sel .qcheck{background:var(--primary);border-color:var(--primary)}
+.qcheck svg{width:12px;height:12px}
+.qstem{font-size:12px;line-height:1.65;color:#39415A;background:#F7F8FC;border-radius:8px;padding:9px;margin-bottom:8px}
+.qans{display:flex;gap:8px;margin-bottom:9px}
+.qans div{flex:1;border-radius:8px;padding:6px 8px;font-size:10.5px}
+.qans .wrong{background:var(--red-l);color:var(--red)}
+.qans .right{background:var(--green-l);color:var(--green)}
+.qans b{font-size:10px;opacity:.75;display:block;margin-bottom:1px}
+.tagline{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.ai-line{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--purple);background:#F5F1FF;border-radius:6px;padding:4px 7px;margin-bottom:9px}
+.ai-line svg{width:12px;height:12px}
+.qfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.qfoot .qf-b{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:4px}
+.qfoot svg{width:13px;height:13px}
+.floatbar{position:sticky;bottom:-22px;background:#fff;border-top:1px solid var(--line);padding:10px 0 14px;margin:0 -14px -22px;padding-left:14px;padding-right:14px;display:flex;align-items:center;gap:12px;box-shadow:0 -6px 18px rgba(30,45,90,.05);z-index:8}
+
+/* ---------- 错题本 ---------- */
+.searchbar{display:flex;align-items:center;gap:8px;background:#fff;border-radius:11px;padding:9px 11px;box-shadow:var(--shadow);margin-bottom:11px}
+.searchbar svg{width:16px;height:16px;color:#A8B0C2}
+.searchbar span{font-size:12px;color:#A8B0C2;flex:1}
+.searchbar .sbtn{border-left:1px solid var(--line);padding-left:10px;font-size:11.5px;color:var(--primary);display:flex;align-items:center;gap:3px}
+.stat-strip{display:flex;background:#fff;border-radius:13px;box-shadow:var(--shadow);margin-bottom:11px;padding:11px 0}
+.stat-strip div{flex:1;text-align:center;border-right:1px solid var(--line)}
+.stat-strip div:last-child{border:0}
+.stat-strip .v{font-size:17px;font-weight:700}
+.stat-strip .l{font-size:10px;color:var(--sub);margin-top:1px}
+.filter-row{display:flex;gap:6px;margin-bottom:11px}
+.filter-row .f{flex:1;background:#fff;border-radius:9px;padding:7px 4px;text-align:center;font-size:11px;color:#606B82;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:3px}
+.filter-row .f svg{width:11px;height:11px}
+.mcard{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;gap:10px}
+.mcard .strip{width:3px;border-radius:3px;flex:0 0 3px}
+.mcard .body{flex:1;min-width:0}
+.mcard .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.mcard .subject{font-size:10.5px;color:var(--sub)}
+.mcard .stem{font-size:12.5px;line-height:1.55;color:#2A3247;margin-bottom:8px}
+.mcard .meta{display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:10.5px;color:var(--mute)}
+.mastery{display:inline-flex;align-items:center;gap:4px;font-size:10.5px}
+
+/* ---------- 详情页 ---------- */
+.breadcrumb{font-size:10.5px;color:var(--sub);margin-bottom:10px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.breadcrumb b{color:var(--primary);font-weight:600}
+.breadcrumb svg{width:10px;height:10px}
+.qtitle{font-size:13.5px;line-height:1.8;color:#252C40}
+.formula{background:#F7F8FC;border-radius:6px;padding:2px 6px;font-family:"Times New Roman",serif;font-style:italic;font-size:13.5px}
+.ansbox{display:flex;gap:9px;margin-top:12px}
+.ansbox .ab{flex:1;border-radius:10px;padding:9px 10px;font-size:11.5px}
+.ansbox .w{background:var(--red-l);border:1px solid #FFDAD7}
+.ansbox .r{background:var(--green-l);border:1px solid #CFEEDF}
+.ansbox .lab{font-size:10px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.ansbox svg{width:12px;height:12px}
+.analyse{background:#F8F9FD;border-radius:10px;padding:11px;font-size:11.5px;line-height:1.8;color:#4B546B}
+.analyse .step{display:flex;gap:7px;margin-bottom:7px}
+.analyse .step:last-child{margin-bottom:0}
+.analyse .sn{width:17px;height:17px;border-radius:50%;background:var(--primary-l);color:var(--primary);font-size:10px;display:grid;place-items:center;flex:0 0 17px;font-weight:700}
+.note-box{border:1px dashed #CFD7EA;border-radius:10px;padding:10px;font-size:11.5px;color:#7A849A;background:#FBFCFF}
+.timeline{position:relative;padding-left:18px}
+.timeline::before{content:"";position:absolute;left:5px;top:5px;bottom:5px;width:1.5px;background:#E3E8F3}
+.tl-item{position:relative;margin-bottom:11px;font-size:11.5px}
+.tl-item:last-child{margin-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-16.5px;top:5px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid var(--primary)}
+.tl-item .d{font-size:10px;color:var(--mute)}
+
+/* ---------- 练习页 ---------- */
+.practice-hero{background:linear-gradient(120deg,#EEF1FF,#F6EEFF);border:1px solid #E2E6FF;border-radius:16px;padding:14px;margin-bottom:12px;position:relative;overflow:hidden}
+.practice-hero .ph-tag{display:inline-flex;align-items:center;gap:4px;background:var(--primary);color:#fff;font-size:10px;padding:3px 8px;border-radius:20px;margin-bottom:8px}
+.practice-hero .ph-t{font-size:15px;font-weight:700;margin-bottom:4px}
+.practice-hero .ph-s{font-size:11px;color:#77809A;line-height:1.6}
+.practice-hero .ph-b{margin-top:11px;display:flex;align-items:center;justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kp-cell{background:#fff;border-radius:12px;padding:11px;box-shadow:var(--shadow)}
+.kp-cell .kn{font-size:11.5px;font-weight:600;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-cell .kb{height:5px;background:#F0F2F8;border-radius:4px;overflow:hidden;margin-bottom:5px}
+.kp-cell .kb i{display:block;height:100%;border-radius:4px}
+.kp-cell .ks{display:flex;justify-content:space-between;font-size:10px;color:var(--sub)}
+.entry-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.entry-row:last-child{border:0;padding-bottom:0}
+.entry-row:first-child{padding-top:0}
+.entry-row .ei{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:0 0 36px}
+.entry-row svg{width:18px;height:18px}
+.entry-row .et{font-size:12.5px;font-weight:600}
+.entry-row .ed{font-size:10.5px;color:var(--sub);margin-top:1px}
+.wk-stat{display:flex;justify-content:space-around;text-align:center;padding:4px 0}
+.wk-stat .v{font-size:17px;font-weight:700}
+.wk-stat .l{font-size:10px;color:var(--sub)}
+
+/* ---------- 答题页 ---------- */
+.quiz-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.quiz-top .qp{flex:1;height:5px;background:#E9EDF7;border-radius:4px;overflow:hidden}
+.quiz-top .qp i{display:block;height:100%;background:var(--primary);border-radius:4px}
+.quiz-stem{font-size:14px;line-height:1.85;color:#252C40;margin-bottom:16px}
+.opt{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #EDF0F6;border-radius:12px;padding:12px;margin-bottom:9px;transition:.15s}
+.opt .ol{width:26px;height:26px;border-radius:8px;background:#F2F4F9;color:#77809A;font-size:12px;font-weight:700;display:grid;place-items:center;flex:0 0 26px}
+.opt .ot{font-size:12.5px;flex:1}
+.opt.pick{border-color:var(--primary);background:var(--primary-l)}
+.opt.pick .ol{background:var(--primary);color:#fff}
+.opt.ok{border-color:var(--green);background:var(--green-l)}
+.opt.ok .ol{background:var(--green);color:#fff}
+.opt.no{border-color:var(--red);background:var(--red-l)}
+.opt.no .ol{background:var(--red);color:#fff}
+.feedback{border-radius:12px;padding:11px;margin-bottom:10px;font-size:11.5px;line-height:1.7}
+.feedback.ok{background:var(--green-l);color:#187A57;border:1px solid #CFEEDF}
+.feedback.no{background:var(--red-l);color:#B63B36;border:1px solid #FFDAD7}
+.quiz-actions{display:flex;gap:8px;margin-top:14px}
+.quiz-actions .qa{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;color:#77809A;background:#fff;border-radius:10px;padding:9px;box-shadow:var(--shadow)}
+.quiz-actions svg{width:14px;height:14px}
+
+/* ---------- 学情报告 ---------- */
+.seg{display:flex;background:#EDF0F7;border-radius:9px;padding:3px;margin-bottom:12px}
+.seg div{flex:1;text-align:center;font-size:11.5px;padding:6px;border-radius:7px;color:#78839A}
+.seg div.on{background:#fff;color:var(--primary);font-weight:700;box-shadow:0 2px 6px rgba(30,45,90,.08)}
+.stat4{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.stat4 .s{background:#fff;border-radius:13px;padding:12px;box-shadow:var(--shadow)}
+.stat4 .v{font-size:21px;font-weight:700}
+.stat4 .v small{font-size:11px;font-weight:400;color:var(--sub)}
+.stat4 .l{font-size:10.5px;color:var(--sub);margin-top:2px}
+.radar-wrap{display:flex;justify-content:center;padding:2px 0}
+.cause-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:11px}
+.cause-row .cn{width:66px;flex:0 0 66px;color:#5E677D}
+.cause-row .cb{flex:1;height:8px;background:#F1F3F9;border-radius:5px;overflow:hidden}
+.cause-row .cb i{display:block;height:100%;border-radius:5px}
+.cause-row .cv{width:30px;text-align:right;font-size:10.5px;font-weight:700}
+.rank-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rank-row:last-child{border:0}
+.rank-row .rk{width:18px;height:18px;border-radius:5px;background:#F2F4F9;color:#8A93A6;font-size:10px;display:grid;place-items:center;font-weight:700}
+.rank-row .rk.top{background:var(--red-l);color:var(--red)}
+.advice{background:linear-gradient(120deg,#FFF8EE,#FFF3F0);border:1px solid #FFE7D2;border-radius:11px;padding:11px;font-size:11.5px;line-height:1.7;color:#8A6234}
+
+/* ---------- 我的 ---------- */
+.profile{background:linear-gradient(135deg,#546BF5,#7C5BEF);border-radius:18px;padding:16px;color:#fff;display:flex;align-items:center;gap:12px;margin-bottom:12px;box-shadow:0 10px 22px rgba(80,98,235,.24)}
+.avatar{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px;border:2px solid rgba(255,255,255,.5);flex:0 0 52px}
+.profile .pn{font-size:16px;font-weight:700}
+.profile .pd{font-size:11px;opacity:.88;margin-top:2px}
+.profile .vip{font-size:9.5px;background:rgba(255,255,255,.2);padding:2px 7px;border-radius:20px;display:inline-block;margin-top:5px}
+.m3{display:flex;background:#fff;border-radius:13px;box-shadow:var(--shadow);padding:13px 0;margin-bottom:12px}
+.m3 div{flex:1;text-align:center;border-right:1px solid var(--line)}
+.m3 div:last-child{border:0}
+.m3 .v{font-size:17px;font-weight:700}
+.m3 .l{font-size:10px;color:var(--sub)}
+.list{background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.li{display:flex;align-items:center;gap:11px;padding:12px 13px;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}
+.li .lic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 30px}
+.li svg{width:16px;height:16px}
+.li .lt{flex:1;font-size:12.5px}
+.li .lv{font-size:11px;color:var(--sub)}
+.li .lar{color:#C6CDDB}
+.li .lar svg{width:14px;height:14px}
+.quota{height:5px;background:#F0F2F8;border-radius:4px;margin-top:6px;overflow:hidden}
+.quota i{display:block;height:100%;background:linear-gradient(90deg,#546BF5,#8A5CF5);border-radius:4px}
+
+/* ---------- TabBar ---------- */
+.tabbar{height:72px;flex:0 0 72px;background:#fff;border-top:1px solid #EFF1F6;display:flex;align-items:flex-start;padding-top:7px;position:relative;z-index:10}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#9AA3B5;padding-top:3px}
+.tab svg{width:21px;height:21px}
+.tab.on{color:var(--primary);font-weight:600}
+.tab.mid{visibility:hidden}
+.tab-fab{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#FF9A4D,#FF6B3D);border:4px solid #fff;box-shadow:0 6px 16px rgba(255,120,60,.4);display:grid;place-items:center;color:#fff;z-index:12}
+.tab-fab svg{width:25px;height:25px}
+.tab-fab-label{position:absolute;left:50%;top:38px;transform:translateX(-50%);font-size:10px;color:#9AA3B5;white-space:nowrap;z-index:11}
+.home-indicator{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:120px;height:4px;border-radius:4px;background:#1B2233;opacity:.85;z-index:13}
+/* 二级页面（相机 / 识别 / 详情 / 答题 / 报告）沉浸式：隐藏 TabBar，避免凸起按钮遮挡底部操作栏 */
+.phone-inner.no-tab .tabbar,.phone-inner.no-tab .tab-fab,.phone-inner.no-tab .tab-fab-label{display:none}
+.phone-inner.no-tab .floatbar{padding-bottom:24px}
+/* 相机页：状态栏 / 导航栏适配深色 */
+.phone-inner.dark .statusbar,.phone-inner.dark .navbar{background:#0E1016;color:#fff}
+.phone-inner.dark .capsule{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.18)}
+.phone-inner.dark .capsule div{color:#fff}
+.phone-inner.dark .capsule div+div{border-left-color:rgba(255,255,255,.2)}
+.phone-inner.dark .capsule .c-circle{border-color:#fff}
+.phone-inner.dark .statusbar svg{color:#fff}
+
+/* ---------- 弹层 & toast ---------- */
+.mask{position:absolute;inset:0;background:rgba(20,26,45,.42);z-index:30;display:none}
+.mask.show{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px 26px;transform:translateY(105%);transition:.25s;z-index:31;max-height:76%;overflow-y:auto}
+.sheet.show{transform:translateY(0)}
+.sheet-title{font-size:14px;font-weight:700;text-align:center;margin-bottom:4px}
+.sheet-sub{font-size:11px;color:var(--sub);text-align:center;margin-bottom:16px}
+.sheet-sec{font-size:11.5px;font-weight:600;color:#5E677D;margin:14px 0 8px}
+.toast{position:fixed;left:50%;top:38px;transform:translate(-50%,-20px);background:rgba(28,34,54,.92);color:#fff;font-size:12.5px;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.stage-foot{max-width:760px;width:100%;margin-top:18px;font-size:11.5px;color:#8B95AA;line-height:1.8;border-top:1px dashed #D5DBE9;padding-top:12px}
+.stage-foot b{color:#5B6780}
+
+@media (max-width:900px){
+  .side{display:none}
+  .stage{padding:16px 10px 30px}
+  .stage-head{max-width:390px}
+  .stage-badge{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.3-2h6.4l1.3 2h2A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M3.5 9v4M17.5 6.5v11M20.5 9v4M6.5 12h11"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5.5 5.5L20 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.4l3.4 2"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 22c4.4 0 7-3 7-6.8 0-3-1.7-5-3.4-6.6-.3 2-1.3 3-2.3 3.3.5-3.4-1.2-6.6-3.6-8.4.3 2.9-1 4.6-2.6 6.2C5.7 11.1 5 12.8 5 15.2 5 19 7.6 22 12 22z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 18v3h16v-3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M10 20h4"/></symbol>
+  <symbol id="i-setting" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2 3.4-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V22h-4v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-2-3.4.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H4v-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 2-3.4.1.1a1.6 1.6 0 0 0 1.8.3 1.6 1.6 0 0 0 1-1.5V2h4v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1 2 3.4-.1.1a1.6 1.6 0 0 0-.3 1.8 1.6 1.6 0 0 0 1.5 1H20v4h-.1a1.6 1.6 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-flash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 4 3 3-3 4 5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2 1.9 5.6L19.5 9l-5.6 1.9L12 16l-1.9-5.1L4.5 9l5.6-1.4z"/><path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 15h12v6H6z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11V4h7l11 11-7 7z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h14v18l-7-4-7 4z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 11 4.6-2.3 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM5.6 13.1l1.7 1.7a6.7 6.7 0 0 1 9.4 0l1.7-1.7a9.1 9.1 0 0 0-12.8 0zM1.8 9.3l1.7 1.7a12 12 0 0 1 17 0l1.7-1.7a14.4 14.4 0 0 0-20.4 0z"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10.5v3" stroke-linecap="round"/><rect x="4" y="9" width="13" height="6" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="14" width="3" height="7" rx="1"/><rect x="7" y="10" width="3" height="11" rx="1"/><rect x="12" y="6" width="3" height="15" rx="1"/><rect x="17" y="2" width="3" height="19" rx="1"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- 左侧：页面导航 -->
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-logo">错</div>
+      <div><div class="brand-t">错题星球</div><div class="brand-s">小程序 · 高保真交互原型 v1.0</div></div>
+    </div>
+    <div class="nav-label">核心流程</div>
+    <button class="nav-item on" data-go="home"><span class="n">01</span><svg><use href="#i-home"/></svg>首页 · 学情概览</button>
+    <button class="nav-item" data-go="camera"><span class="n">02</span><svg><use href="#i-camera"/></svg>拍照录入</button>
+    <button class="nav-item" data-go="recognize"><span class="n">03</span><svg><use href="#i-sparkle"/></svg>AI 识别与归类</button>
+    <button class="nav-item" data-go="mistakes"><span class="n">04</span><svg><use href="#i-book"/></svg>错题本 · 多维筛选</button>
+    <button class="nav-item" data-go="detail"><span class="n">05</span><svg><use href="#i-bulb"/></svg>错题详情</button>
+    <div class="nav-label">题库与复习</div>
+    <button class="nav-item" data-go="practice"><span class="n">06</span><svg><use href="#i-dumbbell"/></svg>练习 · 题库</button>
+    <button class="nav-item" data-go="quiz"><span class="n">07</span><svg><use href="#i-edit"/></svg>在线答题</button>
+    <button class="nav-item" data-go="report"><span class="n">08</span><svg><use href="#i-chart"/></svg>学情报告</button>
+    <div class="nav-label">其他</div>
+    <button class="nav-item" data-go="mine"><span class="n">09</span><svg><use href="#i-user"/></svg>我的 · 设置</button>
+
+    <div class="side-note">
+      <b>设计要点</b><br>
+      ① 拍照 → OCR 切题 → AI 打标 → 人工确认，四级流水线；<br>
+      ② 归类维度：学科 / 知识点树 / 错因 / 题型 / 难度 / 来源 / 掌握度；<br>
+      ③ 题库与知识点树对齐，错题自动召回同类变式题；<br>
+      ④ 艾宾浩斯复习计划驱动每日任务。
+    </div>
+    <div class="legend">
+      <span class="dot" style="background:var(--red)"></span>未掌握　
+      <span class="dot" style="background:var(--amber)"></span>巩固中<br>
+      <span class="dot" style="background:var(--green)"></span>已掌握　
+      <span class="dot" style="background:var(--primary)"></span>主操作
+    </div>
+  </aside>
+
+  <!-- 右侧：手机舞台 -->
+  <main class="stage">
+    <div class="stage-head">
+      <div>
+        <div class="stage-title" id="stTitle">首页 · 学情概览<span>01 / 09</span></div>
+        <div class="stage-desc" id="stDesc">今日复习任务、连续打卡、薄弱知识点与最近录入，一屏掌握学习状态。</div>
+      </div>
+      <div class="stage-badge">点击左侧目录 / 底部 Tab 切换页面</div>
+    </div>
+
+    <div class="phone">
+      <div class="phone-inner">
+        <!-- 状态栏 -->
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="sb-r"><svg><use href="#i-signal"/></svg><svg><use href="#i-wifi"/></svg><svg><use href="#i-battery"/></svg></span>
+        </div>
+        <!-- 导航栏 -->
+        <div class="navbar">
+          <div class="nb-left" id="nbLeft" style="display:none"><svg><use href="#i-left"/></svg><span>返回</span></div>
+          <div class="nb-title" id="nbTitle">错题星球</div>
+          <div class="capsule"><div class="c-dots">•••</div><div><span class="c-circle"></span></div></div>
+        </div>
+
+        <div class="screen" id="screen">
+
+          <!-- ========== 01 首页 ========== -->
+          <section class="page active" id="page-home">
+            <div class="greet">
+              <div class="h1">下午好，林同学</div>
+              <div class="h2">距离期末考还有 23 天，今天也要加油呀</div>
+            </div>
+
+            <div class="hero">
+              <div class="hl">
+                <div class="t">今日复习任务</div>
+                <div class="n">12 <span>题待攻克</span></div>
+                <div class="pbar"><i style="width:33%"></i></div>
+                <div class="f">已完成 4 / 12 · 连续打卡 7 天</div>
+              </div>
+              <div class="ring">
+                <svg viewBox="0 0 76 76" width="76" height="76">
+                  <circle cx="38" cy="38" r="30" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="7"/>
+                  <circle cx="38" cy="38" r="30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"
+                    stroke-dasharray="188.5" stroke-dashoffset="125.7" transform="rotate(-90 38 38)"/>
+                  <text x="38" y="43" text-anchor="middle">33%</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="quick">
+              <button class="q" data-go="camera"><div class="qi" style="background:#FFF0E6;color:#FF7A3D"><svg><use href="#i-camera"/></svg></div>拍照录题</button>
+              <button class="q" data-go="practice"><div class="qi" style="background:#EEF1FF;color:#4B63F0"><svg><use href="#i-refresh"/></svg></div>错题再练</button>
+              <button class="q" data-go="practice"><div class="qi" style="background:#F2EEFF;color:#7B5CF0"><svg><use href="#i-target"/></svg></div>专项突破</button>
+              <button class="q" data-go="mine"><div class="qi" style="background:#EAF8F2;color:#22B07D"><svg><use href="#i-print"/></svg></div>导出打印</button>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>薄弱知识点</div><div class="card-more" data-go="report">近 30 天 <svg><use href="#i-right"/></svg></div></div>
+              <div class="weak-row"><div class="wk">二次函数图像与性质</div><div class="bar"><i style="width:82%;background:var(--red)"></i></div><div class="pct" style="color:var(--red)">82%</div></div>
+              <div class="weak-row"><div class="wk">牛顿第二定律应用</div><div class="bar"><i style="width:64%;background:var(--amber)"></i></div><div class="pct" style="color:var(--amber)">64%</div></div>
+              <div class="weak-row"><div class="wk">氧化还原反应配平</div><div class="bar"><i style="width:51%;background:var(--primary)"></i></div><div class="pct" style="color:var(--primary)">51%</div></div>
+              <div class="small muted" style="margin-top:10px;background:#F7F9FE;padding:8px;border-radius:8px">建议：优先攻克「二次函数」，已为你生成 5 道变式题</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>最近录入</div><div class="card-more" data-go="mistakes">查看全部 <svg><use href="#i-right"/></svg></div></div>
+              <div class="mini-mistake" data-go="detail">
+                <div class="mm-strip" style="background:var(--primary)"></div>
+                <div class="grow"><div class="small ell2">已知二次函数 y = x² − 2x − 3，求其与 x 轴交点坐标及顶点…</div>
+                <div class="tiny muted" style="margin-top:4px">数学 · 计算失误 · 12月月考第12题 · 2小时前</div></div>
+                <svg class="icon" style="color:#C6CDDB"><use href="#i-right"/></svg>
+              </div>
+              <div class="mini-mistake" data-go="detail" style="margin-top:9px">
+                <div class="mm-strip" style="background:var(--purple)"></div>
+                <div class="grow"><div class="small ell2">质量为 2kg 的物体在水平面上受 6N 拉力，摩擦因数 0.2，求加速度…</div>
+                <div class="tiny muted" style="margin-top:4px">物理 · 概念不清 · 周测卷第8题 · 昨天</div></div>
+                <svg class="icon" style="color:#C6CDDB"><use href="#i-right"/></svg>
+              </div>
+            </div>
+            <div class="card" data-go="report">
+              <div class="row between"><div class="card-title"><i></i>本周学情</div><div class="card-more">完整报告 <svg><use href="#i-right"/></svg></div></div>
+              <div class="wk-stat"><div><div class="v" style="color:var(--primary)">46</div><div class="l">练习题</div></div><div><div class="v" style="color:var(--green)">78%</div><div class="l">正确率</div></div><div><div class="v" style="color:var(--orange)">9</div><div class="l">新错题</div></div><div><div class="v">7</div><div class="l">打卡天数</div></div></div>
+            </div>
+          </section>
+
+          <!-- ========== 02 拍照录入 ========== -->
+          <section class="page dark-bg" id="page-camera">
+            <div class="cam-top">
+              <div class="ct-l"><svg><use href="#i-close"/></svg></div>
+              <div class="ct-l">拍照录入错题</div>
+              <div class="ct-l"><svg><use href="#i-flash"/></svg><span style="font-size:11px">闪光灯</span></div>
+            </div>
+            <div class="cam-tip">请对准试卷，保持光线充足 · 自动识别题目边界</div>
+            <div class="cam-frame">
+              <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+              <div class="paper">
+                <div class="pt">高二年级 12 月月考 · 数学</div>
+                <div class="pl"></div><div class="pl s"></div><div class="pl m"></div>
+                <div class="pq">11. <span>✗ 错</span> 已知函数 f(x) 的解析式…</div>
+                <div class="pl m"></div><div class="pl xs"></div>
+                <div class="paper-block"><span class="badge">识别中 · 第12题</span><div class="bl"></div><div class="bl" style="width:80%"></div><div class="bl" style="width:55%"></div></div>
+                <div class="pq" style="margin-top:14px">13. 如图，在 △ABC 中…</div>
+                <div class="pl"></div><div class="pl s"></div>
+              </div>
+            </div>
+            <div class="cam-modes"><span class="on">整卷扫描</span><span>单题拍摄</span><span>相册导入</span></div>
+            <div class="cam-bottom">
+              <div class="cam-side" data-sheet="album"><svg><use href="#i-image"/></svg></div>
+              <button class="shutter" id="shutter" aria-label="快门"><i></i></button>
+              <div class="cam-side" data-go="recognize"><svg><use href="#i-layers"/></svg></div>
+            </div>
+            <div class="cam-hint">整卷扫描会自动切分题目，并过滤手写笔迹</div>
+          </section>
+
+          <!-- ========== 03 AI 识别与归类 ========== -->
+          <section class="page" id="page-recognize">
+            <div class="ocr-head">
+              <svg><use href="#i-check"/></svg>
+              <div class="grow"><div class="t">识别完成，共切分出 3 道错题</div><div class="s">耗时 2.4s · 已自动过滤手写笔迹，请核对后入库</div></div>
+            </div>
+            <div class="paper-thumb">
+              <div class="ph"><svg><use href="#i-image"/></svg></div>
+              <div class="grow"><div class="small bold">12月月考_数学_第2页.jpg</div><div class="tiny muted" style="margin-top:2px">原图已保存 · 点击可重新框选</div></div>
+              <svg class="icon" style="color:#C6CDDB"><use href="#i-right"/></svg>
+            </div>
+
+            <div class="qcard sel" data-qcard>
+              <div class="qh"><div class="qno"><span class="qcheck"><svg><use href="#i-check"/></svg></span>第 12 题</div><span class="tag green">置信度 96%</span></div>
+              <div class="qstem">已知二次函数 <span class="formula">y = x² − 2x − 3</span>，求其图像与 x 轴的交点坐标及顶点坐标。</div>
+              <div class="qans"><div class="wrong"><b>我的答案</b>(−1, 0), (3, 0)；顶点 (1, −3) ✗ 计算错</div><div class="right"><b>正确答案</b>(−1, 0), (3, 0)；顶点 (1, −4)</div></div>
+              <div class="ai-line"><svg><use href="#i-sparkle"/></svg>AI 自动归类（可修改）</div>
+              <div class="tagline">
+                <span class="tag blue">数学</span><span class="tag purple">二次函数</span><span class="tag purple">图像与性质</span>
+                <span class="tag red">计算失误</span><span class="tag amber">解答题</span><span class="tag gray">难度 ★★★</span>
+              </div>
+              <div class="qfoot"><button class="qf-b" data-sheet="editTag"><svg><use href="#i-edit"/></svg>修改标签</button><button class="qf-b" data-sheet="editStem"><svg><use href="#i-edit"/></svg>编辑题干</button><button class="qf-b" data-sheet="reShoot"><svg><use href="#i-refresh"/></svg>重新框选</button></div>
+            </div>
+
+            <div class="qcard sel" data-qcard>
+              <div class="qh"><div class="qno"><span class="qcheck"><svg><use href="#i-check"/></svg></span>第 15 题</div><span class="tag green">置信度 93%</span></div>
+              <div class="qstem">若不等式 <span class="formula">x² − (a+1)x + a &lt; 0</span> 的解集为 (1, 3)，求实数 a 的值。</div>
+              <div class="qans"><div class="wrong"><b>我的答案</b>空题未作答</div><div class="right"><b>正确答案</b>a = 3</div></div>
+              <div class="ai-line"><svg><use href="#i-sparkle"/></svg>AI 自动归类（可修改）</div>
+              <div class="tagline"><span class="tag blue">数学</span><span class="tag purple">一元二次不等式</span><span class="tag red">思路卡壳</span><span class="tag amber">填空题</span><span class="tag gray">难度 ★★★★</span></div>
+              <div class="qfoot"><button class="qf-b" data-sheet="editTag"><svg><use href="#i-edit"/></svg>修改标签</button><button class="qf-b" data-sheet="editStem"><svg><use href="#i-edit"/></svg>编辑题干</button><button class="qf-b" data-sheet="reShoot"><svg><use href="#i-refresh"/></svg>重新框选</button></div>
+            </div>
+
+            <div class="qcard" data-qcard>
+              <div class="qh"><div class="qno"><span class="qcheck"></span>第 17 题</div><span class="tag amber">置信度 71% · 建议核对</span></div>
+              <div class="qstem">如图，直线与抛物线交于 A、B 两点，求弦长 |AB|…（图形未完整识别）</div>
+              <div class="qans"><div class="wrong"><b>我的答案</b>未填写</div><div class="right"><b>正确答案</b>待补充</div></div>
+              <div class="tagline"><span class="tag blue">数学</span><span class="tag purple">解析几何</span><span class="tag gray">待确认</span></div>
+              <div class="qfoot"><button class="qf-b" data-sheet="editStem"><svg><use href="#i-edit"/></svg>补全题目</button><button class="qf-b" data-sheet="reShoot"><svg><use href="#i-camera"/></svg>补拍图形</button></div>
+            </div>
+
+            <div class="floatbar">
+              <div class="small muted" style="white-space:nowrap">已选 <b style="color:var(--primary)" id="selCount">2</b> 题</div>
+              <button class="btn" id="confirmIn" style="flex:1"><svg><use href="#i-check"/></svg>确认入库并生成复习计划</button>
+            </div>
+          </section>
+
+          <!-- ========== 04 错题本 ========== -->
+          <section class="page" id="page-mistakes">
+            <div class="searchbar"><svg><use href="#i-search"/></svg><span>搜索题目、知识点或试卷名</span><button class="sbtn" data-sheet="filter"><svg style="width:13px;height:13px"><use href="#i-filter"/></svg>筛选</button></div>
+            <div class="chip-row" data-chips>
+              <button class="chip on">全部学科</button><button class="chip">数学</button><button class="chip">物理</button><button class="chip">化学</button><button class="chip">语文</button><button class="chip">英语</button><button class="chip">生物</button>
+            </div>
+            <div class="stat-strip">
+              <div><div class="v">128</div><div class="l">全部错题</div></div>
+              <div><div class="v" style="color:var(--red)">42</div><div class="l">未掌握</div></div>
+              <div><div class="v" style="color:var(--amber)">57</div><div class="l">巩固中</div></div>
+              <div><div class="v" style="color:var(--green)">29</div><div class="l">已掌握</div></div>
+            </div>
+            <div class="chip-row" data-chips style="margin-bottom:10px">
+              <button class="chip soft-on">全部状态</button><button class="chip">未掌握</button><button class="chip">巩固中</button><button class="chip">已掌握</button><button class="chip">待复习</button>
+            </div>
+            <div class="filter-row">
+              <button class="f" data-sheet="kp">知识点 <svg><use href="#i-down"/></svg></button>
+              <button class="f" data-sheet="cause">错因 <svg><use href="#i-down"/></svg></button>
+              <button class="f" data-sheet="source">来源 <svg><use href="#i-down"/></svg></button>
+              <button class="f" data-sheet="sort">时间 <svg><use href="#i-down"/></svg></button>
+            </div>
+
+            <div class="mcard" data-go="detail">
+              <div class="strip" style="background:var(--primary)"></div>
+              <div class="body">
+                <div class="mh"><span class="subject">数学 · 12月月考 第12题</span><span class="tag red">未掌握</span></div>
+                <div class="stem ell2">已知二次函数 y = x² − 2x − 3，求其图像与 x 轴的交点坐标及顶点坐标。</div>
+                <div class="tagline"><span class="tag blue">二次函数</span><span class="tag purple">图像与性质</span><span class="tag red">计算失误</span><span class="tag gray">★★★</span></div>
+                <div class="meta"><span>12-05 录入 · 复习 2 次</span><span class="mastery"><span class="dot" style="background:var(--red)"></span>下次复习 12-08</span></div>
+              </div>
+            </div>
+
+            <div class="mcard" data-go="detail">
+              <div class="strip" style="background:var(--purple)"></div>
+              <div class="body">
+                <div class="mh"><span class="subject">物理 · 周测卷 第8题</span><span class="tag amber">巩固中</span></div>
+                <div class="stem ell2">质量为 2kg 的物体在水平面上受 6N 水平拉力，动摩擦因数 0.2，求物体加速度。</div>
+                <div class="tagline"><span class="tag blue">牛顿第二定律</span><span class="tag purple">受力分析</span><span class="tag red">概念不清</span><span class="tag gray">★★★</span></div>
+                <div class="meta"><span>12-04 录入 · 复习 3 次</span><span class="mastery"><span class="dot" style="background:var(--amber)"></span>今日待复习</span></div>
+              </div>
+            </div>
+
+            <div class="mcard" data-go="detail">
+              <div class="strip" style="background:var(--teal)"></div>
+              <div class="body">
+                <div class="mh"><span class="subject">化学 · 单元测 第14题</span><span class="tag red">未掌握</span></div>
+                <div class="stem ell2">配平氧化还原反应方程式：KMnO₄ + HCl → KCl + MnCl₂ + Cl₂↑ + H₂O</div>
+                <div class="tagline"><span class="tag blue">氧化还原反应</span><span class="tag purple">方程式配平</span><span class="tag red">审题偏差</span><span class="tag gray">★★★★</span></div>
+                <div class="meta"><span>12-03 录入 · 复习 1 次</span><span class="mastery"><span class="dot" style="background:var(--red)"></span>已逾期 1 天</span></div>
+              </div>
+            </div>
+
+            <div class="mcard" data-go="detail">
+              <div class="strip" style="background:var(--orange)"></div>
+              <div class="body">
+                <div class="mh"><span class="subject">英语 · 模拟卷 完形填空</span><span class="tag green">已掌握</span></div>
+                <div class="stem ell2">The scientist's findings, though initially ___, were later confirmed by…</div>
+                <div class="tagline"><span class="tag blue">完形填空</span><span class="tag purple">上下文逻辑</span><span class="tag amber">词汇辨析</span><span class="tag gray">★★</span></div>
+                <div class="meta"><span>11-28 录入 · 复习 5 次</span><span class="mastery"><span class="dot" style="background:var(--green)"></span>已归档</span></div>
+              </div>
+            </div>
+
+            <button class="btn ghost" data-go="camera" style="margin-top:4px"><svg><use href="#i-plus"/></svg>继续录入错题</button>
+          </section>
+
+          <!-- ========== 05 错题详情 ========== -->
+          <section class="page" id="page-detail">
+            <div class="breadcrumb">数学 <svg><use href="#i-right"/></svg> 函数与导数 <svg><use href="#i-right"/></svg> 二次函数 <svg><use href="#i-right"/></svg> <b>图像与性质</b></div>
+            <div class="card">
+              <div class="row between" style="margin-bottom:10px">
+                <div class="row" style="gap:6px"><span class="tag blue">解答题</span><span class="tag gray">★★★☆☆</span></div>
+                <span class="tiny muted">12月月考 · 第12题</span>
+              </div>
+              <div class="qtitle">已知二次函数 <span class="formula">y = x² − 2x − 3</span>，求其图像与 <span class="formula">x</span> 轴的交点坐标及顶点坐标。</div>
+              <div class="ansbox">
+                <div class="ab w"><div class="lab" style="color:var(--red)"><svg><use href="#i-close"/></svg>我的答案</div>(−1, 0), (3, 0)<br>顶点 (1, −3) <span style="text-decoration:line-through;opacity:.6">← 配方错误</span></div>
+                <div class="ab r"><div class="lab" style="color:var(--green)"><svg><use href="#i-check"/></svg>正确答案</div>(−1, 0), (3, 0)<br>顶点 (1, −4)</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>AI 分步解析</div><span class="tag purple"><svg class="icon" style="width:11px;height:11px;vertical-align:-2px"><use href="#i-sparkle"/></svg> 智能生成</span></div>
+              <div class="analyse">
+                <div class="step"><span class="sn">1</span><div>配方：<span class="formula">y = (x − 1)² − 4</span>，故顶点为 (1, −4)。你算成 −3，是把常数项 −3 直接当作顶点纵坐标了。</div></div>
+                <div class="step"><span class="sn">2</span><div>令 <span class="formula">y = 0</span>，解 <span class="formula">x² − 2x − 3 = 0</span> 得 <span class="formula">x = −1</span> 或 <span class="formula">x = 3</span>，交点 (−1,0)、(3,0)。</div></div>
+                <div class="step"><span class="sn">3</span><div><b>易错提醒</b>：顶点纵坐标一定要通过配方或公式 <span class="formula">(4ac − b²)/4a</span> 计算，不能直接用常数项。</div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>错因与笔记</div><button class="card-more" data-sheet="editCause">修改 <svg><use href="#i-right"/></svg></button></div>
+              <div class="tagline" style="margin-bottom:10px"><span class="tag red">计算失误</span><span class="tag amber">配方不熟练</span><span class="tag gray">首次出错</span></div>
+              <div class="note-box" data-sheet="note">记一笔：以后求顶点必须先配方，别跳步…（点击编辑）</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>复习记录</div><span class="tag red">未掌握</span></div>
+              <div class="timeline">
+                <div class="tl-item"><div class="bold">第 3 次复习 · 今日待完成</div><div class="d">计划 12-08 · 艾宾浩斯第 3 天</div></div>
+                <div class="tl-item"><div>第 2 次复习 · 仍出错</div><div class="d">12-06 · 答题用时 3'12"</div></div>
+                <div class="tl-item"><div>第 1 次复习 · 仍出错</div><div class="d">12-05 · 录入当天</div></div>
+              </div>
+            </div>
+
+            <div class="card" style="background:linear-gradient(120deg,#F5F1FF,#EEF1FF);border:1px solid #E4E0FF">
+              <div class="row" style="gap:9px"><div style="width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--purple)"><svg><use href="#i-sparkle"/></svg></div>
+              <div class="grow"><div class="small bold">为你找到 5 道同类变式题</div><div class="tiny muted">同知识点「二次函数图像与性质」· 难度 ±1</div></div></div>
+            </div>
+
+            <div class="floatbar">
+              <button class="btn gray" style="flex:0 0 40%" data-sheet="plan"><svg><use href="#i-calendar"/></svg>调整复习计划</button>
+              <button class="btn" style="flex:1" data-go="practice"><svg><use href="#i-target"/></svg>举一反三练习</button>
+            </div>
+          </section>
+
+          <!-- ========== 06 练习 / 题库 ========== -->
+          <section class="page" id="page-practice">
+            <div class="practice-hero">
+              <div class="ph-tag"><svg style="width:11px;height:11px"><use href="#i-sparkle"/></svg>基于你的错题智能生成</div>
+              <div class="ph-t">今日「举一反三」练习</div>
+              <div class="ph-s">从 12 道近期错题中匹配同知识点变式题，覆盖 二次函数 / 牛顿第二定律 / 氧化还原</div>
+              <div class="ph-b"><span class="small muted">5 题 · 约 8 分钟 · 难度自适应</span><button class="btn btn-sm" data-go="quiz">开始练习</button></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>专项突破</div><div class="card-more" data-sheet="kpTree">知识点树 <svg><use href="#i-right"/></svg></div></div>
+              <div class="grid2">
+                <div class="kp-cell" data-go="quiz"><div class="kn">二次函数图像与性质</div><div class="kb"><i style="width:32%;background:var(--red)"></i></div><div class="ks"><span>掌握度 32%</span><span>18 题</span></div></div>
+                <div class="kp-cell" data-go="quiz"><div class="kn">一元二次不等式</div><div class="kb"><i style="width:48%;background:var(--amber)"></i></div><div class="ks"><span>掌握度 48%</span><span>12 题</span></div></div>
+                <div class="kp-cell" data-go="quiz"><div class="kn">牛顿第二定律</div><div class="kb"><i style="width:55%;background:var(--amber)"></i></div><div class="ks"><span>掌握度 55%</span><span>24 题</span></div></div>
+                <div class="kp-cell" data-go="quiz"><div class="kn">氧化还原配平</div><div class="kb"><i style="width:38%;background:var(--red)"></i></div><div class="ks"><span>掌握度 38%</span><span>16 题</span></div></div>
+                <div class="kp-cell" data-go="quiz"><div class="kn">受力分析</div><div class="kb"><i style="width:72%;background:var(--green)"></i></div><div class="ks"><span>掌握度 72%</span><span>20 题</span></div></div>
+                <div class="kp-cell" data-go="quiz"><div class="kn">完形填空逻辑</div><div class="kb"><i style="width:86%;background:var(--green)"></i></div><div class="ks"><span>掌握度 86%</span><span>30 题</span></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>练习方式</div></div>
+              <div class="entry-row" data-go="quiz"><div class="ei" style="background:var(--primary-l);color:var(--primary)"><svg><use href="#i-refresh"/></svg></div><div class="grow"><div class="et">错题再练</div><div class="ed">按艾宾浩斯计划重做原错题，隐藏答案</div></div><svg class="icon" style="color:#C6CDDB"><use href="#i-right"/></svg></div>
+              <div class="entry-row" data-sheet="paperGen"><div class="ei" style="background:#FFF0E6;color:var(--orange)"><svg><use href="#i-print"/></svg></div><div class="grow"><div class="et">组卷打印</div><div class="ed">按学科/知识点/错因生成 PDF 试卷</div></div><svg class="icon" style="color:#C6CDDB"><use href="#i-right"/></svg></div>
+              <div class="entry-row" data-sheet="bank"><div class="ei" style="background:#EAF8F2;color:var(--green)"><svg><use href="#i-layers"/></svg></div><div class="grow"><div class="et">同步题库</div><div class="ed">人教版 · 教材章节 + 近 5 年真题 12.8 万题</div></div><svg class="icon" style="color:#C6CDDB"><use href="#i-right"/></svg></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>本周练习</div><div class="card-more" data-go="report">学情报告 <svg><use href="#i-right"/></svg></div></div>
+              <div class="wk-stat"><div><div class="v" style="color:var(--primary)">46</div><div class="l">已练题目</div></div><div><div class="v" style="color:var(--green)">78%</div><div class="l">正确率</div></div><div><div class="v" style="color:var(--orange)">6</div><div class="l">攻克知识点</div></div><div><div class="v">3.2h</div><div class="l">学习时长</div></div></div>
+            </div>
+          </section>
+
+          <!-- ========== 07 在线答题 ========== -->
+          <section class="page" id="page-quiz">
+            <div class="quiz-top"><span class="small bold">2 / 5</span><div class="qp"><i style="width:40%"></i></div><button class="small muted" data-go="practice">退出</button></div>
+            <div class="row" style="gap:6px;margin-bottom:12px"><span class="tag blue">数学</span><span class="tag purple">二次函数图像与性质</span><span class="tag gray">★★★</span><span class="tag amber">变式题</span></div>
+            <div class="card">
+              <div class="qtitle">若二次函数 <span class="formula">y = x² − 4x + m</span> 的图像顶点在直线 <span class="formula">y = −2</span> 上，则 m 的值为（　）</div>
+              <div style="margin-top:14px" id="optList">
+                <button class="opt" data-opt="A"><span class="ol">A</span><span class="ot">m = 6</span></button>
+                <button class="opt" data-opt="B"><span class="ol">B</span><span class="ot">m = 2</span></button>
+                <button class="opt" data-opt="C"><span class="ol">C</span><span class="ot">m = −2</span></button>
+                <button class="opt" data-opt="D"><span class="ol">D</span><span class="ot">m = 4</span></button>
+              </div>
+              <div id="fbArea"></div>
+            </div>
+            <div class="quiz-actions">
+              <button class="qa" id="favBtn"><svg><use href="#i-bookmark"/></svg>收藏</button>
+              <button class="qa" id="addBtn"><svg><use href="#i-plus"/></svg>加入错题本</button>
+              <button class="qa" data-sheet="hint"><svg><use href="#i-bulb"/></svg>查看提示</button>
+            </div>
+            <div class="floatbar" style="margin-top:14px">
+              <button class="btn gray" style="flex:0 0 32%" id="prevQ">上一题</button>
+              <button class="btn" style="flex:1" id="submitQ">提交答案</button>
+            </div>
+          </section>
+
+          <!-- ========== 08 学情报告 ========== -->
+          <section class="page" id="page-report">
+            <div class="seg" data-chips="seg"><div class="on">本周</div><div>本月</div><div>本学期</div></div>
+            <div class="stat4">
+              <div class="s"><div class="v">128</div><div class="l">累计错题</div></div>
+              <div class="s"><div class="v" style="color:var(--green)">29 <small>道</small></div><div class="l">已掌握 / 掌握率 23%</div></div>
+              <div class="s"><div class="v" style="color:var(--primary)">46 <small>题</small></div><div class="l">本周练习</div></div>
+              <div class="s"><div class="v" style="color:var(--orange)">78<small>%</small></div><div class="l">本周正确率 ↑6%</div></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>学科掌握度</div><span class="tiny muted">五维雷达</span></div>
+              <div class="radar-wrap">
+                <svg viewBox="0 0 200 190" width="220" height="200">
+                  <g fill="none" stroke="#E7EBF4" stroke-width="1">
+                    <polygon points="100,25 166.6,73.4 141.1,151.6 58.9,151.6 33.4,73.4"/>
+                    <polygon points="100,48.3 146.6,80.1 130.9,137.3 69.1,137.3 53.4,80.1"/>
+                    <polygon points="100,71.7 126.7,86.8 120.6,122.9 79.4,122.9 73.3,86.8"/>
+                  </g>
+                  <g stroke="#E7EBF4" stroke-width="1"><path d="M100 95 100 25M100 95 166.6 73.4M100 95 141.1 151.6M100 95 58.9 151.6M100 95 33.4 73.4"/></g>
+                  <polygon points="100,42 152,80.3 128.7,140.1 69.4,131.5 49.5,78.3" fill="rgba(75,99,240,.18)" stroke="#4B63F0" stroke-width="2" stroke-linejoin="round"/>
+                  <g fill="#4B63F0"><circle cx="100" cy="42" r="3"/><circle cx="152" cy="80.3" r="3"/><circle cx="128.7" cy="140.1" r="3"/><circle cx="69.4" cy="131.5" r="3"/><circle cx="49.5" cy="78.3" r="3"/></g>
+                  <g font-size="10" fill="#78839A" text-anchor="middle"><text x="100" y="16">数学 62</text><text x="182" y="70">物理 71</text><text x="152" y="170">化学 58</text><text x="48" y="170">英语 86</text><text x="18" y="70">语文 74</text></g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>错因分布</div><span class="tiny muted">共 128 题</span></div>
+              <div class="cause-row"><span class="cn">概念不清</span><div class="cb"><i style="width:34%;background:var(--primary)"></i></div><span class="cv">44</span></div>
+              <div class="cause-row"><span class="cn">计算失误</span><div class="cb"><i style="width:26%;background:var(--purple)"></i></div><span class="cv">33</span></div>
+              <div class="cause-row"><span class="cn">思路卡壳</span><div class="cb"><i style="width:19%;background:var(--orange)"></i></div><span class="cv">24</span></div>
+              <div class="cause-row"><span class="cn">审题偏差</span><div class="cb"><i style="width:12%;background:var(--teal)"></i></div><span class="cv">15</span></div>
+              <div class="cause-row"><span class="cn">知识遗忘</span><div class="cb"><i style="width:9%;background:var(--amber)"></i></div><span class="cv">12</span></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>正确率趋势</div><span class="tiny muted">近 6 周</span></div>
+              <svg viewBox="0 0 300 110" width="100%" height="110">
+                <defs><linearGradient id="grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4B63F0" stop-opacity=".22"/><stop offset="100%" stop-color="#4B63F0" stop-opacity="0"/></linearGradient></defs>
+                <g stroke="#EDF0F6" stroke-width="1"><path d="M0 20h300M0 50h300M0 80h300"/></g>
+                <path d="M15 78 65 70 115 62 165 55 215 42 285 32 285 105 15 105Z" fill="url(#grad)"/>
+                <polyline points="15,78 65,70 115,62 165,55 215,42 285,32" fill="none" stroke="#4B63F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <g fill="#fff" stroke="#4B63F0" stroke-width="2"><circle cx="15" cy="78" r="3.2"/><circle cx="65" cy="70" r="3.2"/><circle cx="115" cy="62" r="3.2"/><circle cx="165" cy="55" r="3.2"/><circle cx="215" cy="42" r="3.2"/><circle cx="285" cy="32" r="3.2"/></g>
+                <g font-size="9" fill="#9AA4B8" text-anchor="middle"><text x="15" y="107">第1周</text><text x="65" y="107">第2周</text><text x="115" y="107">第3周</text><text x="165" y="107">第4周</text><text x="215" y="107">第5周</text><text x="285" y="107">本周</text></g>
+              </svg>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title"><i></i>薄弱学科排行</div></div>
+              <div class="rank-row"><span class="rk top">1</span><div class="grow"><div class="small bold">化学</div><div class="tiny muted">氧化还原反应 · 38 题未掌握</div></div><span class="tag red">58%</span></div>
+              <div class="rank-row"><span class="rk top">2</span><div class="grow"><div class="small bold">数学</div><div class="tiny muted">二次函数 · 42 题未掌握</div></div><span class="tag red">62%</span></div>
+              <div class="rank-row"><span class="rk">3</span><div class="grow"><div class="small bold">物理</div><div class="tiny muted">力学综合 · 26 题未掌握</div></div><span class="tag amber">71%</span></div>
+            </div>
+            <div class="advice"><b>本周建议</b>：计算失误类错题占比 26%，且集中在数学配方与化学方程式配平。建议每天做 5 分钟「限时计算训练」，并在录入时勾选「计算失误」标签以便专项复习。</div>
+          </section>
+
+          <!-- ========== 09 我的 ========== -->
+          <section class="page" id="page-mine">
+            <div class="profile">
+              <div class="avatar">林</div>
+              <div class="grow"><div class="pn">林同学</div><div class="pd">高二 · 人教版 · 已加入 86 天</div><div class="vip">✧ 进阶版会员</div></div>
+              <svg class="icon" style="opacity:.8"><use href="#i-right"/></svg>
+            </div>
+            <div class="m3"><div><div class="v">128</div><div class="l">累计错题</div></div><div><div class="v">46</div><div class="l">本周练习</div></div><div><div class="v">7</div><div class="l">连续打卡</div></div></div>
+
+            <div class="card" style="padding:13px">
+              <div class="row between"><div class="small bold">本月 OCR 识别额度</div><div class="small" style="color:var(--primary)">86 / 100 次</div></div>
+              <div class="quota"><i style="width:86%"></i></div>
+              <div class="tiny muted" style="margin-top:6px">每日 00:00 更新免费 10 次，会员不限次</div>
+            </div>
+
+            <div class="list">
+              <div class="li" data-sheet="subject"><div class="lic" style="background:var(--primary-l);color:var(--primary)"><svg><use href="#i-layers"/></svg></div><div class="lt">我的学科与教材</div><div class="lv">6 学科 · 人教版</div><svg class="icon lar"><use href="#i-right"/></svg></div>
+              <div class="li" data-sheet="remind"><div class="lic" style="background:#FFF0E6;color:var(--orange)"><svg><use href="#i-bell"/></svg></div><div class="lt">复习提醒</div><div class="lv">每天 19:30</div><svg class="icon lar"><use href="#i-right"/></svg></div>
+              <div class="li" data-sheet="export"><div class="lic" style="background:#EAF8F2;color:var(--green)"><svg><use href="#i-download"/></svg></div><div class="lt">错题本导出 / 打印</div><div class="lv">PDF · 隐藏答案版</div><svg class="icon lar"><use href="#i-right"/></svg></div>
+              <div class="li" data-sheet="planCfg"><div class="lic" style="background:#F2EEFF;color:var(--purple)"><svg><use href="#i-calendar"/></svg></div><div class="lt">复习计划设置</div><div class="lv">艾宾浩斯 · 1/3/7/15/30 天</div><svg class="icon lar"><use href="#i-right"/></svg></div>
+              <div class="li" data-sheet="privacy"><div class="lic" style="background:#EEF4FF;color:#5A8CF0"><svg><use href="#i-shield"/></svg></div><div class="lt">隐私与数据</div><div class="lv">原图仅本人可见</div><svg class="icon lar"><use href="#i-right"/></svg></div>
+              <div class="li" data-sheet="help"><div class="lic" style="background:#F2F4F9;color:#77809A"><svg><use href="#i-bulb"/></svg></div><div class="lt">帮助与反馈</div><div class="lv"></div><svg class="icon lar"><use href="#i-right"/></svg></div>
+            </div>
+            <div class="tiny muted" style="text-align:center;margin-top:16px">错题星球 v1.0.0 · 原型演示</div>
+          </section>
+
+        </div><!-- /screen -->
+
+        <!-- 底部 TabBar -->
+        <div class="tabbar">
+          <button class="tab on" data-go="home"><svg><use href="#i-home"/></svg>首页</button>
+          <button class="tab" data-go="mistakes"><svg><use href="#i-book"/></svg>错题本</button>
+          <button class="tab mid"></button>
+          <button class="tab" data-go="practice"><svg><use href="#i-dumbbell"/></svg>练习</button>
+          <button class="tab" data-go="mine"><svg><use href="#i-user"/></svg>我的</button>
+          <button class="tab-fab" data-go="camera" aria-label="拍照录入"><svg><use href="#i-camera"/></svg></button>
+          <div class="tab-fab-label">拍照录题</div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+
+    <div class="stage-foot">
+      <b>交互提示：</b>点击底部 Tab 或左侧目录切换页面；拍照页点白色快门进入 AI 识别结果；识别页可勾选/取消题目并「确认入库」；错题本点任意卡片进入详情；答题页选择选项后「提交答案」可看到判题反馈；筛选项会弹出底部面板。<br>
+      <b>配色约定：</b>红色 = 未掌握 / 答错，橙色 = 巩固中 / 主录入按钮，绿色 = 已掌握 / 答对，蓝紫 = 品牌主色。
+    </div>
+  </main>
+</div>
+
+<!-- 底部弹层 -->
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-title" id="shTitle">筛选</div>
+  <div class="sheet-sub" id="shSub">选择条件后自动刷新错题列表</div>
+  <div id="shBody"></div>
+  <button class="btn" id="shClose" style="margin-top:16px">完成</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PAGES = {
+  home:      {t:'首页 · 学情概览',   n:'01 / 09', d:'今日复习任务、连续打卡、薄弱知识点与最近录入，一屏掌握学习状态。', nav:'错题星球', tab:'home'},
+  camera:    {t:'拍照录入',          n:'02 / 09', d:'支持整卷扫描 / 单题拍摄 / 相册导入；自动矫正透视、切分题目、过滤手写笔迹。', nav:'拍照录入', tab:''},
+  recognize: {t:'AI 识别与归类',     n:'03 / 09', d:'OCR 切题后自动打标签（学科 / 知识点 / 错因 / 题型 / 难度），低置信度题提示人工核对。', nav:'识别结果', tab:''},
+  mistakes:  {t:'错题本 · 多维筛选', n:'04 / 09', d:'按学科、掌握度、知识点、错因、来源、时间六个维度任意组合筛选。', nav:'我的错题本', tab:'mistakes'},
+  detail:    {t:'错题详情',          n:'05 / 09', d:'原题 / 我的答案 / 正确答案 / AI 分步解析 / 错因笔记 / 复习时间轴，并召回同类变式题。', nav:'错题详情', tab:''},
+  practice:  {t:'练习 · 题库',       n:'06 / 09', d:'举一反三练习、知识点专项突破、错题再练、组卷打印、同步真题库。', nav:'练习与题库', tab:'practice'},
+  quiz:      {t:'在线答题',          n:'07 / 09', d:'客观题即时判题、主观题对照答案自评，作答结果回写掌握度与复习计划。', nav:'举一反三 · 2/5', tab:''},
+  report:    {t:'学情报告',          n:'08 / 09', d:'学科雷达、错因分布、正确率趋势、薄弱排行与个性化学习建议。', nav:'学情报告', tab:''},
+  mine:      {t:'我的 · 设置',       n:'09 / 09', d:'学科与教材版本、复习提醒、导出打印、艾宾浩斯计划与识别额度管理。', nav:'我的', tab:'mine'}
+};
+const NAV_INDEX = {home:1,camera:2,recognize:3,mistakes:4,detail:5,practice:6,quiz:7,report:8,mine:9};
+const screen = document.getElementById('screen');
+let cur = 'home';
+
+function go(id){
+  if(!PAGES[id]) return;
+  cur = id;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const p = PAGES[id];
+  document.getElementById('stTitle').innerHTML = p.t + '<span>'+p.n+'</span>';
+  document.getElementById('stDesc').textContent = p.d;
+  document.getElementById('nbTitle').textContent = p.nav;
+  const back = ['recognize','detail','quiz','report','camera'].includes(id);
+  document.getElementById('nbLeft').style.display = back ? 'flex' : 'none';
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('on', b.dataset.go===id));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.go===p.tab));
+  document.querySelector('.phone-inner').classList.toggle('dark', id==='camera');
+  document.querySelector('.phone-inner').classList.toggle('no-tab', ['camera','recognize','detail','quiz','report'].includes(id));
+  screen.scrollTop = 0;
+  closeSheet();
+}
+document.addEventListener('click', e=>{
+  const g = e.target.closest('[data-go]');
+  if(g){ go(g.dataset.go); return; }
+});
+
+/* 返回按钮 */
+document.getElementById('nbLeft').addEventListener('click', ()=>{
+  const backMap = {recognize:'camera', detail:'mistakes', quiz:'practice', report:'home', camera:'home'};
+  go(backMap[cur] || 'home');
+});
+
+/* chips 互斥（每行独立） */
+document.querySelectorAll('[data-chips]').forEach(group=>{
+  group.addEventListener('click', e=>{
+    const c = e.target.closest('.chip, .seg div');
+    if(!c) return;
+    group.querySelectorAll('.chip, .seg div').forEach(x=>x.classList.remove('on','soft-on'));
+    c.classList.add(group.dataset.chips==='seg' ? 'on' : 'soft-on');
+    if(group.querySelectorAll('.chip').length && !group.dataset.chips) c.classList.remove('soft-on'), c.classList.add('on');
+  });
+});
+
+/* toast */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+/* 弹层 */
+const mask = document.getElementById('mask'), sheet = document.getElementById('sheet');
+const SHEETS = {
+  filter:   ['筛选错题','可多选，组合条件即时生效', ['掌握度：全部 / 未掌握 / 巩固中 / 已掌握','错因：概念不清 / 计算失误 / 思路卡壳 / 审题偏差 / 知识遗忘','题型：选择 / 填空 / 解答 / 证明 / 实验','时间：近 7 天 / 近 30 天 / 本学期']],
+  kp:       ['选择知识点','数学 › 函数与导数', ['全部知识点','二次函数','一元二次不等式','函数的单调性','导数及其应用','三角函数','数列']],
+  cause:    ['选择错因','可查看该类错因的集中分布', ['全部错因','概念不清','计算失误','审题偏差','思路卡壳','知识遗忘','表达不规范','时间不够']],
+  source:   ['选择来源','按试卷 / 考试类型过滤', ['全部来源','12月月考','周测卷','单元测','期末模拟','高考真题','日常作业']],
+  sort:     ['排序方式','', ['按录入时间 ↓','按录入时间 ↑','按难度 ↓','按复习次数 ↓','按掌握度 ↑']],
+  editTag:  ['修改 AI 标签','标签会影响后续复习计划与推题', ['学科：数学 / 物理 / 化学 / 语文 / 英语 / 生物','知识点：二次函数 / 图像与性质','错因：计算失误 / 配方不熟练','难度：★ / ★★ / ★★★ / ★★★★ / ★★★★★','题型：解答题']],
+  editStem: ['编辑题干','OCR 识别有误可手动修正，支持公式与图片', ['重新框选题目区域','手动修改文字','插入公式 / 上传图形','补充正确答案与解析']],
+  reShoot:  ['重新框选 / 补拍','', ['重新框选题目边界','补拍几何图形','从相册选择原图']],
+  editCause:['修改错因','', ['概念不清','计算失误','审题偏差','思路卡壳','知识遗忘','表达不规范','时间不够']],
+  note:     ['我的笔记','仅自己可见，复习时会一并展示', []],
+  plan:     ['调整复习计划','当前：艾宾浩斯 1/3/7/15/30 天', ['使用艾宾浩斯默认计划','自定义间隔（1/2/4/7/15 天）','加入今日优先复习','暂停该题复习']],
+  kpTree:   ['知识点树','数学 › 函数与导数 › 二次函数', ['二次函数','　├ 图像与性质','　├ 解析式求法','　├ 最值与范围','　└ 与一元二次不等式','一元二次不等式','函数的单调性']],
+  paperGen: ['生成打印试卷','导出 PDF，可勾选是否含答案', ['选择范围：未掌握错题（42 题）','选择学科：数学 + 物理 + 化学','版式：每题留白作答区','☐ 附带答案与解析（单独页）','生成 PDF（约 8 页）']],
+  bank:     ['同步题库','按教材章节浏览，题目均关联知识点树', ['数学 · 人教A版 必修一','　├ 第一章 集合与函数','　├ 第二章 一元二次函数','物理 · 人教版 必修一','化学 · 人教版 必修一','近 5 年高考真题']],
+  hint:     ['解题提示','先看提示，再尝试独立完成', ['把解析式配方成 y = (x − h)² + k 的形式','顶点纵坐标即为 k，令 k = −2 求 m']],
+  album:    ['从相册导入','支持一次选择最多 9 张试卷照片', ['最近项目','相机胶卷','微信聊天图片']],
+  subject:  ['我的学科与教材','不同教材版本对应不同知识点树', ['✓ 数学 · 人教A版','✓ 物理 · 人教版','✓ 化学 · 人教版','✓ 语文 · 统编版','✓ 英语 · 外研版','✓ 生物 · 人教版','＋ 添加学科']],
+  remind:   ['复习提醒','通过微信服务通知推送', ['每天 19:30 提醒（已开启）','仅工作日提醒','考试前 7 天加强提醒','关闭提醒']],
+  export:   ['导出 / 打印','', ['全部错题 PDF（含答案）','未掌握错题 PDF（隐藏答案）','按知识点分册导出','发送到微信文件传输助手']],
+  planCfg:  ['复习计划设置','艾宾浩斯遗忘曲线', ['标准：1 / 3 / 7 / 15 / 30 天','紧凑：1 / 2 / 4 / 7 / 15 天','自定义间隔','每日最大复习题量：20 题']],
+  privacy:  ['隐私与数据','未成年人数据仅用于本人学习', ['试卷原图加密存储','不对外共享题目数据','注销并删除全部数据']],
+  help:     ['帮助与反馈','', ['拍照识别不准怎么办？','如何修改知识点标签？','题库题目来源说明','提交反馈']]
+};
+function openSheet(key){
+  const s = SHEETS[key] || ['选项','', ['确定']];
+  document.getElementById('shTitle').textContent = s[0];
+  document.getElementById('shSub').textContent = s[1] || '点击选项即可应用';
+  const body = document.getElementById('shBody');
+  if(s[2].length === 0){
+    body.innerHTML = '<div class="note-box" contenteditable="true" style="min-height:80px;outline:none">在这里写下你的复习心得…</div>';
+  } else {
+    body.innerHTML = '<div class="sheet-sec">可选项</div>' + s[2].map(x=>`<button class="chip" style="display:block;width:100%;text-align:left;margin-bottom:7px;padding:10px 12px" data-sheet-opt="${x.replace(/"/g,'')}">${x}</button>`).join('');
+  }
+  mask.classList.add('show'); sheet.classList.add('show');
+}
+function closeSheet(){ mask.classList.remove('show'); sheet.classList.remove('show'); }
+document.addEventListener('click', e=>{
+  const s = e.target.closest('[data-sheet]');
+  if(s){ openSheet(s.dataset.sheet); return; }
+  const o = e.target.closest('[data-sheet-opt]');
+  if(o){ document.querySelectorAll('[data-sheet-opt]').forEach(x=>x.classList.remove('soft-on')); o.classList.add('soft-on'); toast('已应用：'+o.textContent.trim().slice(0,18)); setTimeout(closeSheet, 550); }
+});
+mask.addEventListener('click', closeSheet);
+document.getElementById('shClose').addEventListener('click', closeSheet);
+
+/* 相机快门 */
+document.getElementById('shutter').addEventListener('click', ()=>{
+  toast('拍摄成功，正在切分题目…');
+  setTimeout(()=>go('recognize'), 700);
+});
+
+/* 识别结果：勾选 */
+function refreshSel(){
+  const n = document.querySelectorAll('.qcard.sel').length;
+  document.getElementById('selCount').textContent = n;
+}
+document.querySelectorAll('[data-qcard] .qno').forEach(h=>{
+  h.addEventListener('click', ()=>{ h.closest('.qcard').classList.toggle('sel'); refreshSel(); });
+});
+document.getElementById('confirmIn').addEventListener('click', ()=>{
+  toast('已入库 '+document.getElementById('selCount').textContent+' 道错题，复习计划已生成');
+  setTimeout(()=>go('mistakes'), 800);
+});
+
+/* 答题页 */
+let picked = null, answered = false;
+const RIGHT = 'B';
+document.getElementById('optList').addEventListener('click', e=>{
+  if(answered) return;
+  const o = e.target.closest('[data-opt]'); if(!o) return;
+  picked = o.dataset.opt;
+  document.querySelectorAll('.opt').forEach(x=>x.classList.remove('pick'));
+  o.classList.add('pick');
+});
+document.getElementById('submitQ').addEventListener('click', ()=>{
+  if(answered){ // 下一题
+    answered=false; picked=null;
+    document.querySelectorAll('.opt').forEach(x=>x.classList.remove('pick','ok','no'));
+    document.getElementById('fbArea').innerHTML='';
+    document.getElementById('submitQ').textContent='提交答案';
+    toast('已切换下一题'); return;
+  }
+  if(!picked){ toast('请先选择一个答案'); return; }
+  answered = true;
+  const ok = picked === RIGHT;
+  document.querySelectorAll('.opt').forEach(x=>{
+    x.classList.remove('pick');
+    if(x.dataset.opt===RIGHT) x.classList.add('ok');
+    else if(x.dataset.opt===picked) x.classList.add('no');
+  });
+  document.getElementById('fbArea').innerHTML =
+    `<div class="feedback ${ok?'ok':'no'}" style="margin-top:12px">
+      <div class="bold" style="margin-bottom:4px">${ok?'✓ 回答正确！':'✗ 答错了，正确答案是 B'}</div>
+      配方得 <span class="formula">y = (x − 2)² + m − 4</span>，顶点纵坐标 <span class="formula">m − 4 = −2</span>，故 <span class="formula">m = 2</span>（选 B）。<br>
+      <span style="opacity:.8">关联错题：12月月考 第12题 · 同类错因「计算失误」</span>
+    </div>`;
+  document.getElementById('submitQ').textContent = '下一题';
+  toast(ok ? '掌握度 +8%' : '已记入错题本，掌握度 −5%');
+});
+document.getElementById('prevQ').addEventListener('click', ()=>toast('已切换到上一题'));
+document.getElementById('favBtn').addEventListener('click', ()=>toast('已收藏该题'));
+document.getElementById('addBtn').addEventListener('click', ()=>toast('已加入错题本并自动归类'));
+
+/* 初始化 */
+refreshSel();
+</script>
+</body>
+</html>
