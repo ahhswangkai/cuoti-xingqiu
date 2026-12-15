@@ -1,0 +1,1894 @@
+{
+ "camera_pending": {
+  "elements": [
+   {
+    "id": 0,
+    "cls": "ct-l",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     17,
+     15,
+     73,
+     20
+    ]
+   },
+   {
+    "id": 1,
+    "cls": "ct-l",
+    "text": "闪光灯",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     301,
+     15,
+     73,
+     20
+    ]
+   },
+   {
+    "id": 2,
+    "cls": "pb-clear",
+    "text": "清空重拍",
+    "data": "",
+    "tag": "UNI-TEXT",
+    "rect": [
+     311,
+     297,
+     52,
+     21
+    ]
+   },
+   {
+    "id": 3,
+    "cls": "pb-item",
+    "text": "1 × 裁剪 放大",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     27,
+     327,
+     60,
+     76
+    ]
+   },
+   {
+    "id": 4,
+    "cls": "pb-thumb",
+    "text": "",
+    "data": "data-idx=0",
+    "tag": "UNI-IMAGE",
+    "rect": [
+     27,
+     327,
+     62,
+     78
+    ]
+   },
+   {
+    "id": 5,
+    "cls": "pb-del",
+    "text": "×",
+    "data": "data-idx=0",
+    "tag": "UNI-VIEW",
+    "rect": [
+     72,
+     323,
+     19,
+     19
+    ]
+   },
+   {
+    "id": 6,
+    "cls": "pb-op main",
+    "text": "裁剪",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     29,
+     384,
+     27,
+     16
+    ]
+   },
+   {
+    "id": 7,
+    "cls": "pb-op",
+    "text": "放大",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     58,
+     384,
+     27,
+     16
+    ]
+   },
+   {
+    "id": 8,
+    "cls": "pb-add",
+    "text": "＋ 加拍下一页",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     96,
+     326,
+     62,
+     78
+    ]
+   },
+   {
+    "id": 9,
+    "cls": "",
+    "text": "整卷扫描",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     99,
+     429,
+     50,
+     26
+    ]
+   },
+   {
+    "id": 10,
+    "cls": "",
+    "text": "单题拍摄",
+    "data": "data-idx=1",
+    "tag": "UNI-TEXT",
+    "rect": [
+     170,
+     429,
+     50,
+     26
+    ]
+   },
+   {
+    "id": 11,
+    "cls": "on",
+    "text": "相册导入",
+    "data": "data-idx=2",
+    "tag": "UNI-TEXT",
+    "rect": [
+     241,
+     429,
+     50,
+     26
+    ]
+   },
+   {
+    "id": 12,
+    "cls": "cam-side",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     62,
+     492,
+     44,
+     44
+    ]
+   },
+   {
+    "id": 13,
+    "cls": "shutter",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     159,
+     477,
+     73,
+     73
+    ]
+   },
+   {
+    "id": 14,
+    "cls": "cam-side",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     284,
+     492,
+     44,
+     44
+    ]
+   },
+   {
+    "id": 15,
+    "cls": "select-cta",
+    "text": "▣ 裁出题目 · 只上传裁剪图（不裁则整页自动识别） 去裁剪",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     21,
+     560,
+     348,
+     38
+    ]
+   },
+   {
+    "id": 16,
+    "cls": "start-btn",
+    "text": "开始识别（1 页整卷 · 自动切题）",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     21,
+     606,
+     348,
+     46
+    ]
+   }
+  ],
+  "clicks": [
+   {
+    "id": 0,
+    "cls": "ct-l",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     17,
+     15,
+     73,
+     20
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 1,
+    "cls": "ct-l",
+    "text": "闪光灯",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     301,
+     15,
+     73,
+     20
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化"
+    ]
+   },
+   {
+    "id": 2,
+    "cls": "pb-clear",
+    "text": "清空重拍",
+    "data": "",
+    "tag": "UNI-TEXT",
+    "rect": [
+     311,
+     297,
+     52,
+     21
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 3,
+    "cls": "pb-item",
+    "text": "1 × 裁剪 放大",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     27,
+     327,
+     60,
+     76
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 4,
+    "cls": "pb-thumb",
+    "text": "",
+    "data": "data-idx=0",
+    "tag": "UNI-IMAGE",
+    "rect": [
+     27,
+     327,
+     62,
+     78
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 5,
+    "cls": "pb-del",
+    "text": "×",
+    "data": "data-idx=0",
+    "tag": "UNI-VIEW",
+    "rect": [
+     72,
+     323,
+     19,
+     19
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 6,
+    "cls": "pb-op main",
+    "text": "裁剪",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     29,
+     384,
+     27,
+     16
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 7,
+    "cls": "pb-op",
+    "text": "放大",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     58,
+     384,
+     27,
+     16
+    ],
+    "result": "有响应",
+    "events": [
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 8,
+    "cls": "pb-add",
+    "text": "＋ 加拍下一页",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     96,
+     326,
+     62,
+     78
+    ],
+    "result": "有响应",
+    "events": [
+     "输入值变化"
+    ]
+   },
+   {
+    "id": 9,
+    "cls": "",
+    "text": "整卷扫描",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     99,
+     429,
+     50,
+     26
+    ],
+    "result": "静默无响应",
+    "events": []
+   },
+   {
+    "id": 10,
+    "cls": "",
+    "text": "单题拍摄",
+    "data": "data-idx=1",
+    "tag": "UNI-TEXT",
+    "rect": [
+     170,
+     429,
+     50,
+     26
+    ],
+    "result": "静默无响应",
+    "events": []
+   },
+   {
+    "id": 11,
+    "cls": "on",
+    "text": "相册导入",
+    "data": "data-idx=2",
+    "tag": "UNI-TEXT",
+    "rect": [
+     241,
+     429,
+     50,
+     26
+    ],
+    "result": "静默无响应",
+    "events": []
+   },
+   {
+    "id": 12,
+    "cls": "cam-side",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     62,
+     492,
+     44,
+     44
+    ],
+    "result": "有响应",
+    "events": [
+     "输入值变化"
+    ]
+   },
+   {
+    "id": 13,
+    "cls": "shutter",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     159,
+     477,
+     73,
+     73
+    ],
+    "result": "有响应",
+    "events": [
+     "输入值变化"
+    ]
+   },
+   {
+    "id": 14,
+    "cls": "cam-side",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     284,
+     492,
+     44,
+     44
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "toast:正在识别…|正在识别…",
+     "跳转:/pages/recognize/recognize?paperId=undefined",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 15,
+    "cls": "select-cta",
+    "text": "▣ 裁出题目 · 只上传裁剪图（不裁则整页自动识别） 去裁剪",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     21,
+     560,
+     348,
+     38
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 16,
+    "cls": "start-btn",
+    "text": "开始识别（1 页整卷 · 自动切题）",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     21,
+     606,
+     348,
+     46
+    ],
+    "result": "跳过(会触发上传)"
+   }
+  ]
+ },
+ "camera_select_panel": {
+  "elements": [
+   {
+    "id": 0,
+    "cls": "ct-l",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     17,
+     15,
+     73,
+     20
+    ]
+   },
+   {
+    "id": 1,
+    "cls": "ct-l",
+    "text": "闪光灯",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     301,
+     15,
+     73,
+     20
+    ]
+   },
+   {
+    "id": 2,
+    "cls": "pb-clear",
+    "text": "清空重拍",
+    "data": "",
+    "tag": "UNI-TEXT",
+    "rect": [
+     311,
+     297,
+     52,
+     21
+    ]
+   },
+   {
+    "id": 3,
+    "cls": "pb-item",
+    "text": "1 × 裁剪 放大",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     27,
+     327,
+     60,
+     76
+    ]
+   },
+   {
+    "id": 4,
+    "cls": "pb-thumb",
+    "text": "",
+    "data": "data-idx=0",
+    "tag": "UNI-IMAGE",
+    "rect": [
+     27,
+     327,
+     62,
+     78
+    ]
+   },
+   {
+    "id": 5,
+    "cls": "pb-del",
+    "text": "×",
+    "data": "data-idx=0",
+    "tag": "UNI-VIEW",
+    "rect": [
+     72,
+     323,
+     19,
+     19
+    ]
+   },
+   {
+    "id": 6,
+    "cls": "pb-op main",
+    "text": "裁剪",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     29,
+     384,
+     27,
+     16
+    ]
+   },
+   {
+    "id": 7,
+    "cls": "pb-op",
+    "text": "放大",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     58,
+     384,
+     27,
+     16
+    ]
+   },
+   {
+    "id": 8,
+    "cls": "pb-add",
+    "text": "＋ 加拍下一页",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     96,
+     326,
+     62,
+     78
+    ]
+   },
+   {
+    "id": 9,
+    "cls": "",
+    "text": "整卷扫描",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     99,
+     429,
+     50,
+     26
+    ]
+   },
+   {
+    "id": 10,
+    "cls": "",
+    "text": "单题拍摄",
+    "data": "data-idx=1",
+    "tag": "UNI-TEXT",
+    "rect": [
+     170,
+     429,
+     50,
+     26
+    ]
+   },
+   {
+    "id": 11,
+    "cls": "on",
+    "text": "相册导入",
+    "data": "data-idx=2",
+    "tag": "UNI-TEXT",
+    "rect": [
+     241,
+     429,
+     50,
+     26
+    ]
+   },
+   {
+    "id": 12,
+    "cls": "cam-side",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     62,
+     492,
+     44,
+     44
+    ]
+   },
+   {
+    "id": 13,
+    "cls": "shutter",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     159,
+     477,
+     73,
+     73
+    ]
+   },
+   {
+    "id": 14,
+    "cls": "cam-side",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     284,
+     492,
+     44,
+     44
+    ]
+   },
+   {
+    "id": 15,
+    "cls": "select-cta",
+    "text": "▣ 裁出题目 · 只上传裁剪图（不裁则整页自动识别） 去裁剪",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     21,
+     560,
+     348,
+     38
+    ]
+   },
+   {
+    "id": 16,
+    "cls": "start-btn",
+    "text": "开始识别（1 页整卷 · 自动切题）",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     21,
+     606,
+     348,
+     46
+    ]
+   },
+   {
+    "id": 17,
+    "cls": "st-side",
+    "text": "清空全部",
+    "data": "",
+    "tag": "UNI-TEXT",
+    "rect": [
+     15,
+     16,
+     73,
+     19
+    ]
+   },
+   {
+    "id": 18,
+    "cls": "st-done",
+    "text": "完成",
+    "data": "",
+    "tag": "UNI-TEXT",
+    "rect": [
+     303,
+     15,
+     73,
+     20
+    ]
+   },
+   {
+    "id": 19,
+    "cls": "sel-img",
+    "text": "",
+    "data": "",
+    "tag": "UNI-IMAGE",
+    "rect": [
+     0,
+     87,
+     390,
+     473
+    ]
+   },
+   {
+    "id": 20,
+    "cls": "sel-overlay",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     0,
+     290,
+     390,
+     67
+    ]
+   },
+   {
+    "id": 21,
+    "cls": "sp-btn off",
+    "text": "上一页",
+    "data": "data-step=-1",
+    "tag": "UNI-TEXT",
+    "rect": [
+     15,
+     570,
+     68,
+     18
+    ]
+   },
+   {
+    "id": 22,
+    "cls": "sp-btn off",
+    "text": "下一页",
+    "data": "data-step=1",
+    "tag": "UNI-TEXT",
+    "rect": [
+     308,
+     570,
+     68,
+     18
+    ]
+   },
+   {
+    "id": 23,
+    "cls": "sel-tools",
+    "text": "撤销 清空本页 删除选中 合并为一题",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     0,
+     592,
+     390,
+     44
+    ]
+   },
+   {
+    "id": 24,
+    "cls": "off",
+    "text": "合并为一题",
+    "data": "",
+    "tag": "UNI-TEXT",
+    "rect": [
+     289,
+     598,
+     86,
+     34
+    ]
+   }
+  ],
+  "clicks": [
+   {
+    "id": 0,
+    "cls": "ct-l",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     17,
+     15,
+     73,
+     20
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 1,
+    "cls": "ct-l",
+    "text": "闪光灯",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     301,
+     15,
+     73,
+     20
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 2,
+    "cls": "pb-clear",
+    "text": "清空重拍",
+    "data": "",
+    "tag": "UNI-TEXT",
+    "rect": [
+     311,
+     297,
+     52,
+     21
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 3,
+    "cls": "pb-item",
+    "text": "1 × 裁剪 放大",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     27,
+     327,
+     60,
+     76
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 4,
+    "cls": "pb-thumb",
+    "text": "",
+    "data": "data-idx=0",
+    "tag": "UNI-IMAGE",
+    "rect": [
+     27,
+     327,
+     62,
+     78
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 5,
+    "cls": "pb-del",
+    "text": "×",
+    "data": "data-idx=0",
+    "tag": "UNI-VIEW",
+    "rect": [
+     72,
+     323,
+     19,
+     19
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 6,
+    "cls": "pb-op main",
+    "text": "裁剪",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     29,
+     384,
+     27,
+     16
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 7,
+    "cls": "pb-op",
+    "text": "放大",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     58,
+     384,
+     27,
+     16
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 8,
+    "cls": "pb-add",
+    "text": "＋ 加拍下一页",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     96,
+     326,
+     62,
+     78
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 9,
+    "cls": "",
+    "text": "整卷扫描",
+    "data": "data-idx=0",
+    "tag": "UNI-TEXT",
+    "rect": [
+     99,
+     429,
+     50,
+     26
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 10,
+    "cls": "",
+    "text": "单题拍摄",
+    "data": "data-idx=1",
+    "tag": "UNI-TEXT",
+    "rect": [
+     170,
+     429,
+     50,
+     26
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 11,
+    "cls": "on",
+    "text": "相册导入",
+    "data": "data-idx=2",
+    "tag": "UNI-TEXT",
+    "rect": [
+     241,
+     429,
+     50,
+     26
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 12,
+    "cls": "cam-side",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     62,
+     492,
+     44,
+     44
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 13,
+    "cls": "shutter",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     159,
+     477,
+     73,
+     73
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 14,
+    "cls": "cam-side",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     284,
+     492,
+     44,
+     44
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 15,
+    "cls": "select-cta",
+    "text": "▣ 裁出题目 · 只上传裁剪图（不裁则整页自动识别） 去裁剪",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     21,
+     560,
+     348,
+     38
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 16,
+    "cls": "start-btn",
+    "text": "开始识别（1 页整卷 · 自动切题）",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     21,
+     606,
+     348,
+     46
+    ],
+    "result": "跳过(会触发上传)"
+   },
+   {
+    "id": 17,
+    "cls": "st-side",
+    "text": "清空全部",
+    "data": "",
+    "tag": "UNI-TEXT",
+    "rect": [
+     15,
+     16,
+     73,
+     19
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "toast:已清空全部裁剪框|已清空全部裁剪框"
+    ]
+   },
+   {
+    "id": 18,
+    "cls": "st-done",
+    "text": "完成",
+    "data": "",
+    "tag": "UNI-TEXT",
+    "rect": [
+     303,
+     15,
+     73,
+     20
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "toast:未裁剪，将上传整页图自动切题|未裁剪，将上传整页图自动切题",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 19,
+    "cls": "sel-img",
+    "text": "",
+    "data": "",
+    "tag": "UNI-IMAGE",
+    "rect": [
+     0,
+     87,
+     390,
+     473
+    ],
+    "result": "点击失败",
+    "error": "Locator.click: Timeout 2500ms exceeded."
+   },
+   {
+    "id": 20,
+    "cls": "sel-overlay",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     0,
+     290,
+     390,
+     67
+    ],
+    "result": "静默无响应",
+    "events": []
+   },
+   {
+    "id": 21,
+    "cls": "sp-btn off",
+    "text": "上一页",
+    "data": "data-step=-1",
+    "tag": "UNI-TEXT",
+    "rect": [
+     15,
+     570,
+     68,
+     18
+    ],
+    "result": "静默无响应",
+    "events": []
+   },
+   {
+    "id": 22,
+    "cls": "sp-btn off",
+    "text": "下一页",
+    "data": "data-step=1",
+    "tag": "UNI-TEXT",
+    "rect": [
+     308,
+     570,
+     68,
+     18
+    ],
+    "result": "静默无响应",
+    "events": []
+   },
+   {
+    "id": 23,
+    "cls": "sel-tools",
+    "text": "撤销 清空本页 删除选中 合并为一题",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     0,
+     592,
+     390,
+     44
+    ],
+    "result": "静默无响应",
+    "events": []
+   },
+   {
+    "id": 24,
+    "cls": "off",
+    "text": "合并为一题",
+    "data": "",
+    "tag": "UNI-TEXT",
+    "rect": [
+     289,
+     598,
+     86,
+     34
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "toast:请先点选至少 2 个框再合并|请先点选至少 2 个框再合并"
+    ]
+   }
+  ]
+ },
+ "recognize_cards": {
+  "elements": [
+   {
+    "id": 0,
+    "cls": "paper-thumb",
+    "text": "Review回放卷.jpg 只上传了 3 张裁剪图 · 无整卷原图",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     15,
+     120,
+     361,
+     75
+    ]
+   },
+   {
+    "id": 1,
+    "cls": "qcard sel",
+    "text": "第 1 题 置信度 0.9+5.4÷9= 我的答案 6.9 正确答案 1.5 AI 自动",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     15,
+     207,
+     361,
+     250
+    ]
+   },
+   {
+    "id": 2,
+    "cls": "qh",
+    "text": "第 1 题 置信度",
+    "data": "data-id=901",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     220,
+     334,
+     20
+    ]
+   },
+   {
+    "id": 3,
+    "cls": "qcheck on",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     221,
+     20,
+     20
+    ]
+   },
+   {
+    "id": 4,
+    "cls": "qf-b",
+    "text": "改标签",
+    "data": "data-type=tag,data-id=901",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     427,
+     51,
+     17
+    ]
+   },
+   {
+    "id": 5,
+    "cls": "qf-b",
+    "text": "编辑题干",
+    "data": "data-type=stem,data-id=901",
+    "tag": "UNI-VIEW",
+    "rect": [
+     157,
+     427,
+     62,
+     17
+    ]
+   },
+   {
+    "id": 6,
+    "cls": "qf-b",
+    "text": "补拍/换图",
+    "data": "data-id=901",
+    "tag": "UNI-VIEW",
+    "rect": [
+     296,
+     427,
+     66,
+     17
+    ]
+   },
+   {
+    "id": 7,
+    "cls": "qcard sel",
+    "text": "第 2 题 置信度 3.6÷0.6−0.6= 我的答案 5.4 正确答案 6.0 AI ",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     15,
+     468,
+     361,
+     250
+    ]
+   },
+   {
+    "id": 8,
+    "cls": "qh",
+    "text": "第 2 题 置信度",
+    "data": "data-id=902",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     481,
+     334,
+     20
+    ]
+   },
+   {
+    "id": 9,
+    "cls": "qcheck on",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     481,
+     20,
+     20
+    ]
+   },
+   {
+    "id": 10,
+    "cls": "qf-b",
+    "text": "改标签",
+    "data": "data-type=tag,data-id=902",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     687,
+     51,
+     17
+    ]
+   },
+   {
+    "id": 11,
+    "cls": "qf-b",
+    "text": "编辑题干",
+    "data": "data-type=stem,data-id=902",
+    "tag": "UNI-VIEW",
+    "rect": [
+     157,
+     687,
+     62,
+     17
+    ]
+   },
+   {
+    "id": 12,
+    "cls": "qf-b",
+    "text": "补拍/换图",
+    "data": "data-id=902",
+    "tag": "UNI-VIEW",
+    "rect": [
+     296,
+     687,
+     66,
+     17
+    ]
+   },
+   {
+    "id": 13,
+    "cls": "qcard sel",
+    "text": "第 3 题 置信度 已知二次函数 y=x²−2x−3，求顶点坐标 我的答案 (1,−4)",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     15,
+     728,
+     361,
+     250
+    ]
+   },
+   {
+    "id": 14,
+    "cls": "qh",
+    "text": "第 3 题 置信度",
+    "data": "data-id=903",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     742,
+     334,
+     20
+    ]
+   },
+   {
+    "id": 15,
+    "cls": "qcheck on",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     742,
+     20,
+     20
+    ]
+   },
+   {
+    "id": 16,
+    "cls": "qf-b",
+    "text": "改标签",
+    "data": "data-type=tag,data-id=903",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     948,
+     51,
+     17
+    ]
+   },
+   {
+    "id": 17,
+    "cls": "qf-b",
+    "text": "编辑题干",
+    "data": "data-type=stem,data-id=903",
+    "tag": "UNI-VIEW",
+    "rect": [
+     157,
+     948,
+     62,
+     17
+    ]
+   },
+   {
+    "id": 18,
+    "cls": "qf-b",
+    "text": "补拍/换图",
+    "data": "data-id=903",
+    "tag": "UNI-VIEW",
+    "rect": [
+     296,
+     948,
+     66,
+     17
+    ]
+   },
+   {
+    "id": 19,
+    "cls": "btn",
+    "text": "确认入库",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     77,
+     792,
+     298,
+     42
+    ]
+   }
+  ],
+  "clicks": [
+   {
+    "id": 0,
+    "cls": "paper-thumb",
+    "text": "Review回放卷.jpg 只上传了 3 张裁剪图 · 无整卷原图",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     15,
+     120,
+     361,
+     75
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "toast:图片地址尚未就绪，请稍候或重新上传|图片地址尚未就绪，请稍候或重新上传"
+    ]
+   },
+   {
+    "id": 1,
+    "cls": "qcard sel",
+    "text": "第 1 题 置信度 0.9+5.4÷9= 我的答案 6.9 正确答案 1.5 AI 自动",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     15,
+     207,
+     361,
+     250
+    ],
+    "result": "静默无响应",
+    "events": []
+   },
+   {
+    "id": 2,
+    "cls": "qh",
+    "text": "第 1 题 置信度",
+    "data": "data-id=901",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     220,
+     334,
+     20
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 3,
+    "cls": "qcheck on",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     221,
+     20,
+     20
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 4,
+    "cls": "qf-b",
+    "text": "改标签",
+    "data": "data-type=tag,data-id=901",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     427,
+     51,
+     17
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 5,
+    "cls": "qf-b",
+    "text": "编辑题干",
+    "data": "data-type=stem,data-id=901",
+    "tag": "UNI-VIEW",
+    "rect": [
+     157,
+     427,
+     62,
+     17
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "输入值变化"
+    ]
+   },
+   {
+    "id": 6,
+    "cls": "qf-b",
+    "text": "补拍/换图",
+    "data": "data-id=901",
+    "tag": "UNI-VIEW",
+    "rect": [
+     296,
+     427,
+     66,
+     17
+    ],
+    "result": "有响应",
+    "events": [
+     "输入值变化"
+    ]
+   },
+   {
+    "id": 7,
+    "cls": "qcard sel",
+    "text": "第 2 题 置信度 3.6÷0.6−0.6= 我的答案 5.4 正确答案 6.0 AI ",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     15,
+     468,
+     361,
+     250
+    ],
+    "result": "静默无响应",
+    "events": []
+   },
+   {
+    "id": 8,
+    "cls": "qh",
+    "text": "第 2 题 置信度",
+    "data": "data-id=902",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     481,
+     334,
+     20
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 9,
+    "cls": "qcheck on",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     481,
+     20,
+     20
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 10,
+    "cls": "qf-b",
+    "text": "改标签",
+    "data": "data-type=tag,data-id=902",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     687,
+     51,
+     17
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 11,
+    "cls": "qf-b",
+    "text": "编辑题干",
+    "data": "data-type=stem,data-id=902",
+    "tag": "UNI-VIEW",
+    "rect": [
+     157,
+     687,
+     62,
+     17
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "输入值变化"
+    ]
+   },
+   {
+    "id": 12,
+    "cls": "qf-b",
+    "text": "补拍/换图",
+    "data": "data-id=902",
+    "tag": "UNI-VIEW",
+    "rect": [
+     296,
+     687,
+     66,
+     17
+    ],
+    "result": "有响应",
+    "events": [
+     "输入值变化"
+    ]
+   },
+   {
+    "id": 13,
+    "cls": "qcard sel",
+    "text": "第 3 题 置信度 已知二次函数 y=x²−2x−3，求顶点坐标 我的答案 (1,−4)",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     15,
+     728,
+     361,
+     250
+    ],
+    "result": "静默无响应",
+    "events": []
+   },
+   {
+    "id": 14,
+    "cls": "qh",
+    "text": "第 3 题 置信度",
+    "data": "data-id=903",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     742,
+     334,
+     20
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 15,
+    "cls": "qcheck on",
+    "text": "",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     742,
+     20,
+     20
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 16,
+    "cls": "qf-b",
+    "text": "改标签",
+    "data": "data-type=tag,data-id=903",
+    "tag": "UNI-VIEW",
+    "rect": [
+     28,
+     948,
+     51,
+     17
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "选中态变化"
+    ]
+   },
+   {
+    "id": 17,
+    "cls": "qf-b",
+    "text": "编辑题干",
+    "data": "data-type=stem,data-id=903",
+    "tag": "UNI-VIEW",
+    "rect": [
+     157,
+     948,
+     62,
+     17
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "弹层变化",
+     "输入值变化"
+    ]
+   },
+   {
+    "id": 18,
+    "cls": "qf-b",
+    "text": "补拍/换图",
+    "data": "data-id=903",
+    "tag": "UNI-VIEW",
+    "rect": [
+     296,
+     948,
+     66,
+     17
+    ],
+    "result": "有响应",
+    "events": [
+     "输入值变化"
+    ]
+   },
+   {
+    "id": 19,
+    "cls": "btn",
+    "text": "确认入库",
+    "data": "",
+    "tag": "UNI-VIEW",
+    "rect": [
+     77,
+     792,
+     298,
+     42
+    ],
+    "result": "有响应",
+    "events": [
+     "文本变化",
+     "toast:正在入库…|正在入库…"
+    ]
+   }
+  ]
+ },
+ "edit_sheet": {
+  "title": "编辑题干 / 补正确答案",
+  "textarea_count": 2,
+  "sheet": 1,
+  "after_save": {
+   "sheet": 0,
+   "body": "AI 识别归类 | 识别完成，共切分出 3 道错题 | 耗时 74.4s · 按裁剪图录入 3 道题，请核对后入库 | Review回放卷.jpg | 只上传了 3 张裁剪图 · 无整卷原图 | 第 1 题 | 置信度 | Review回放：编辑后的题干 | 我的答案 | 6.9 | 正确答案 | 1.5 | AI 自动归类（可修改） | 数学 | 图像与性质 | 计算失误 | 计算 | ★★☆☆☆ | 改标签 | 编辑题干 | 补拍/换图 | 第 2 题 | 置信度 | 3.6÷0.6−0.6= | 我的答案 | 5.4 | 正确答案 | 6.0 | AI 自动归类（可修改） | 数学 | 图像与性质 | 计算失误 | 计算 | ★★☆☆☆ | 改标签 | 编辑题干 | 补拍/换图 | 第 3 题 | 置信度 | 已知二次函数 y=x²−2x−3，求顶点坐标 | 我的答案 | (1,−4) | 正确答案 | (1,−4) | AI 自动归类（可修改） | 数学 | 图像与性质 | 计算失误 | 计算 | ★★☆☆☆ | 改标签 | 编辑题干 | 补拍/换图 | 已选 3 题 | 确认入库 |  | 题干与正确答案已保存，已重新归类",
+   "toast": [
+    "题干与正确答案已保存，已重新归类",
+    "题干与正确答案已保存，已重新归类"
+   ]
+  }
+ },
+ "confirm_in": {
+  "body": "AI 识别归类 | 识别完成，共切分出 3 道错题 | 耗时 74.4s · 按裁剪图录入 3 道题，请核对后入库 | Review回放卷.jpg | 只上传了 3 张裁剪图 · 无整卷原图 | 第 1 题 | 置信度 | 0.9+5.4÷9= | 我的答案 | 6.9 | 正确答案 | 1.5 | AI 自动归类（可修改） | 数学 | 图像与性质 | 计算失误 | 计算 | ★★☆☆☆ | 改标签 | 编辑题干 | 补拍/换图 | 第 2 题 | 置信度 | 3.6÷0.6−0.6= | 我的答案 | 5.4 | 正确答案 | 6.0 | AI 自动归类（可修改） | 数学 | 图像与性质 | 计算失误 | 计算 | ★★☆☆☆ | 改标签 | 编辑题干 | 补拍/换图 | 第 3 题 | 置信度 | 已知二次函数 y=x²−2x−3，求顶点坐标 | 我的答案 | (1,−4) | 正确答案 | (1,−4) | AI 自动归类（可修改） | 数学 | 图像与性质 | 计",
+  "url": "https://a9c80edf50e77c624.app.workbuddy.host/?sharecode=T4CNPT5USP&d=r9998#/pages/recognize/recognize?paperId=19",
+  "toast": [
+   "正在入库…",
+   "",
+   "正在入库…"
+  ]
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 502 ()"
+ ],
+ "bad": [
+  "502 https://cdn.dcloud.net.cn/img/shadow-grey.png"
+ ],
+ "blocked": [
+  "PATCH ocr-questions/901?sharecode=T4CNPT5USP",
+  "POST mistakes/confirm?sharecode=T4CNPT5USP",
+  "POST papers/19/recognize?sharecode=T4CNPT5USP",
+  "POST papers/NaN/recognize?sharecode=T4CNPT5USP",
+  "POST papers/upload?sharecode=T4CNPT5USP"
+ ]
+}

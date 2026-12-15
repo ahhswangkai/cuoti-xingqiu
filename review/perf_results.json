@@ -1,0 +1,102 @@
+{
+ "local_concurrent": {
+  "ok": 30,
+  "wall_s": 0.219,
+  "p50": 39.4,
+  "p95": 145.3,
+  "max": 151.2
+ },
+ "remote_concurrent": {
+  "ok": 30,
+  "wall_s": 0.626,
+  "p50": 165.1,
+  "p95": 286.7,
+  "max": 321.8
+ },
+ "serial_mistakes": {
+  "p50": 3.0,
+  "p95": 3.6,
+  "max": 4.8
+ },
+ "assets": {
+  "count": 28,
+  "bytes": 687146,
+  "gzip_bytes": 287105,
+  "top": [
+   [
+    "index-DDEbN0Ik.js",
+    365280
+   ],
+   [
+    "index-Cp8TqC2S.css",
+    172526
+   ],
+   [
+    "pages-camera-camera.COdhwK8s.js",
+    19907
+   ],
+   [
+    "pages-export-export.CmwRfQ83.js",
+    13435
+   ],
+   [
+    "pages-recognize-recognize.DW7aQcoA.js",
+    13372
+   ]
+  ]
+ },
+ "headers": {
+  "/": {
+   "status": 200,
+   "encoded_size": 963,
+   "headers": {
+    "content-type": "text/html; charset=utf-8",
+    "content-length": "963",
+    "last-modified": "Tue, 15 Dec 2026 15:59:27 GMT",
+    "etag": "\"5be6a337893f8fb046a8497ac9b76d79\"",
+    "cache-control": "no-cache"
+   }
+  },
+  "/assets/index-DDEbN0Ik.js": {
+   "status": 200,
+   "encoded_size": 365280,
+   "headers": {
+    "content-type": "text/javascript; charset=utf-8",
+    "last-modified": "Tue, 15 Dec 2026 15:59:27 GMT",
+    "etag": "\"b57a4b5e71f39115d2e62facef25b5c5\"",
+    "content-encoding": "gzip",
+    "cache-control": "public, max-age=31536000, immutable"
+   }
+  },
+  "/assets/index-Cp8TqC2S.css": {
+   "status": 200,
+   "encoded_size": 172526,
+   "headers": {
+    "content-type": "text/css; charset=utf-8",
+    "last-modified": "Tue, 15 Dec 2026 15:59:27 GMT",
+    "etag": "\"4bd426373d277b209ffc4c3614ce9b1a\"",
+    "content-encoding": "gzip",
+    "cache-control": "public, max-age=31536000, immutable"
+   }
+  },
+  "/api/home?user_id=1": {
+   "status": 200,
+   "encoded_size": 7549,
+   "headers": {
+    "content-length": "1834",
+    "content-type": "application/json",
+    "content-encoding": "gzip"
+   }
+  }
+ },
+ "firstscreen_ms": [
+  1068,
+  692,
+  696,
+  697,
+  701
+ ],
+ "firstscreen_avg": 771,
+ "tab_switch_avg_ms": 285,
+ "tab_switch_max_ms": 308
+}

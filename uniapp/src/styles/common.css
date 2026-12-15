@@ -120,10 +120,11 @@ button::after, uni-button::after { border: 0; }
 .empty { text-align: center; color: var(--mute); padding: 100rpx 0; font-size: 25rpx; }
 .loading { text-align: center; color: var(--sub); padding: 80rpx 0; font-size: 24rpx; }
 
-.sheet-mask { position: fixed; inset: 0; background: rgba(20,26,45,.42); z-index: 40; }
+/* 高于 H5 原生导航栏 uni-page-head，弹层打开时顶部遮罩也能点击关闭 */
+.sheet-mask { position: fixed; inset: 0; background: rgba(20,26,45,.42); z-index: 1000; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #fff;
          border-radius: 40rpx 40rpx 0 0; padding: 32rpx 32rpx calc(48rpx + env(safe-area-inset-bottom));
-         z-index: 41; max-height: 76vh; overflow-y: auto; }
+         z-index: 1001; max-height: 76vh; overflow-y: auto; }
 .sheet-title { font-size: 28rpx; font-weight: 700; text-align: center; }
 .sheet-sub { font-size: 22rpx; color: var(--sub); text-align: center; margin: 8rpx 0 28rpx; }
 .sheet-opt { display: block; width: 100%; text-align: left; padding: 20rpx 24rpx;

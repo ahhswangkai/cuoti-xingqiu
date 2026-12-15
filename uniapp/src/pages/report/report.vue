@@ -13,8 +13,8 @@
       <view class="stat4">
         <view class="s"><view class="v">{{r.summary.total_mistakes}}</view><view class="l">累计错题</view></view>
         <view class="s"><view class="v" style="color:#22B07D">{{r.summary.mastered}}<text class="unit"> 道</text></view><view class="l">已掌握 · {{r.summary.masteryText}}</view></view>
-        <view class="s"><view class="v" style="color:#4B63F0">{{r.summary.practiced}}<text class="unit"> 题</text></view><view class="l">本周练习</view></view>
-        <view class="s"><view class="v" style="color:#FF8A3D">{{r.summary.accuracyText}}</view><view class="l">正确率 ↑6%</view></view>
+        <view class="s"><view class="v" style="color:#4B63F0">{{r.summary.practiced}}<text class="unit"> 题</text></view><view class="l">{{periodLabel}}练习</view></view>
+        <view class="s"><view class="v" style="color:#FF8A3D">{{r.summary.accuracyText}}</view><view class="l">正确率</view></view>
       </view>
   
       <view class="card">
@@ -76,12 +76,13 @@ const PERIODS = [
 
 export default createPage({
   data: {
-    periods: PERIODS, periodIndex: 0,
+    periods: PERIODS, periodIndex: 0, periodLabel: '本周',
     loading: true, r: {}, trend: [],
   },
   onLoad: function () { this.load(); },
   onPeriod: function (e) {
-    this.setData({ periodIndex: Number(ds(e, 'idx')) });
+    const idx = Number(ds(e, 'idx'));
+    this.setData({ periodIndex: idx, periodLabel: PERIODS[idx] ? PERIODS[idx].name : '本周' });
     this.load();
   },
 

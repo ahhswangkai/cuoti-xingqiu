@@ -52,8 +52,8 @@
       <view class="wk-stat">
         <view><view class="v" style="color:#4B63F0">{{week.practiced || 0}}</view><view class="l">已练题目</view></view>
         <view><view class="v" style="color:#22B07D">{{week.accuracyText || '0%'}}</view><view class="l">正确率</view></view>
-        <view><view class="v" style="color:#FF8A3D">6</view><view class="l">攻克知识点</view></view>
-        <view><view class="v">3.2h</view><view class="l">学习时长</view></view>
+        <view><view class="v" style="color:#FF8A3D">{{weakCount}}</view><view class="l">薄弱知识点</view></view>
+        <view><view class="v">{{week.pending_review || 0}}</view><view class="l">待复习</view></view>
       </view>
     </view>
     <view class="safe-tip">题库与错题本共用知识点树，推题基于 /api/practice/generate</view>
@@ -96,7 +96,7 @@ const KP_CELLS = [
 export default createPage({
   data: {
     kpCells: KP_CELLS,
-    week: {},
+    week: {}, weakCount: 0,
     sheetShow: false, sheetTitle: '', sheetOptions: [], sheetType: '',
     bankQuestions: [],
   },
@@ -118,7 +118,7 @@ export default createPage({
         const hit = weak.find(function (x) { return x.kp_id === c.kp_id; });
         return hit ? Object.assign({}, c, { pct: Math.round((1 - hit.error_rate) * 100) }) : c;
       });
-      that.setData({ week: w, kpCells: cells });
+      that.setData({ week: w, kpCells: cells, weakCount: weak.length });
     }).catch(function () {});
   },
 

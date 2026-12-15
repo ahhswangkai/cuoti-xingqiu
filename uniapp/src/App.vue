@@ -1,5 +1,7 @@
 <script>
 import config from './config/index';
+import api from './utils/request.js';
+import util from './utils/util.js';
 import { handleOauthCallback } from './utils/auth.js';
 
 export default {
@@ -26,6 +28,8 @@ export default {
     // #endif
     const t = uni.getStorageSync('token');
     if (t) this.globalData.token = t;
+    // 知识点名称走服务端真实字典，避免前端常量漏项时把内部 ID 暴露给用户
+    api.get('/knowledge-points').then(function (list) { util.setKPMap(list); }).catch(function () {});
   },
   onShow() {},
   onHide() {},

@@ -76,7 +76,6 @@
     <view class="cam-bottom">
       <view class="cam-side" @click="chooseFromAlbum"><view class="ic ic-image"></view></view>
       <view class="shutter" @click="takePhoto"><view class="shutter-inner"></view></view>
-      <view class="cam-side" @click="submitDemo"><view class="ic ic-layers"></view></view>
     </view>
 
     <view class="cam-actions">
@@ -279,7 +278,11 @@ export default {
     onCameraError() { this.cameraReady = false; },
     toggleFlash() { this.flash = this.flash === 'off' ? 'on' : 'off'; },
     switchMode(e) { this.modeIndex = Number(ds(e, 'idx')); },
-    close() { uni.navigateBack(); },
+    close() {
+      // 相机页是自定义导航的临时页：直接回首页，避免深链无历史栈时静默无响应，
+      // 也避免浏览器历史里还有别的页面时 navigateBack 退到无关页面
+      uni.reLaunch({ url: '/pages/index/index' });
+    },
     noop() {},
 
     /** 快门：只把照片放进待识别队列，不上传 */
@@ -655,24 +658,6 @@ export default {
       this.submit(this.pending);
     },
 
-    /** 演示入口：跳过拍照，直接进入识别流程（两端通用，便于录审核素材） */
-    submitDemo() {
-      if (this.uploading) return;
-      this.uploading = true;
-      uni.showLoading({ title: '正在识别…', mask: true });
-      api.post('/papers/upload', {
-        user_id: 1, name: '12月月考_数学_第2页', exam_type: '月考', image_urls: [],
-      }).then((p) => {
-        uni.hideLoading();
-        this.uploading = false;
-        uni.navigateTo({ url: '/pages/recognize/recognize?paperId=' + p.paper_id });
-      }).catch((e) => {
-        uni.hideLoading();
-        this.uploading = false;
-        util.toast((e && e.message) || '识别失败');
-      });
-    },
-
     /**
      * 唯一上传入口，两条路径：
      *   有裁剪框 → 前端先把每框裁成真实小图，**只上传这些小图**，整页原图不传，
@@ -830,8 +815,8 @@ export default {
              font-size: 24rpx; padding: 8rpx 0 24rpx; position: relative; z-index: 2; }
 .cam-modes .on { color: #fff; font-weight: 600; border-bottom: 4rpx solid #FFD08A; padding-bottom: 8rpx; }
 
-.cam-bottom { height: 180rpx; display: flex; align-items: center; justify-content: space-around;
-              padding: 0 68rpx; position: relative; z-index: 2; }
+.cam-bottom { height: 180rpx; display: flex; align-items: center; justify-content: center;
+              gap: 140rpx; padding: 0 68rpx; position: relative; z-index: 2; }
 .cam-side { width: 84rpx; height: 84rpx; border-radius: 50%; background: rgba(255,255,255,.12);
             display: flex; align-items: center; justify-content: center; }
 .shutter { width: 140rpx; height: 140rpx; border-radius: 50%; background: #fff;

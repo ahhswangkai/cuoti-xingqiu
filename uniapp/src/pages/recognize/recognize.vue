@@ -5,7 +5,7 @@
       <view :class="['ic', (loading ? 'ic-sparkle-on' : 'ic-check-on')]"></view>
       <view class="grow">
         <view class="t">{{loading ? 'AI 正在识别，请稍候' : '识别完成，共切分出 ' + cards.length + ' 道错题'}}</view>
-        <view class="s">{{loading ? '视觉切题 + 归类打标，通常需 30~60 秒，请勿关闭页面' : (elapsed + ' · ' + (cropOnly ? '按裁剪图录入 ' + selectionCount + ' 道题' : (selectionMode ? '按圈选录入 ' + selectionCount + ' 道题' : '已过滤手写笔迹')) + (crossPageCount && !cropOnly ? ' · 含 ' + crossPageCount + ' 道跨页题' : '') + '，请核对后入库')}}</view>
+        <view class="s">{{loading ? '视觉切题 + 归类打标，通常需 1~2 分钟，请勿关闭页面' : (elapsed + ' · ' + (cropOnly ? '按裁剪图录入 ' + selectionCount + ' 道题' : (selectionMode ? '按圈选录入 ' + selectionCount + ' 道题' : '已过滤手写笔迹')) + (crossPageCount && !cropOnly ? ' · 含 ' + crossPageCount + ' 道跨页题' : '') + '，请核对后入库')}}</view>
       </view>
     </view>
   
@@ -21,8 +21,9 @@
   
     <view v-if="loading" class="loading">
       <view class="loading-dot"></view>
-      <view>AI 正在切题与归类…</view>
-      <view class="loading-sub">完成后这里会列出待确认的题目卡片，现在还没有结果</view>
+      <view>AI 正在切题与归类… 已等待 {{waitSec}} 秒</view>
+      <view class="loading-sub">① 图片已上传 → ② AI 视觉切题 → ③ 知识点与错因归类</view>
+      <view class="loading-sub">通常需 1~2 分钟，完成后这里会列出待确认的题目卡片</view>
     </view>
 
     <view v-if="!loading && cards.length === 0" class="empty-tip">
@@ -148,6 +149,7 @@ export default createPage({
     activeOcrId: 0,
     editText: '',
     editAnswer: '',
+    waitSec: 0,
   },
 
   onLoad: function (options) {
@@ -163,11 +165,27 @@ export default createPage({
     this.recognize();
   },
 
+  onUnload: function () { this.stopWait(); },
+
+  startWait: function () {
+    const that = this;
+    this.stopWait();
+    this._waitTimer = setInterval(function () {
+      that.setData({ waitSec: (that.waitSec || 0) + 1 });
+    }, 1000);
+  },
+
+  stopWait: function () {
+    if (this._waitTimer) { clearInterval(this._waitTimer); this._waitTimer = null; }
+  },
+
   recognize: function () {
     const that = this;
-    this.setData({ loading: true });
+    this.setData({ loading: true, waitSec: 0 });
+    this.startWait();
     api.post('/papers/' + this.paperId + '/recognize', { user_id: 1, mode: '整卷扫描' })
       .then(function (d) {
+        that.stopWait();
         const cards = (d.cards || []).map(decorate);
         const paperRaw = d.paper_image_url || (cards[0] && cards[0].paper_image_url) || '';
         const urls = (d.paper_image_urls || []).map(fileUrl).filter(Boolean);
@@ -186,6 +204,7 @@ export default createPage({
           selectedCount: cards.filter(function (c) { return c.selected; }).length,
         });
       }).catch(function () {
+        that.stopWait();
         that.setData({ loading: false });
         util.toast('识别失败，请返回重试');
       });

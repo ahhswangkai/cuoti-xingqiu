@@ -5,8 +5,8 @@
       <view class="avatar">林</view>
       <view class="grow">
         <view class="pn">{{me.nickname || '林同学'}}</view>
-        <view class="pd">{{me.grade || '高二'}} · {{me.textbook_version || '人教版'}} · 已加入 86 天</view>
-        <view class="vip">进阶版会员</view>
+        <view class="pd">{{me.grade || '高二'}} · {{me.textbook_version || '人教版'}} · 已加入 {{joinedDays}} 天</view>
+        <view class="vip">学习档案</view>
       </view>
       <view class="ic ic-right ic-sm"></view>
     </view>
@@ -14,7 +14,7 @@
     <view class="m3">
       <view><view class="v">{{me.stats.total_mistakes || 0}}</view><view class="l">累计错题</view></view>
       <view><view class="v">{{me.stats.week_practiced || 0}}</view><view class="l">本周练习</view></view>
-      <view><view class="v">7</view><view class="l">连续打卡</view></view>
+      <view><view class="v">{{me.stats.mastered || 0}}</view><view class="l">已掌握</view></view>
     </view>
   
     <view class="card">
@@ -22,7 +22,7 @@
         <text class="small bold">累计 AI 识别</text>
         <text class="small" style="color:#4B63F0">{{me.quota_used || 0}} 次</text>
       </view>
-      <view class="tiny muted" style="margin-top:12rpx">当前演示环境不限次；正式上线可在此配置每日额度与会员权益</view>
+      <view class="tiny muted" style="margin-top:12rpx">识别记录用于生成学情报告与复习计划，数据保存在服务端</view>
     </view>
   
     <view class="mode-card" @click="showDeploy">
@@ -108,7 +108,7 @@ function serverDesc() {
 export default createPage({
   data: {
     // stats 预置空对象：接口返回前模板访问 me.stats.xxx 不会抛 TypeError
-    me: { stats: {} }, items: ITEMS,
+    me: { stats: {} }, items: ITEMS, joinedDays: 0,
     modeText: config.USE_MOCK ? '离线演示模式' : '已连接服务端',
     modeDesc: serverDesc(),
     apiBase: config.API_BASE_URL,
@@ -125,7 +125,9 @@ export default createPage({
   load: function () {
     const that = this;
     api.get('/me', { user_id: 1 }).then(function (d) {
-      that.setData({ me: d });
+      const born = d.created_at ? new Date(String(d.created_at).replace(/-/g, '/')).getTime() : 0;
+      const days = born ? Math.max(1, Math.ceil((Date.now() - born) / 86400000)) : 0;
+      that.setData({ me: d, joinedDays: days });
     }).catch(function () {});
     // 已保存的设置回显到列表，刷新后不丢失
     api.get('/me/settings', { user_id: 1 }).then(function (s) {

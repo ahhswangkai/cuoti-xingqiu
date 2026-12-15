@@ -25,12 +25,20 @@ function stars(n) {
   n = Math.max(1, Math.min(5, n || 3));
   return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
 }
-const KP_NAMES = {
+// 知识点名称以服务端 /api/knowledge-points 为准，这里只放离线兜底
+const KP_MAP = {
   3: '二次函数·图像与性质', 4: '解析式求法', 5: '最值与范围', 6: '一元二次不等式',
   9: '直线与圆', 10: '圆锥曲线', 13: '牛顿第二定律应用', 14: '受力分析',
   20: '氧化还原·方程式配平', 21: '电子转移计算', 25: '完形填空·上下文逻辑',
 };
-function kpName(id) { return KP_NAMES[id] || ('知识点 ' + id); }
+function setKPMap(list) {
+  (list || []).forEach(function (x) {
+    const seg = String(x.path || x.name || '').split('/').filter(Boolean);
+    const label = seg.length > 1 ? seg.slice(-2).join('·') : (seg[0] || '');
+    if (label) KP_MAP[Number(x.id)] = label;
+  });
+}
+function kpName(id) { return KP_MAP[id] || '未分类知识点'; }
 function subjectName(id) { return SUBJECT_NAMES[id] || '未分类'; }
 function subjectColor(id) { return SUBJECT_COLORS[id] || '#8A93A6'; }
 function masteryColor(m) { return MASTERY_COLORS[m] || '#8A93A6'; }
@@ -44,6 +52,6 @@ function safeBottom() {
 
 export default {
   SUBJECT_COLORS, SUBJECT_NAMES, MASTERY_COLORS,
-  toast, cut, formatDate, stars, subjectName, subjectColor, kpName,
+  toast, cut, formatDate, stars, subjectName, subjectColor, kpName, setKPMap,
   masteryColor, masteryTag, safeBottom,
 };

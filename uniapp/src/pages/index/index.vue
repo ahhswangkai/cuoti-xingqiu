@@ -3,7 +3,7 @@
   <view class="page-wrap has-tabbar">
     <view class="greet">
       <view class="h1">{{greeting}}</view>
-      <view class="h2">距离期末考还有 {{daysLeft}} 天，今天也要加油呀</view>
+      <view class="h2">今天也要加油呀，先把待复习的错题搞定</view>
     </view>
   
     <view class="hero">
@@ -11,7 +11,7 @@
         <view class="t">今日复习任务</view>
         <view class="n">{{today.pending_count || 0}}<text class="unit"> 题待攻克</text></view>
         <view class="pbar hero-bar"><view class="fill" :style="'width:' + (today.pct || 0) + '%;background:#fff'"></view></view>
-        <view class="f">已完成 {{today.completed_today || 0}} / {{today.total_planned || 0}} · 连续打卡 7 天</view>
+        <view class="f">已完成 {{today.completed_today || 0}} / {{today.total_planned || 0}} · 待复习 {{today.pending_count || 0}} 题</view>
       </view>
       <view class="ring">
         <view class="ring-num">{{today.pct || 0}}%</view>
@@ -36,7 +36,7 @@
         <view class="pbar"><view class="fill" :style="'width:' + (item.pct) + '%;background:' + (item.color)"></view></view>
         <text class="pct" :style="'color:' + (item.color)">{{item.pct}}%</text>
       </view>
-      <view v-if="weak.length" class="tip">建议：优先攻克「{{weak[0].name}}」，已为你生成 5 道变式题</view>
+      <view v-if="weak.length" class="tip">建议：优先攻克「{{weak[0].name}}」，可用「错题再练」针对性练习</view>
     </view>
   
     <view class="card">
@@ -62,8 +62,8 @@
       <view class="wk-stat">
         <view><view class="v" style="color:#4B63F0">{{week.practiced || 0}}</view><view class="l">练习题</view></view>
         <view><view class="v" style="color:#22B07D">{{week.accuracyText || '0%'}}</view><view class="l">正确率</view></view>
-        <view><view class="v" style="color:#FF8A3D">9</view><view class="l">新错题</view></view>
-        <view><view class="v">7</view><view class="l">打卡天数</view></view>
+        <view><view class="v" style="color:#FF8A3D">{{week.total_mistakes || 0}}</view><view class="l">累计错题</view></view>
+        <view><view class="v">{{week.pending_review || 0}}</view><view class="l">待复习</view></view>
       </view>
     </view>
   
@@ -84,7 +84,6 @@ export default createPage({
   data: {
     loading: true,
     greeting: '下午好，林同学',
-    daysLeft: 23,
     today: {},
     week: {},
     weak: [],

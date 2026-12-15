@@ -77,6 +77,14 @@
     <view v-for="(item, index) in kpOptions" :key="index" class="sheet-opt" @click="onKpOption" :data-value="item">{{item}}</view>
     <view class="btn gray" style="margin-top:20rpx" @click="closeSheet">取消</view>
   </view>
+
+  <!-- 页面内弹层：随页面卸载自动消失，避免全局 showModal 遮罩跨路由残留 -->
+  <view v-if="modalShow" class="sheet-mask" @click="closeModal"></view>
+  <view v-if="modalShow" class="sheet">
+    <view class="sheet-title">组卷完成</view>
+    <view class="sheet-sub">{{modalText}}</view>
+    <view class="btn" style="margin-top:20rpx" @click="closeModal">好的</view>
+  </view>
 </view>
 </template>
 
@@ -115,6 +123,7 @@ export default createPage({
     paperTitle: '错题重做卷', includeAnswer: false,
     items: [], total: 0, loading: true, selected: {},
     sheetShow: false, generating: false,
+    modalShow: false, modalText: '',
   },
 
   computed: {
@@ -158,6 +167,15 @@ export default createPage({
 
   openKp: function () { this.setData({ sheetShow: true }); },
   closeSheet: function () { this.setData({ sheetShow: false }); },
+  closeModal: function () { this.setData({ modalShow: false }); },
+  // 兜底清理框架 showLoading 可能遗留的透明遮罩，切路由后不应挡住新页面
+  onUnload: function () {
+    uni.hideLoading();
+    if (typeof document !== 'undefined') {
+      const m = document.querySelector('.uni-mask');
+      if (m && m.style) m.style.display = 'none';
+    }
+  },
   onKpOption: function (e) {
     const v = ds(e, 'value');
     this.setData({
@@ -242,17 +260,16 @@ export default createPage({
     };
     if (ids && ids.length) body.mistake_ids = ids;
     this.setData({ generating: true });
-    uni.showLoading({ title: '正在组卷…', mask: true });
+    uni.showLoading({ title: '正在组卷…' });
     api.post('/export/paper', body).then(function (d) {
       uni.hideLoading();
       that.setData({ generating: false });
       const saved = exportPaperFile(d);
-      uni.showModal({
-        title: '组卷完成',
-        content: '共 ' + d.count + ' 题，' + (that.includeAnswer ? '含答案' : '已隐藏答案') +
-                  '。' + (saved ? '已生成可打印的 HTML 试卷，打开后可直接打印为 PDF。'
-                                : '请在网页端导出打印。'),
-        showCancel: false,
+      that.setData({
+        modalShow: true,
+        modalText: '共 ' + d.count + ' 题，' + (that.includeAnswer ? '含答案' : '已隐藏答案') +
+                    '。' + (saved ? '已生成可打印的 HTML 试卷，打开后可直接打印为 PDF。'
+                                  : '请在网页端导出打印。'),
       });
     }).catch(function () {
       uni.hideLoading();

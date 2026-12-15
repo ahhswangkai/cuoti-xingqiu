@@ -120,7 +120,7 @@ export default createPage({
   data: {
     subjectChips: SUBJECT_CHIPS, statusChips: STATUS_CHIPS,
     subjectIndex: 0, statusIndex: 0,
-    keyword: '', counts: {}, items: [], total: 0, loading: true,
+    keyword: '', counts: {}, countTotal: 0, items: [], total: 0, loading: true,
     filterLabels: { kp: '知识点', cause: '错因', source: '来源', sort: '时间' },
     sheetShow: false, sheetTitle: '', sheetOptions: [], sheetType: '',
     filterState: { kp: '', kpId: 0, cause: '', source: '', paperId: 0, days: 0 },

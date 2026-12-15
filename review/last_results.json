@@ -1,0 +1,58 @@
+{
+ "modal_shown": {
+  "mask": 2,
+  "modal": [
+   "",
+   "uni-modal",
+   "uni-modal__hd",
+   "uni-modal__title",
+   "uni-modal__bd",
+   "uni-modal__ft"
+  ],
+  "text": "组卷完成\n共 15 题，已隐藏答案。已生成可打印的 HTML 试卷，打开后可直接打印为 PDF。\nOK"
+ },
+ "modal_after_confirm": 2,
+ "after_hash_switch": {
+  "mask": true,
+  "maskDisplay": "block",
+  "elementAt_100_80": "uni-mask|DIV",
+  "bodyHead": "学情报告\n本周\n本月\n本学期\n15\n累计错题\n2 道\n已掌握 · 13%\n0 题\n本周练习\n0%\n正确率 ↑6%\n学科掌握度\n按错题掌握度加权\n数学\n40\n物理"
+ },
+ "period_click_after_hash_switch": "失败: Locator.click: Timeout 3500ms exceeded.",
+ "report_stat4": [
+  "15 累计错题",
+  "2 道 已掌握 · 13%",
+  "0 题 本周练习",
+  "0% 正确率 ↑6%"
+ ],
+ "report_month": {
+  "on": "本月",
+  "stat4": [
+   "15 累计错题",
+   "2 道 已掌握 · 13%",
+   "0 题 本周练习",
+   "0% 正确率 ↑6%"
+  ]
+ },
+ "detail_sheet": {
+  "count": 1,
+  "title": "修改错因",
+  "opts": [
+   "概念不清",
+   "计算失误",
+   "审题偏差",
+   "思路卡壳",
+   "知识遗忘",
+   "表达不规范",
+   "时间不够",
+   "完全不会"
+  ]
+ },
+ "detail_sheet_after_close": 0,
+ "mine_card_text": [
+  "累计 AI 识别 32 次 当前演示环境不限次；正式上线可在此配置每日额度与会员权益"
+ ],
+ "sharecode_preserved": true,
+ "errors": [],
+ "bad": []
+}

@@ -1,0 +1,185 @@
+{
+ "viewport": {
+  "1280": {
+   "console_errors": [],
+   "4xx": []
+  },
+  "390": {
+   "console_errors": [],
+   "4xx": []
+  }
+ },
+ "interactions": {},
+ "layout": {
+  "index_1280": {
+   "overflow_x": false,
+   "clipped": [
+    "hero|今日复习任务 12 题待攻克 已完成 2 / 13 · 连续打卡"
+   ],
+   "offscreen": [],
+   "tiny": [
+    "f|已完成 2 / 13 · 连续打卡 7 天|1120x16"
+   ],
+   "overlap_tabbar": [
+    "card|最近录入 查看全部 0.65×0.7≈ 数学 · 计算失误 · ",
+    "mini|【现场验证】求函数 f(x)=x³-3x 的极值点，并判断单调区",
+    "grow|【现场验证】求函数 f(x)=x³-3x 的极值点，并判断单调区",
+    "small ell2|【现场验证】求函数 f(x)=x³-3x 的极值点，并判断单调区"
+   ]
+  },
+  "mistakes_1280": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [
+    "sbtn|搜索|34x18"
+   ],
+   "overlap_tabbar": [
+    "grow|数学 · 第12题 未掌握 【现场验证】求函数 f(x)=x³-"
+   ]
+  },
+  "practice_1280": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": [
+    "card|练习方式 错题再练 按艾宾浩斯计划重做原错题，隐藏答案 组卷打印"
+   ]
+  },
+  "mine_1280": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": [
+    "li|开启复习提醒 订阅消息"
+   ]
+  },
+  "camera_1280": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "recognize_1280": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "detail_1280": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "quiz_1280": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "report_1280": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "export_1280": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "index_390": {
+   "overflow_x": false,
+   "clipped": [
+    "hero|今日复习任务 12 题待攻克 已完成 2 / 13 · 连续打卡"
+   ],
+   "offscreen": [],
+   "tiny": [
+    "f|已完成 2 / 13 · 连续打卡 7 天|224x17"
+   ],
+   "overlap_tabbar": [
+    "card|最近录入 查看全部 0.65×0.7≈ 数学 · 计算失误 · ",
+    "mini|【现场验证】求函数 f(x)=x³-3x 的极值点，并判断单调区",
+    "grow|【现场验证】求函数 f(x)=x³-3x 的极值点，并判断单调区",
+    "small ell2|【现场验证】求函数 f(x)=x³-3x 的极值点，并判断单调区"
+   ]
+  },
+  "mistakes_390": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": [
+    "stem ell2|【现场验证】求函数 f(x)=x³-3x 的极值点，并判断单调区"
+   ]
+  },
+  "practice_390": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": [
+    "card|练习方式 错题再练 按艾宾浩斯计划重做原错题，隐藏答案 组卷打印"
+   ]
+  },
+  "mine_390": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "camera_390": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "recognize_390": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "detail_390": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "quiz_390": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "report_390": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  },
+  "export_390": {
+   "overflow_x": false,
+   "clipped": [],
+   "offscreen": [],
+   "tiny": [],
+   "overlap_tabbar": []
+  }
+ }
+}
