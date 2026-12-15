@@ -262,9 +262,27 @@ def _paper_images(row):
             continue
         if not blob or len(blob) > 8 * 1024 * 1024:
             continue
-        uris.append("data:%s;base64,%s" % (mime, base64.b64encode(blob).decode()))
+        uris.append(_vision_uri(blob, mime))
         refs.append(u)
     return uris, refs
+
+
+def _vision_uri(blob, mime, max_side=1200):
+    """喂给视觉模型前统一转正+压缩，显著降低订阅制通道的响应耗时。
+
+    落盘/展示仍用原始图片（refs 不变），所以 bbox 是归一化比例坐标，
+    attach_images 按原图尺寸换算裁题图不受影响。
+    """
+    import io
+    from PIL import Image, ImageOps
+    try:
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(blob))).convert("RGB")
+        im.thumbnail((max_side, max_side), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=85, optimize=True)
+        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    except Exception:
+        return "data:%s;base64,%s" % (mime, base64.b64encode(blob).decode())
 
 
 def _jarr(v):
@@ -412,8 +430,9 @@ def recognize(paper_id: int, req: RecognizeReq):
                "ai_powered": real_channel,
                "ai_mode": "real" if real_channel else "mock",
                "hint": ("" if cards else
-                        ("未在图片中识别到做错的题目。请确认拍摄的是试卷、错题处有叉号或红笔批改，"
-                         "或返回相机重新拍摄。" if real_channel else
+                        ("未在图片中识别到做错的题目，或本次 AI 识别超时。建议改用「裁剪题目」"
+                         "逐题录入，或返回相机重拍后重试（订阅制 AI 通道偶发较慢）。"
+                         if real_channel else
                          "未配置 AI 或未上传试卷图片，当前展示的是演示数据。")),
                "image_count": len(data_uris),
                "page_count": len(refs),

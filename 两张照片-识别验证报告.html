@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>错题星球 · 两张真实照片识别验证报告</title>
+<style>
+:root{--ink:#1b2440;--sub:#6b7694;--line:#e7ebf4;--bg:#f5f7fc;--pri:#4b63f0;--ok:#1f9d6b;--warn:#e08a1e;--bad:#d84545;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+header{background:linear-gradient(120deg,#4b63f0,#8a5cf5);color:#fff;border-radius:20px;padding:34px 36px;box-shadow:0 12px 30px rgba(75,99,240,.22)}
+header h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px}header p{margin:0;opacity:.9;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 13px;font-size:12px}
+h2{font-size:20px;margin:38px 0 14px;padding-left:12px;border-left:4px solid var(--pri)}
+h3{font-size:16px;margin:22px 0 10px;color:#33406a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0;box-shadow:0 3px 14px rgba(30,45,90,.05)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .n{font-size:26px;font-weight:700;color:var(--pri);line-height:1.2}.kpi .l{font-size:12px;color:var(--sub);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f0f3fc;color:#3b4770;font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#fafbff}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:#e6f7ef;color:var(--ok)}.bad{background:#fdeaea;color:var(--bad)}.warn{background:#fff3e0;color:var(--warn)}.info{background:#edf0ff;color:var(--pri)}
+.imgrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.imgrow figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.imgrow img{width:100%;height:300px;object-fit:contain;background:#f0f2f8;display:block}
+.imgrow figcaption{padding:10px 14px;font-size:12.5px;color:var(--sub);border-top:1px solid var(--line)}
+code{background:#eef1fa;border-radius:4px;padding:1px 5px;font-size:12.5px;color:#3b4770}
+ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
+.note{border-left:4px solid var(--warn);background:#fffaf0;border-radius:0 12px 12px 0;padding:14px 18px;font-size:13.5px;margin:14px 0}
+.foot{text-align:center;color:var(--sub);font-size:12px;margin-top:40px}
+@media(max-width:700px){.imgrow{grid-template-columns:1fr}.wrap{padding:18px 12px 60px}header{padding:24px}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<h1>两张真实照片 · 识别能力验证报告</h1>
+<p>用用户提供的两张真实试卷照片，走「上传 → 整卷/裁剪 → 真实方舟 AI 识别 → 确认入库」完整链路，并做修复前后对照</p>
+<div class="meta"><span>2026-12-16</span><span>ai_mode = real</span><span>3 条链路 × 修复前后</span><span>本地 + 公网复验</span><span>验证数据已精确回滚</span></div>
+</header>
+
+<h2>一、结论速览</h2>
+<div class="grid">
+<div class="kpi"><div class="n">75.5s</div><div class="l">整卷口算识别耗时（原 126.6s，-40%）</div></div>
+<div class="kpi"><div class="n">5 / 5</div><div class="l">裁剪录入真实 OCR 成功题数（原 0 / 5，全为占位卡）</div></div>
+<div class="kpi"><div class="n">100%</div><div class="l">唯一错题命中率：题干 / 我的答案 / 正确答案 / 题图</div></div>
+<div class="kpi"><div class="n">0</div><div class="l">浏览器 console 错误与 4xx/5xx</div></div>
+</div>
+<div class="card">
+<p style="margin:0"><strong>核心结论：</strong>识别链路本身逻辑正确，之前「识别不准」的主因是<strong>订阅制视觉通道超时上限过紧（60s）＋多图打包请求过重</strong>。修复后，同样两张照片：整卷口算稳定命中唯一错题且耗时缩短四成；裁剪录入从「5 张全部 OCR 未读出」变为「5 题全部真实识别」，含生物卷的图文选择题、LaTeX 公式、完整选项与红笔答案。<strong>仍存一项限制</strong>：两页并排、13 道图文选择题的密集整卷，整卷扫描在 85s 内仍超时，需按产品推荐路径改用「裁剪题目」。</p>
+</div>
+
+<h2>二、验证素材与人工标注</h2>
+<div class="imgrow">
+<figure><img src="验证素材/图1-口算练习册.jpg" alt="小学数学口算练习册"><figcaption><strong>照片 1</strong>：小学数学口算练习册「第116片 / 第117片」，1600×2133、0.66MB、正立无 EXIF 旋转。两列密集算式共 28 行，全部有手写答案，仅 <code>0.9+5.4÷9=6.9</code> 被红笔圈出并订正「订:1.5」→ <strong>标准答案：题干 0.9+5.4÷9=，我的答案 6.9，正确答案 1.5</strong>。</figcaption></figure>
+<figure><img src="验证素材/图2-生物试卷.jpg" alt="初中生物试卷"><figcaption><strong>照片 2</strong>：初中生物试卷第 2、3 页并排，2133×1600、0.65MB。题号 7~19 共 13 道选择题，多处红笔批改（圈选字母、勾、扣分数字），含细胞物像图、盖玻片示意图、草履虫结构图、分类树、实验表格、工具图、杠杆示意图等大量图形。</figcaption></figure>
+</div>
+<div class="card"><h3 style="margin-top:0">由此衍生的 5 张手裁小图（裁剪录入输入）</h3>
+<img src="验证素材/裁剪拼图2.jpg" alt="四张裁剪小图" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+<p style="font-size:13px;color:var(--sub);margin:10px 0 0">刻意保留真实手裁的常见不完美：框稍大混入相邻算式、题干尾部被裁、混入上一题选项、选项 D 被裁。用于检验鲁棒性而非只测理想输入。</p></div>
+
+<h2>三、三条链路 · 修复前后对照</h2>
+<div class="card" style="padding:0;overflow:hidden">
+<table>
+<tr><th>链路</th><th>修复前</th><th>修复后</th><th>判定</th></tr>
+<tr><td><strong>A 整卷扫描</strong><br>照片 1 口算练习册</td>
+<td>126.6s，1 题<br><span class="tag warn">首次 60s 超时，重试才成功</span><br><code>0.9+5.4÷9=</code> 6.9→1.5，置信度 0.99，题图 crop</td>
+<td><strong>75.5s，1 题</strong><br>同样命中 <code>0.9+5.4÷9=</code> 6.9→1.5，置信度 0.99，题图 crop<br>bbox [50,592,470,653] 与红圈位置吻合</td>
+<td><span class="tag ok">完全一致</span><br>耗时 -40%</td></tr>
+<tr><td><strong>B 整卷扫描</strong><br>照片 2 生物试卷</td>
+<td>120.6s，0 题<br><span class="tag bad">两次 60s 均超时</span></td>
+<td>85.2s，0 题<br><span class="tag warn">85s 视觉超时</span>，但前端仍在 150s 内拿到明确超时提示</td>
+<td><span class="tag warn">已知限制</span><br>需走裁剪</td></tr>
+<tr><td><strong>C 裁剪录入</strong><br>5 张手裁小图</td>
+<td>133.3s，5 题<strong>全部占位</strong><br><span class="tag bad">「OCR 未读出文字，请点编辑题干」×5</span></td>
+<td><strong>74.4s，5 题全部真实 OCR</strong><br>0 占位卡，题图 5/5 保留，含图文题、LaTeX、完整选项</td>
+<td><span class="tag ok">决定性修复</span><br>耗时 -44%</td></tr>
+</table></div>
+
+<div class="note"><strong>B 为什么没修好：</strong>额外做了分辨率降级探测 —— 1200×900（60s 超时）、1000×750（45s 超时）、800×600（45s 超时）全部失败，说明瓶颈不是图片大小，而是「两页并排 13 道图文选择题 + 要求一次性输出全部错题及 bbox」的输出复杂度，叠加订阅制通道的波动。盲目再降分辨率只会损失清晰度，因此保留为已知限制，并在提示文案里直接引导用户改用裁剪。</div>
+
+<h2>四、裁剪录入逐题对照（修复后）</h2>
+<div class="card" style="padding:0;overflow:hidden">
+<table>
+<tr><th># / 输入</th><th>AI 识别输出</th><th>人工核对</th></tr>
+<tr><td>1 · 裁1<br>含红圈订正、混入上下两行</td><td><code>0.9+5.4÷9=</code><br>我的答案 <strong>6.9</strong> / 正确答案 <strong>1.5</strong>，0.98，has_figure，题图 crop_only</td><td><span class="tag ok">准确</span> 抓住框内主错题，未被相邻行干扰</td></tr>
+<tr><td>2 · 裁2<br>对照题，两行算式</td><td><code>3.6÷0.6−0.6= / 4.9+1.7×3=</code><br>我的答案 5.4；10，正确答案空 → needs_review</td><td><span class="tag info">合理</span> 框内确有两行且无红笔答案，标记待人工补充而非编造</td></tr>
+<tr><td>3 · 裁3<br>生物第 19 题</td><td>q_no <strong>19</strong>，题干含 <code>$F_1$</code>/<code>$F_2$</code> 与选项 A，我的答案 <strong>C</strong>，标注「（图形见原图）」，0.90，has_figure</td><td><span class="tag ok">准确</span> 题号、公式、红圈答案、含图标记均正确</td></tr>
+<tr><td>4 · 裁4<br>生物第 14 题</td><td>q_no <strong>14</strong>，A/B/C/D 四选项完整，我的答案 <strong>C</strong> / 正确答案 <strong>C</strong>，0.93，has_figure</td><td><span class="tag ok">准确</span> 连被裁掉一部分的 D 选项都还原出来</td></tr>
+<tr><td>5 · 裁5<br>精准单题</td><td><code>0.9+5.4÷9=</code> 6.9→1.5，0.97</td><td><span class="tag ok">准确</span> 与 A 链路、人工标注三方一致</td></tr>
+</table></div>
+<p style="font-size:13px;color:var(--sub)">5 张卡片 <code>image_scope=crop_only</code> 且 <code>image_url</code> 均指向上传的裁剪图，题目原图完整保留；<code>default_selected</code> 按置信度与是否缺正确答案正确置位。</p>
+
+<h2>五、闭环验证：确认入库</h2>
+<div class="card">
+<p style="margin:0 0 8px">用 C 链路的第 14、19 题调用 <code>/api/mistakes/confirm</code>：</p>
+<ul>
+<li><strong>第 14 题</strong>新建错题，题干（含 4 选项与「图形见原图」）、我的答案 C、正确答案 C、题图 URL 全部保留；自动打标 <span class="tag info">学科=生物</span> <span class="tag info">知识点 27</span> <span class="tag info">错因：概念不清</span>，并生成艾宾浩斯复习计划。</li>
+<li><strong>第 19 题</strong>被向量去重合并到已有同题（相似度 0.9435，错误次数 +1、复习间隔重置）—— 属于产品预期的去重行为。</li>
+</ul>
+<p style="margin:8px 0 0;color:var(--sub);font-size:13px">验证后已按快照精确回滚，线上错题本未被污染。</p></div>
+
+<h2>六、本次修复（已部署上线）</h2>
+<div class="card">
+<table>
+<tr><th>文件</th><th>改动</th><th>解决的根因</th></tr>
+<tr><td><code>deploy/app/ai_client.py</code><br><code>server/app/ai_client.py</code></td><td>视觉调用独立 <code>AI_VISION_TIMEOUT=85</code>（上限 90）且 <code>_retries=0</code>；文本 / embedding 仍 60s、重试 1；<code>snapshot()</code> 增加 <code>vision_timeout</code></td><td>60s 硬上限把「45~110s 的合法视觉响应」误判为超时；85s + 打标约 15s ≈ 100s，仍小于前端 150s 超时</td></tr>
+<tr><td><code>deploy/app/ai_adapter.py</code><br><code>server/app/ai_adapter.py</code></td><td><code>cut_selected</code> 由「5 图打包成一批」改为「一图一次调用 + 3 路并行」，并强制 <code>index</code> 落位</td><td>多图单请求极易整体超时且一损俱损；拆开后单题失败只影响该题，绝不串题、不丢题</td></tr>
+<tr><td><code>deploy/app/main.py</code><br><code>server/app/main.py</code></td><td>新增 <code>_vision_uri()</code>：送模型前 <code>exif_transpose</code> + 长边 1200 + JPEG85；落盘 / 展示仍用原图</td><td>原图直喂模型导致请求体大、响应慢；归一化 bbox 与像素成比例，题图裁切不受影响</td></tr>
+<tr><td><code>deploy/app/main.py</code></td><td>0 题时的 <code>hint</code> 改为「未在图片中识别到做错的题目，或本次 AI 识别超时，建议改用裁剪题目 / 重拍重试」</td><td>超时被误展示成「没有错题」，用户无从判断该重试还是换姿势拍</td></tr>
+</table>
+<p style="margin:12px 0 0;font-size:13px;color:var(--sub)">两份 <code>app</code> 已同步；服务重启后公网 <code>/api/ai/status</code> 返回 <code>vision_timeout=85</code>；Python 语法检查、129 项静态校验全通过。</p></div>
+
+<h2>七、复验与部署状态</h2>
+<div class="grid">
+<div class="kpi"><div class="n">200 / 200 / 200</div><div class="l">公网 首页 / 健康 / Swagger 文档</div></div>
+<div class="kpi"><div class="n">4 / 4 + 1</div><div class="l">浏览器切 Tab 与组卷页深链全部正常</div></div>
+<div class="kpi"><div class="n">0 / 0</div><div class="l">console 错误 / 4xx·5xx</div></div>
+<div class="kpi"><div class="n">15 / 20 / 23</div><div class="l">回滚后线上 错题 / 试卷 / 上传文件数</div></div>
+</div>
+<div class="card"><p style="margin:0">本次验证产生 6 张试卷、12 条待确认卡片、1 条错题、2 条时间轴、1 个复习计划、14 个上传图片与 2 张裁图，以及 <code>quota_used</code> +6，<strong>全部按验证前快照精确回滚</strong>；被去重合并影响的既有错题 <code>error_count</code> 也已复原。前端产物未改动（本次仅服务端逻辑），线上仍为已构建的 H5/小程序版本。</p></div>
+
+<h2>八、已知限制与建议</h2>
+<div class="card"><ul>
+<li><strong>订阅制通道波动</strong>：方舟 Plan 的视觉模型本次实测单次 15s ~ 110s，且同样输入耗时不稳定；正式运营应换后付费普通 API Key（并配套备案域名、JWT、PostgreSQL）。</li>
+<li><strong>密集整卷不适用整卷扫描</strong>：两页并排、13 道图文选择题这类输入，请按产品推荐路径用「裁剪题目」逐题录入 —— 本次 C 链路已证明同一张生物卷裁出的第 14、19 题都能正确识别。若后续要支持整卷自动分块并行识别，需处理 bbox 跨块坐标换算，本次为避免引入回归未实施。</li>
+<li><strong>裁剪框尽量贴紧单题</strong>：框稍大时模型会把相邻行合并进同一题干（如裁 2），并因缺正确答案标记「需人工补充」；前端已有补正确答案入口可兜底。</li>
+<li><strong>去重阈值</strong>：向量相似度 0.9435 触发同题合并，属既定策略；若希望「同题不同选项」分别入库，需调高阈值。</li>
+</ul></div>
+
+<div class="foot">错题星球 · 两张真实照片识别验证 · 报告与全部验证素材位于 /workspace</div>
+</div></body></html>

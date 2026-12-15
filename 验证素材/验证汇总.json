@@ -1,0 +1,322 @@
+[
+  {
+    "label": "A整卷口算",
+    "desc": "小学数学口算练习册整页（无题号/两列/手写答案/红笔圈改订正1.5）",
+    "files": [
+      "图1-口算练习册.jpg"
+    ],
+    "crop_only": false,
+    "uploads": [
+      {
+        "file": "图1-口算练习册.jpg",
+        "return": {
+          "url": "/uploads/1797350651292_4ab062c1__1-_____.jpg",
+          "path": "/uploads/1797350651292_4ab062c1__1-_____.jpg",
+          "name": "1797350651292_4ab062c1__1-_____.jpg",
+          "size": 539367,
+          "storage": "local"
+        },
+        "sec": 0.1
+      }
+    ],
+    "paper_id": 23,
+    "elapsed": 126.63,
+    "meta": {
+      "ai_mode": "real",
+      "selection_mode": false,
+      "selection_count": 0,
+      "selection_box_count": 0,
+      "crop_only": false,
+      "figure_count": 0,
+      "cross_page_count": 0,
+      "cropped_count": 1,
+      "count": 1,
+      "elapsed": "126.6s"
+    },
+    "cards": [
+      {
+        "id": null,
+        "q_no": "12",
+        "stem": "0.9+5.4÷9=",
+        "my_answer": "6.9",
+        "right_answer": "1.5",
+        "ocr_confidence": 0.99,
+        "needs_review": false,
+        "subject_name": null,
+        "kp_names": null,
+        "cause": null,
+        "has_figure": false,
+        "image_url": "/uploads/crops/q23_12_69f34a1761.jpg",
+        "image_scope": "crop",
+        "default_selected": true
+      }
+    ],
+    "raw_keys": [
+      "paper_id",
+      "paper_name",
+      "elapsed",
+      "ai_powered",
+      "ai_mode",
+      "hint",
+      "image_count",
+      "page_count",
+      "paper_image_url",
+      "paper_image_urls",
+      "count",
+      "selection_mode",
+      "selection_count",
+      "selection_box_count",
+      "crop_only",
+      "figure_count",
+      "cross_page_count",
+      "cross_page_stitched",
+      "cropped_count",
+      "cards"
+    ]
+  },
+  {
+    "label": "B整卷生物",
+    "desc": "初中生物试卷整图（题号7-19/多图/红笔批改/跨两页拼接）",
+    "files": [
+      "图2-生物试卷.jpg"
+    ],
+    "crop_only": false,
+    "uploads": [
+      {
+        "file": "图2-生物试卷.jpg",
+        "return": {
+          "url": "/uploads/1797350778038_cc10466f__2-____.jpg",
+          "path": "/uploads/1797350778038_cc10466f__2-____.jpg",
+          "name": "1797350778038_cc10466f__2-____.jpg",
+          "size": 549966,
+          "storage": "local"
+        },
+        "sec": 0.09
+      }
+    ],
+    "paper_id": 24,
+    "elapsed": 120.62,
+    "meta": {
+      "ai_mode": "real",
+      "selection_mode": false,
+      "selection_count": 0,
+      "selection_box_count": 0,
+      "crop_only": false,
+      "figure_count": 0,
+      "cross_page_count": 0,
+      "cropped_count": 0,
+      "count": 0,
+      "elapsed": "120.6s"
+    },
+    "cards": [],
+    "raw_keys": [
+      "paper_id",
+      "paper_name",
+      "elapsed",
+      "ai_powered",
+      "ai_mode",
+      "hint",
+      "image_count",
+      "page_count",
+      "paper_image_url",
+      "paper_image_urls",
+      "count",
+      "selection_mode",
+      "selection_count",
+      "selection_box_count",
+      "crop_only",
+      "figure_count",
+      "cross_page_count",
+      "cross_page_stitched",
+      "cropped_count",
+      "cards"
+    ]
+  },
+  {
+    "label": "C裁剪录入",
+    "desc": "5 张手裁小图一图一题（含红笔订正、含图题、混入相邻行）",
+    "files": [
+      "裁1-口算错题.png",
+      "裁2-口算对照题.png",
+      "裁3-生物19题.png",
+      "裁4-生物14题.png",
+      "裁5-精准单题.png"
+    ],
+    "crop_only": true,
+    "uploads": [
+      {
+        "file": "裁1-口算错题.png",
+        "return": {
+          "url": "/uploads/1797350898761_0ea51c45__1-____.jpg",
+          "path": "/uploads/1797350898761_0ea51c45__1-____.jpg",
+          "name": "1797350898761_0ea51c45__1-____.jpg",
+          "size": 35772,
+          "storage": "local"
+        },
+        "sec": 0.01
+      },
+      {
+        "file": "裁2-口算对照题.png",
+        "return": {
+          "url": "/uploads/1797350898769_66727726__2-_____.jpg",
+          "path": "/uploads/1797350898769_66727726__2-_____.jpg",
+          "name": "1797350898769_66727726__2-_____.jpg",
+          "size": 16570,
+          "storage": "local"
+        },
+        "sec": 0.01
+      },
+      {
+        "file": "裁3-生物19题.png",
+        "return": {
+          "url": "/uploads/1797350898777_94837906__3-__19_.jpg",
+          "path": "/uploads/1797350898777_94837906__3-__19_.jpg",
+          "name": "1797350898777_94837906__3-__19_.jpg",
+          "size": 61804,
+          "storage": "local"
+        },
+        "sec": 0.02
+      },
+      {
+        "file": "裁4-生物14题.png",
+        "return": {
+          "url": "/uploads/1797350898794_c1f1aadc__4-__14_.jpg",
+          "path": "/uploads/1797350898794_c1f1aadc__4-__14_.jpg",
+          "name": "1797350898794_c1f1aadc__4-__14_.jpg",
+          "size": 54482,
+          "storage": "local"
+        },
+        "sec": 0.01
+      },
+      {
+        "file": "裁5-精准单题.png",
+        "return": {
+          "url": "/uploads/1797350898806_4ffebbbc__5-____.jpg",
+          "path": "/uploads/1797350898806_4ffebbbc__5-____.jpg",
+          "name": "1797350898806_4ffebbbc__5-____.jpg",
+          "size": 13419,
+          "storage": "local"
+        },
+        "sec": 0.01
+      }
+    ],
+    "paper_id": 25,
+    "elapsed": 133.28,
+    "meta": {
+      "ai_mode": "real",
+      "selection_mode": true,
+      "selection_count": 5,
+      "selection_box_count": 5,
+      "crop_only": true,
+      "figure_count": 5,
+      "cross_page_count": 0,
+      "cropped_count": 0,
+      "count": 5,
+      "elapsed": "133.3s"
+    },
+    "cards": [
+      {
+        "id": null,
+        "q_no": "1",
+        "stem": "（圈选第 1 题）OCR 未读出文字，请点「编辑题干」补充题目内容",
+        "my_answer": "",
+        "right_answer": "",
+        "ocr_confidence": 0.58,
+        "needs_review": true,
+        "subject_name": null,
+        "kp_names": null,
+        "cause": null,
+        "has_figure": true,
+        "image_url": "/uploads/1797350898761_0ea51c45__1-____.jpg",
+        "image_scope": "crop_only",
+        "default_selected": true
+      },
+      {
+        "id": null,
+        "q_no": "2",
+        "stem": "（圈选第 2 题）OCR 未读出文字，请点「编辑题干」补充题目内容",
+        "my_answer": "",
+        "right_answer": "",
+        "ocr_confidence": 0.58,
+        "needs_review": true,
+        "subject_name": null,
+        "kp_names": null,
+        "cause": null,
+        "has_figure": true,
+        "image_url": "/uploads/1797350898769_66727726__2-_____.jpg",
+        "image_scope": "crop_only",
+        "default_selected": true
+      },
+      {
+        "id": null,
+        "q_no": "3",
+        "stem": "（圈选第 3 题）OCR 未读出文字，请点「编辑题干」补充题目内容",
+        "my_answer": "",
+        "right_answer": "",
+        "ocr_confidence": 0.58,
+        "needs_review": true,
+        "subject_name": null,
+        "kp_names": null,
+        "cause": null,
+        "has_figure": true,
+        "image_url": "/uploads/1797350898777_94837906__3-__19_.jpg",
+        "image_scope": "crop_only",
+        "default_selected": true
+      },
+      {
+        "id": null,
+        "q_no": "4",
+        "stem": "（圈选第 4 题）OCR 未读出文字，请点「编辑题干」补充题目内容",
+        "my_answer": "",
+        "right_answer": "",
+        "ocr_confidence": 0.58,
+        "needs_review": true,
+        "subject_name": null,
+        "kp_names": null,
+        "cause": null,
+        "has_figure": true,
+        "image_url": "/uploads/1797350898794_c1f1aadc__4-__14_.jpg",
+        "image_scope": "crop_only",
+        "default_selected": true
+      },
+      {
+        "id": null,
+        "q_no": "5",
+        "stem": "（圈选第 5 题）OCR 未读出文字，请点「编辑题干」补充题目内容",
+        "my_answer": "",
+        "right_answer": "",
+        "ocr_confidence": 0.58,
+        "needs_review": true,
+        "subject_name": null,
+        "kp_names": null,
+        "cause": null,
+        "has_figure": true,
+        "image_url": "/uploads/1797350898806_4ffebbbc__5-____.jpg",
+        "image_scope": "crop_only",
+        "default_selected": true
+      }
+    ],
+    "raw_keys": [
+      "paper_id",
+      "paper_name",
+      "elapsed",
+      "ai_powered",
+      "ai_mode",
+      "hint",
+      "image_count",
+      "page_count",
+      "paper_image_url",
+      "paper_image_urls",
+      "count",
+      "selection_mode",
+      "selection_count",
+      "selection_box_count",
+      "crop_only",
+      "figure_count",
+      "cross_page_count",
+      "cross_page_stitched",
+      "cropped_count",
+      "cards"
+    ]
+  }
+]

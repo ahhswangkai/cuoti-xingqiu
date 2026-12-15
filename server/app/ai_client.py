@@ -44,17 +44,25 @@ def snapshot() -> dict:
         "text_model": os.getenv("AI_TEXT_MODEL", "") or os.getenv("AI_VISION_MODEL", ""),
         "embed_model": os.getenv("AI_EMBED_MODEL", ""),
         "timeout": min(60, max(10, int(os.getenv("AI_TIMEOUT", "40")))),
+        "vision_timeout": min(90, max(10, int(os.getenv("AI_VISION_TIMEOUT", "85")))),
         "retries": int(os.getenv("AI_MAX_RETRIES", "1")),
     }
 
 
-def _post(path: str, payload: dict) -> dict:
+def _post(path: str, payload: dict, timeout: int = None, retries: int = None) -> dict:
     base = os.getenv("AI_BASE_URL", "").rstrip("/")
     key = os.getenv("AI_API_KEY", "")
-    # 硬上限 60s：retries=1 时最坏 120s，仍小于前端 REQUEST_TIMEOUT(150s)，
-    # 避免「前端已提示识别失败、服务端还在跑」的状态不一致。
-    timeout = min(60, max(10, int(os.getenv("AI_TIMEOUT", "40"))))
-    retries = max(0, int(os.getenv("AI_MAX_RETRIES", "1")))
+    # 文本/embedding 保持 60s 硬上限（retries=1 最坏 120s < 前端 150s）。
+    # 视觉模型单独放宽到 AI_VISION_TIMEOUT（默认 85s）且不重试：
+    # 实测方舟 Plan 的视觉切题常需 45~110s，60s 上限会把正确结果误判成超时。
+    # 85s + 打标约 15s ≈ 100s，仍在前端 REQUEST_TIMEOUT(150s) 内。
+    if timeout is None:
+        timeout = min(60, max(10, int(os.getenv("AI_TIMEOUT", "40"))))
+    else:
+        timeout = min(90, max(10, int(timeout)))
+    if retries is None:
+        retries = max(0, int(os.getenv("AI_MAX_RETRIES", "1")))
+    retries = max(0, int(retries))
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     last = AIError("未知错误")
     for attempt in range(retries + 1):
@@ -98,12 +106,12 @@ def extract_json(text):
     raise AIError("模型输出中找不到合法 JSON：" + t[:200])
 
 
-def chat(messages, model=None, temperature=0.1):
+def chat(messages, model=None, temperature=0.1, _timeout=None, _retries=None):
     """chat/completions，返回 message.content 文本。"""
     m = model or os.getenv("AI_TEXT_MODEL") or os.getenv("AI_VISION_MODEL") or "gpt-4o-mini"
     body = _post("/chat/completions", {
         "model": m, "messages": messages, "temperature": temperature,
-    })
+    }, timeout=_timeout, retries=_retries)
     try:
         return body["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError):
@@ -127,6 +135,7 @@ def vision_json(system, prompt, images, model=None):
     return extract_json(chat(
         [{"role": "system", "content": system}, {"role": "user", "content": content}],
         model=m, temperature=0.1,
+        _timeout=int(os.getenv("AI_VISION_TIMEOUT", "85")), _retries=0,
     ))
 
 

@@ -1,0 +1,187 @@
+{
+  "label": "C裁剪录入",
+  "desc": "5 张手裁小图一图一题（含红笔订正、含图题、混入相邻行）",
+  "files": [
+    "裁1-口算错题.png",
+    "裁2-口算对照题.png",
+    "裁3-生物19题.png",
+    "裁4-生物14题.png",
+    "裁5-精准单题.png"
+  ],
+  "crop_only": true,
+  "uploads": [
+    {
+      "file": "裁1-口算错题.png",
+      "return": {
+        "url": "/uploads/1797351519049_7b12f809__1-____.jpg",
+        "path": "/uploads/1797351519049_7b12f809__1-____.jpg",
+        "name": "1797351519049_7b12f809__1-____.jpg",
+        "size": 35772,
+        "storage": "local"
+      },
+      "sec": 0.01
+    },
+    {
+      "file": "裁2-口算对照题.png",
+      "return": {
+        "url": "/uploads/1797351519060_4ecb18b7__2-_____.jpg",
+        "path": "/uploads/1797351519060_4ecb18b7__2-_____.jpg",
+        "name": "1797351519060_4ecb18b7__2-_____.jpg",
+        "size": 16570,
+        "storage": "local"
+      },
+      "sec": 0.01
+    },
+    {
+      "file": "裁3-生物19题.png",
+      "return": {
+        "url": "/uploads/1797351519068_5902ce8a__3-__19_.jpg",
+        "path": "/uploads/1797351519068_5902ce8a__3-__19_.jpg",
+        "name": "1797351519068_5902ce8a__3-__19_.jpg",
+        "size": 61804,
+        "storage": "local"
+      },
+      "sec": 0.02
+    },
+    {
+      "file": "裁4-生物14题.png",
+      "return": {
+        "url": "/uploads/1797351519087_a9558e53__4-__14_.jpg",
+        "path": "/uploads/1797351519087_a9558e53__4-__14_.jpg",
+        "name": "1797351519087_a9558e53__4-__14_.jpg",
+        "size": 54482,
+        "storage": "local"
+      },
+      "sec": 0.01
+    },
+    {
+      "file": "裁5-精准单题.png",
+      "return": {
+        "url": "/uploads/1797351519099_62f1d86a__5-____.jpg",
+        "path": "/uploads/1797351519099_62f1d86a__5-____.jpg",
+        "name": "1797351519099_62f1d86a__5-____.jpg",
+        "size": 13419,
+        "storage": "local"
+      },
+      "sec": 0.01
+    }
+  ],
+  "paper_id": 28,
+  "elapsed": 74.36,
+  "meta": {
+    "ai_mode": "real",
+    "selection_mode": true,
+    "selection_count": 5,
+    "selection_box_count": 5,
+    "crop_only": true,
+    "figure_count": 5,
+    "cross_page_count": 0,
+    "cropped_count": 0,
+    "count": 5,
+    "elapsed": "74.4s"
+  },
+  "cards": [
+    {
+      "id": null,
+      "q_no": "1",
+      "stem": "0.9+5.4÷9=",
+      "my_answer": "6.9",
+      "right_answer": "1.5",
+      "ocr_confidence": 0.98,
+      "needs_review": false,
+      "subject_name": null,
+      "kp_names": null,
+      "cause": null,
+      "has_figure": true,
+      "image_url": "/uploads/1797351519049_7b12f809__1-____.jpg",
+      "image_scope": "crop_only",
+      "default_selected": true
+    },
+    {
+      "id": null,
+      "q_no": "2",
+      "stem": "3.6÷0.6−0.6=\n4.9+1.7×3=",
+      "my_answer": "5.4；10",
+      "right_answer": "",
+      "ocr_confidence": 0.98,
+      "needs_review": true,
+      "subject_name": null,
+      "kp_names": null,
+      "cause": null,
+      "has_figure": true,
+      "image_url": "/uploads/1797351519060_4ecb18b7__2-_____.jpg",
+      "image_scope": "crop_only",
+      "default_selected": true
+    },
+    {
+      "id": null,
+      "q_no": "19",
+      "stem": "利用石块2和撬棒将石块1撬动，他想到了$F_1$和$F_2$两种施加动力的方式，如图所示，下列说法正确的是（  ）\nA. 当动力为$F_1$时，撬棒的支点是C点\n（图形见原图）",
+      "my_answer": "C",
+      "right_answer": "",
+      "ocr_confidence": 0.9,
+      "needs_review": true,
+      "subject_name": null,
+      "kp_names": null,
+      "cause": null,
+      "has_figure": true,
+      "image_url": "/uploads/1797351519068_5902ce8a__3-__19_.jpg",
+      "image_scope": "crop_only",
+      "default_selected": true
+    },
+    {
+      "id": null,
+      "q_no": "14",
+      "stem": "14. 如图为草履虫的结构示意图，下列有关叙述不正确的是（ ）\nA. 草履虫靠[①]纤毛摆动进行运动，通过[②]表膜进行呼吸\nB. [③]口沟，是细菌等食物进入草履虫体内的通道\nC. 在观察草履虫的实验中，用来观察的液滴应取自培养液的底层\nD. 酵母菌、变形虫、衣藻和草履虫一样，都属于单细胞生物（图形见原图）",
+      "my_answer": "C",
+      "right_answer": "C",
+      "ocr_confidence": 0.93,
+      "needs_review": false,
+      "subject_name": null,
+      "kp_names": null,
+      "cause": null,
+      "has_figure": true,
+      "image_url": "/uploads/1797351519087_a9558e53__4-__14_.jpg",
+      "image_scope": "crop_only",
+      "default_selected": true
+    },
+    {
+      "id": null,
+      "q_no": "5",
+      "stem": "0.9+5.4÷9=",
+      "my_answer": "6.9",
+      "right_answer": "1.5",
+      "ocr_confidence": 0.97,
+      "needs_review": false,
+      "subject_name": null,
+      "kp_names": null,
+      "cause": null,
+      "has_figure": true,
+      "image_url": "/uploads/1797351519099_62f1d86a__5-____.jpg",
+      "image_scope": "crop_only",
+      "default_selected": true
+    }
+  ],
+  "raw_keys": [
+    "paper_id",
+    "paper_name",
+    "elapsed",
+    "ai_powered",
+    "ai_mode",
+    "hint",
+    "image_count",
+    "page_count",
+    "paper_image_url",
+    "paper_image_urls",
+    "count",
+    "selection_mode",
+    "selection_count",
+    "selection_box_count",
+    "crop_only",
+    "figure_count",
+    "cross_page_count",
+    "cross_page_stitched",
+    "cropped_count",
+    "cards"
+  ]
+}

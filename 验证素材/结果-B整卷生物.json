@@ -1,0 +1,58 @@
+{
+  "label": "B整卷生物",
+  "desc": "初中生物试卷整图（题号7-19/多图/红笔批改/跨两页拼接）",
+  "files": [
+    "图2-生物试卷.jpg"
+  ],
+  "crop_only": false,
+  "uploads": [
+    {
+      "file": "图2-生物试卷.jpg",
+      "return": {
+        "url": "/uploads/1797350778038_cc10466f__2-____.jpg",
+        "path": "/uploads/1797350778038_cc10466f__2-____.jpg",
+        "name": "1797350778038_cc10466f__2-____.jpg",
+        "size": 549966,
+        "storage": "local"
+      },
+      "sec": 0.09
+    }
+  ],
+  "paper_id": 24,
+  "elapsed": 120.62,
+  "meta": {
+    "ai_mode": "real",
+    "selection_mode": false,
+    "selection_count": 0,
+    "selection_box_count": 0,
+    "crop_only": false,
+    "figure_count": 0,
+    "cross_page_count": 0,
+    "cropped_count": 0,
+    "count": 0,
+    "elapsed": "120.6s"
+  },
+  "cards": [],
+  "raw_keys": [
+    "paper_id",
+    "paper_name",
+    "elapsed",
+    "ai_powered",
+    "ai_mode",
+    "hint",
+    "image_count",
+    "page_count",
+    "paper_image_url",
+    "paper_image_urls",
+    "count",
+    "selection_mode",
+    "selection_count",
+    "selection_box_count",
+    "crop_only",
+    "figure_count",
+    "cross_page_count",
+    "cross_page_stitched",
+    "cropped_count",
+    "cards"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "label": "A整卷口算",
+  "desc": "小学数学口算练习册整页（无题号/两列/手写答案/红笔圈改订正1.5）",
+  "files": [
+    "图1-口算练习册.jpg"
+  ],
+  "crop_only": false,
+  "uploads": [
+    {
+      "file": "图1-口算练习册.jpg",
+      "return": {
+        "url": "/uploads/1797351358133_1d4187a7__1-_____.jpg",
+        "path": "/uploads/1797351358133_1d4187a7__1-_____.jpg",
+        "name": "1797351358133_1d4187a7__1-_____.jpg",
+        "size": 539367,
+        "storage": "local"
+      },
+      "sec": 0.14
+    }
+  ],
+  "paper_id": 26,
+  "elapsed": 75.47,
+  "meta": {
+    "ai_mode": "real",
+    "selection_mode": false,
+    "selection_count": 0,
+    "selection_box_count": 0,
+    "crop_only": false,
+    "figure_count": 0,
+    "cross_page_count": 0,
+    "cropped_count": 1,
+    "count": 1,
+    "elapsed": "75.5s"
+  },
+  "cards": [
+    {
+      "id": null,
+      "q_no": "12",
+      "stem": "0.9+5.4÷9=",
+      "my_answer": "6.9",
+      "right_answer": "1.5",
+      "ocr_confidence": 0.99,
+      "needs_review": false,
+      "subject_name": null,
+      "kp_names": null,
+      "cause": null,
+      "has_figure": false,
+      "image_url": "/uploads/crops/q26_12_acb02ebe0c.jpg",
+      "image_scope": "crop",
+      "default_selected": true
+    }
+  ],
+  "raw_keys": [
+    "paper_id",
+    "paper_name",
+    "elapsed",
+    "ai_powered",
+    "ai_mode",
+    "hint",
+    "image_count",
+    "page_count",
+    "paper_image_url",
+    "paper_image_urls",
+    "count",
+    "selection_mode",
+    "selection_count",
+    "selection_box_count",
+    "crop_only",
+    "figure_count",
+    "cross_page_count",
+    "cross_page_stitched",
+    "cropped_count",
+    "cards"
+  ]
+}

@@ -167,29 +167,41 @@ class OCRAdapter:
 
     def cut_selected(self, paper_id: int, mode: str, groups: List,
                      selection_images: List[str], image_refs: List[str]) -> List[Dict]:
-        """手动圈选：每个分组（= 一道题）一张小图，分批喂视觉模型逐框 OCR。
+        """手动圈选：每个分组（= 一道题）一张小图，一图一次调用并行逐框 OCR。
 
         与整卷扫描的区别：
           - 不再让模型判断「哪些题做错了」，用户框出来的全部录入；
           - 结果条数恒等于分组数，模型漏答的题用占位题干补齐，绝不丢题；
           - regions 回填成用户的框，attach_images 从整卷原图裁出同款题图。
-        分批是因为视觉接口单次最多 5 张图，圈 12 道也能一次录入完。
+        并发而非打包成一批：多图单请求在订阅制视觉通道上极易超时，
+        拆成单图后失败只影响该题，其余题目照常识别。
         """
         n = len(groups)
         raw = []
         if ai_client.enabled() and selection_images:
-            BATCH = 5
-            for start in range(0, min(len(selection_images), n), BATCH):
-                batch = selection_images[start:start + BATCH]
-                end = start + len(batch)
+            # 一图一次调用 + 并行：多图打包成一批在方舟 Plan 通道极易超过视觉超时，
+            # 拆成单图后单次约 15~40s，多题并发 2~3 路即可覆盖整批裁剪图。
+            from concurrent.futures import ThreadPoolExecutor
+            tasks = min(len(selection_images), n)
+
+            def one(i):
                 try:
                     part = ai_client.vision_json(
                         self.SELECT_SYSTEM,
-                        self._select_prompt(n, start + 1, end, len(batch)),
-                        batch)
-                    raw.extend(self._select_list(part))
+                        self._select_prompt(n, i + 1, i + 1, 1),
+                        [selection_images[i]])
+                    return self._select_list(part)
                 except Exception as e:
-                    print("[AI] 圈选第 %d~%d 题识别失败，占位保留：%s" % (start + 1, end, e))
+                    print("[AI] 圈选第 %d 题识别失败，占位保留：%s" % (i + 1, e))
+                    return []
+
+            with ThreadPoolExecutor(max_workers=3) as ex:
+                parts = list(ex.map(one, range(tasks)))
+            for i, part in enumerate(parts):
+                if part:
+                    it = dict(part[0])
+                    it["index"] = i + 1   # 一图一题，强制落位，杜绝漏答串题
+                    raw.append(it)
         return self._normalize_selected(raw, groups, paper_id, mode, image_refs)
 
     @staticmethod
