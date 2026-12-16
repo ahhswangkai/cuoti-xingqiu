@@ -208,7 +208,7 @@ export default createPage({
 
 <style>
 .breadcrumb { font-size: 24rpx; color: #93A9D0; margin-bottom: 20rpx; }
-.qtitle { font-size: 27rpx; line-height: 1.8; color: #101A33; }
+.qtitle { font-size: 30rpx; line-height: 1.8; color: var(--text); font-weight: 600; }
 .ansbox { display: flex; gap: 18rpx; margin-top: 24rpx; }
 .ansbox .ab { flex: 1; border-radius: 20rpx; padding: 18rpx 20rpx; font-size: 24rpx; min-width: 0; }
 .ansbox .lab { font-size: 24rpx; font-weight: 700; margin-bottom: 8rpx;

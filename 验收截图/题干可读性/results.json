@@ -1,0 +1,62 @@
+[
+ {
+  "name": "A1 题干存在且有内容",
+  "ok": true,
+  "detail": "质量 1kg 的物体受合力 4N 作用 2s，其动量变化量为（　）"
+ },
+ {
+  "name": "A2 题干文字与卡片对比度 >= 7:1（WCAG AAA）",
+  "ok": true,
+  "detail": "15.28:1  color=rgb(234, 244, 255)"
+ },
+ {
+  "name": "A3 题干字号 >= 16px 且加粗",
+  "ok": true,
+  "detail": "16.64px / 600"
+ },
+ {
+  "name": "A4 选项文字同样清晰",
+  "ok": true,
+  "detail": "选项数 4"
+ },
+ {
+  "name": "A5 点选项有选中态",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "A6 提交后出真实判题反馈",
+  "ok": true,
+  "detail": "答错了，正确答案：C\nΔp = F·t = 4×2 = 8 kg·m/s。\n关联错题知识点 · 判题方式 auto"
+ },
+ {
+  "name": "B1 填空题题干清晰",
+  "ok": true,
+  "detail": "15.28:1  抛物线 y = 2x² − 8x + 5 的对称轴方程为 ______。"
+ },
+ {
+  "name": "B2 答案输入框存在",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "B3 填空题真实提交与判题",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "C1 错题详情题干清晰",
+  "ok": true,
+  "detail": "15.28:1  已知二次函数 y = x² − 2x − 3，求其图像与 x 轴交点及顶点坐标。"
+ },
+ {
+  "name": "D1 练习页可进入答题",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "D2 无 JS / 控制台错误",
+  "ok": true,
+  "detail": "[]"
+ }
+]

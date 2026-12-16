@@ -188,7 +188,8 @@ export default createPage({
 <style>
 .quiz-top { display: flex; align-items: center; gap: 20rpx; margin-bottom: 28rpx; }
 .quiz-top .qp { flex: 1; }
-.qtitle { font-size: 28rpx; line-height: 1.85; color: #101A33; margin-bottom: 28rpx; }
+.qtitle { font-size: 32rpx; line-height: 1.75; color: var(--text); font-weight: 600;
+         letter-spacing: .5rpx; margin-bottom: 28rpx; }
 .opt { display: flex; align-items: center; gap: 20rpx; background: #101A33;
        border: 3rpx solid #101A33; border-radius: 24rpx; padding: 24rpx; margin-bottom: 18rpx; }
 .opt .ol { width: 52rpx; height: 52rpx; border-radius: 16rpx; background: #101A33;
