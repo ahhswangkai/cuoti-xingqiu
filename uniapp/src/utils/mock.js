@@ -4,15 +4,15 @@
  * 结构与服务端 /api/* 返回完全一致，切换到真实服务端无需改任何页面代码。
  */
 const SUBJECTS = [
-  { id: 1, code: 'math', name: '数学', color: '#4B63F0' },
-  { id: 2, code: 'physics', name: '物理', color: '#7B5CF0' },
-  { id: 3, code: 'chemistry', name: '化学', color: '#12B3A8' },
-  { id: 4, code: 'chinese', name: '语文', color: '#F2705A' },
-  { id: 5, code: 'english', name: '英语', color: '#F5A623' },
-  { id: 6, code: 'biology', name: '生物', color: '#3FAE5A' },
-  { id: 7, code: 'history', name: '历史', color: '#A67C52' },
-  { id: 8, code: 'geography', name: '地理', color: '#3E9BD8' },
-  { id: 9, code: 'politics', name: '政治', color: '#E0618C' },
+  { id: 1, code: 'math', name: '数学', color: '#8B6CFF' },
+  { id: 2, code: 'physics', name: '物理', color: '#B6A2FF' },
+  { id: 3, code: 'chemistry', name: '化学', color: '#00E5FF' },
+  { id: 4, code: 'chinese', name: '语文', color: '#FF7A45' },
+  { id: 5, code: 'english', name: '英语', color: '#FFC861' },
+  { id: 6, code: 'biology', name: '生物', color: '#3DFFB0' },
+  { id: 7, code: 'history', name: '历史', color: '#FFC861' },
+  { id: 8, code: 'geography', name: '地理', color: '#00E5FF' },
+  { id: 9, code: 'politics', name: '政治', color: '#FF3D9A' },
 ];
 
 const KPS = [

@@ -17,9 +17,9 @@
   
     <view class="stat-strip">
       <view class="s"><view class="v">{{countTotal || 0}}</view><view class="l">全部错题</view></view>
-      <view class="s"><view class="v" style="color:#F5524C">{{counts['未掌握'] || 0}}</view><view class="l">未掌握</view></view>
-      <view class="s"><view class="v" style="color:#F5A623">{{counts['巩固中'] || 0}}</view><view class="l">巩固中</view></view>
-      <view class="s"><view class="v" style="color:#22B07D">{{counts['已掌握'] || 0}}</view><view class="l">已掌握</view></view>
+      <view class="s"><view class="v" style="color:#FF5C7A">{{counts['未掌握'] || 0}}</view><view class="l">未掌握</view></view>
+      <view class="s"><view class="v" style="color:#FFC861">{{counts['巩固中'] || 0}}</view><view class="l">巩固中</view></view>
+      <view class="s"><view class="v" style="color:#3DFFB0">{{counts['已掌握'] || 0}}</view><view class="l">已掌握</view></view>
     </view>
   
     <scroll-view scroll-x="" class="chip-row" style="margin-bottom:20rpx">
@@ -291,32 +291,32 @@ export default createPage({
 </script>
 
 <style>
-.sbtn { border-left: 2rpx solid #F7E9DC; padding-left: 20rpx; font-size: 24rpx; color: #D6561F; }
-.filter-btn { padding-right: 4rpx; color: #7E716A; }
-.filter-btn.on { color: #D6561F; font-weight: 700; }
+.sbtn { border-left: 2rpx solid #101A33; padding-left: 20rpx; font-size: 24rpx; color: #5BF0FF; }
+.filter-btn { padding-right: 4rpx; color: #93A9D0; }
+.filter-btn.on { color: #5BF0FF; font-weight: 700; }
 .more-btn { margin-top: 16rpx; font-weight: 600; }
 .filter-row { display: flex; gap: 12rpx; margin-bottom: 20rpx; }
-.filter-row .f { flex: 1; background: #fff; border-radius: 18rpx; padding: 14rpx 4rpx;
-                 text-align: center; font-size: 24rpx; color: #606B82;
-                 box-shadow: 0 6rpx 20rpx rgba(198,126,78,.06);
+.filter-row .f { flex: 1; background: #101A33; border-radius: 18rpx; padding: 14rpx 4rpx;
+                 text-align: center; font-size: 24rpx; color: #93A9D0;
+                 box-shadow: 0 6rpx 20rpx rgba(0,150,255,.06);
                  display: flex; align-items: center; justify-content: center; gap: 4rpx; }
-.result-line { font-size: 24rpx; color: #B9ACA3; padding: 0 4rpx 12rpx; }
+.result-line { font-size: 24rpx; color: #64789F; padding: 0 4rpx 12rpx; }
 .mcard .grow { flex: 1; min-width: 0; }
 .pick-link { color: var(--primary); font-weight: 600; }
 .pick-tools { position: sticky; top: 0; z-index: 12; display: flex; align-items: center; gap: 14rpx;
-              background: #fff; border-radius: 18rpx; padding: 14rpx 16rpx; margin-bottom: 16rpx;
-              box-shadow: 0 6rpx 20rpx rgba(198,126,78,.10); }
+              background: #101A33; border-radius: 18rpx; padding: 14rpx 16rpx; margin-bottom: 16rpx;
+              box-shadow: 0 6rpx 20rpx rgba(0,150,255,.10); }
 .pick-tools .pt-n { font-size: 24rpx; color: var(--sub); margin-right: auto; white-space: nowrap; }
 .pick-tools .n { font-size: 28rpx; font-weight: 700; color: var(--primary); }
 .pick-tools .pt { font-size: 24rpx; color: var(--primary); white-space: nowrap; }
 .pick-tools .pt.main { background: var(--primary); color: #fff; border-radius: 14rpx; padding: 10rpx 18rpx; font-weight: 600; }
 .mcard.pickable { cursor: pointer; }
-.mcard.picked { border: 2rpx solid var(--primary); background: #FFF9F3; }
+.mcard.picked { border: 2rpx solid var(--primary); background: #101A33; }
 .mcard .pk { flex: 0 0 36rpx; width: 36rpx; height: 36rpx; margin: 18rpx 0 0 4rpx;
-             border: 2rpx solid #E8D6C6; border-radius: 10rpx; color: #fff;
+             border: 2rpx solid #101A33; border-radius: 10rpx; color: #fff;
              display: flex; align-items: center; justify-content: center; font-size: 24rpx; }
 .mcard .pk.on { background: var(--primary); border-color: var(--primary); }
 .mthumb-row { display: flex; align-items: center; gap: 12rpx; margin: 10rpx 0 4rpx; }
-.mthumb { width: 96rpx; height: 72rpx; border-radius: 10rpx; background: #F8EFE7;
-          border: 2rpx solid #F7E9DC; flex: 0 0 96rpx; }
+.mthumb { width: 96rpx; height: 72rpx; border-radius: 10rpx; background: #101A33;
+          border: 2rpx solid #101A33; flex: 0 0 96rpx; }
 </style>

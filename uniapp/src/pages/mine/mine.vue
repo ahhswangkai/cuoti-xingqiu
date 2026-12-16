@@ -15,6 +15,7 @@
         <view class="vip">错题星球小主人</view>
       </view>
       <view class="ic ic-right ic-sm"></view>
+      <view class="planet small"><view class="p-body"></view><view class="p-ring"></view></view>
     </view>
   
     <view class="m3">
@@ -26,7 +27,7 @@
     <view class="card">
       <view class="row between">
         <text class="small bold">AI 帮过你</text>
-        <text class="small" style="color:#D6561F">{{me.quota_used || 0}} 次</text>
+        <text class="small" style="color:#5BF0FF">{{me.quota_used || 0}} 次</text>
       </view>
       <view class="tiny muted" style="margin-top:12rpx">用来生成你的学习报告和复习提醒</view>
     </view>
@@ -39,7 +40,7 @@
         <view class="ic ic-right ic-sm"></view>
       </view>
       <view v-if="showMore" class="li" @click="goReport">
-        <view class="lic" style="background:#FFEDE1"><view class="ic ic-chart-on"></view></view>
+        <view class="lic" style="background:#101A33"><view class="ic ic-chart-on"></view></view>
         <view class="lt">学情报告</view>
         <view class="lv">看看学得怎么样</view>
         <view class="ic ic-right ic-sm"></view>
@@ -71,17 +72,17 @@ import config from '@/config/index.js';
 import auth from '@/utils/auth.js';
 
 const ITEMS = [
-  { key: 'subject', icon: 'ic-layers-on', bg: '#FFEDE1', title: '我的学科与教材', value: '6 学科 · 人教版',
+  { key: 'subject', icon: 'ic-layers-on', bg: '#101A33', title: '我的学科与教材', value: '6 学科 · 人教版',
     options: ['数学 · 人教A版', '物理 · 人教版', '化学 · 人教版', '语文 · 统编版', '英语 · 外研版', '生物 · 人教版'] },
-  { key: 'remind', icon: 'ic-bell-on', bg: '#FFF0E6', title: '复习提醒', value: '每天 19:30',
+  { key: 'remind', icon: 'ic-bell-on', bg: '#101A33', title: '复习提醒', value: '每天 19:30',
     options: ['每天 19:30 提醒', '仅工作日提醒', '考试前 7 天加强提醒', '关闭提醒'] },
-  { key: 'export', icon: 'ic-download-on', bg: '#EAF8F2', title: '错题本导出 / 打印', value: '可勾选题目',
+  { key: 'export', icon: 'ic-download-on', bg: '#101A33', title: '错题本导出 / 打印', value: '可勾选题目',
     advanced: true, options: ['全部错题 PDF（含答案）', '未掌握错题 PDF（隐藏答案）', '按知识点分册导出'] },
-  { key: 'plan', icon: 'ic-calendar-on', bg: '#F2EEFF', title: '复习计划设置', value: '1/3/7/15/30 天',
+  { key: 'plan', icon: 'ic-calendar-on', bg: '#101A33', title: '复习计划设置', value: '1/3/7/15/30 天',
     advanced: true, options: ['标准：1/3/7/15/30 天', '紧凑：1/2/4/7/15 天', '每日最大复习 20 题'] },
-  { key: 'privacy', icon: 'ic-shield-on', bg: '#FFF1E6', title: '隐私与数据', value: '原图仅本人可见',
+  { key: 'privacy', icon: 'ic-shield-on', bg: '#101A33', title: '隐私与数据', value: '原图仅本人可见',
     advanced: true, options: ['试卷原图加密存储', '不对外共享题目数据', '注销并删除全部数据'] },
-  { key: 'help', icon: 'ic-bulb-on', bg: '#FFF1E6', title: '帮助与反馈', value: '',
+  { key: 'help', icon: 'ic-bulb-on', bg: '#101A33', title: '帮助与反馈', value: '',
     options: ['拍照识别不准怎么办？', '如何修改知识点标签？', '题库题目来源说明', '提交反馈'] },
 ];
 
@@ -188,13 +189,15 @@ export default createPage({
 </script>
 
 <style>
-.profile { background: linear-gradient(135deg, #FFA45B, #FF6F6B); border-radius: 40rpx;
+.profile { background: linear-gradient(125deg, #0E2A5E, #2E1258);
+           border: 2rpx solid rgba(0,229,255,.32); border-radius: 28rpx 28rpx 28rpx 8rpx;
            padding: 32rpx; color: #fff; display: flex; align-items: center; gap: 24rpx;
-           margin-bottom: 24rpx; box-shadow: 0 18rpx 40rpx rgba(255,107,61,.28);
+           margin-bottom: 24rpx; box-shadow: 0 18rpx 40rpx rgba(0,200,255,.28);
            position: relative; overflow: hidden; }
 .profile::after { content: ''; position: absolute; right: -60rpx; top: -90rpx;
                   width: 240rpx; height: 240rpx; border-radius: 50%; background: rgba(255,255,255,.12); }
 .profile .avatar, .profile .grow { position: relative; z-index: 1; }
+.profile .planet { right: 62rpx; top: 18rpx; }
 .avatar { width: 112rpx; height: 112rpx; border-radius: 50%;
           background: rgba(255,255,255,.30); border: 5rpx solid rgba(255,255,255,.75);
           display: flex; align-items: center; justify-content: center;
@@ -203,24 +206,24 @@ export default createPage({
 .pd { font-size: 24rpx; opacity: .88; margin-top: 4rpx; }
 .vip { font-size: 24rpx; background: rgba(255,255,255,.2); padding: 4rpx 14rpx;
        border-radius: 40rpx; display: inline-block; margin-top: 10rpx; }
-.m3 { display: flex; background: #fff; border-radius: 32rpx; padding: 26rpx 0;
-      border: 2rpx solid #FFE9D8; margin-bottom: 24rpx; box-shadow: 0 10rpx 30rpx rgba(198,126,78,.10); }
-.m3 view { flex: 1; text-align: center; border-right: 2rpx solid #F7E9DC; }
+.m3 { display: flex; background: #101A33; border-radius: 32rpx; padding: 26rpx 0;
+      border: 2rpx solid #2A1028; margin-bottom: 24rpx; box-shadow: 0 10rpx 30rpx rgba(0,150,255,.10); }
+.m3 view { flex: 1; text-align: center; border-right: 2rpx solid #101A33; }
 .m3 view:last-child { border: 0; }
 .m3 .v { font-size: 34rpx; font-weight: 700; }
-.m3 .l { font-size: 24rpx; color: #8C817A; }
-.mode-card { background: #fff; border-radius: 24rpx; padding: 24rpx;
-             margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(198,126,78,.06); }
+.m3 .l { font-size: 24rpx; color: #93A9D0; }
+.mode-card { background: #101A33; border-radius: 24rpx; padding: 24rpx;
+             margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(0,150,255,.06); }
 .mode-dot { width: 20rpx; height: 20rpx; border-radius: 50%; flex: 0 0 20rpx; }
-.list { background: #fff; border-radius: 32rpx; overflow: hidden;
-        border: 2rpx solid #FFE9D8; box-shadow: 0 10rpx 30rpx rgba(198,126,78,.10); }
+.list { background: #101A33; border-radius: 32rpx; overflow: hidden;
+        border: 2rpx solid #2A1028; box-shadow: 0 10rpx 30rpx rgba(0,150,255,.10); }
 .li { display: flex; align-items: center; gap: 22rpx; padding: 26rpx 24rpx;
-      border-bottom: 2rpx solid #F7E9DC; }
+      border-bottom: 2rpx solid #101A33; }
 .li:last-child { border: 0; }
 .li .lic { width: 60rpx; height: 60rpx; border-radius: 20rpx; flex: 0 0 60rpx;
            display: flex; align-items: center; justify-content: center; }
 .li .lt { flex: 1; font-size: 26rpx; }
-.li .lv { font-size: 24rpx; color: #8C817A; max-width: 220rpx; text-align: right; }
-.li.more { justify-content: center; background: #FFF3E9; }
-.li.more .lt { flex: 0 0 auto; color: #7E716A; font-size: 25rpx; }
+.li .lv { font-size: 24rpx; color: #93A9D0; max-width: 220rpx; text-align: right; }
+.li.more { justify-content: center; background: #101A33; }
+.li.more .lt { flex: 0 0 auto; color: #93A9D0; font-size: 25rpx; }
 </style>

@@ -9,7 +9,6 @@
       <view v-if="index === 1" class="tab-mid"></view>
     </template>
     <view class="fab" @click="goCamera"><view class="ic ic-camera-white ic-lg"></view></view>
-    <view class="fab-label">拍照录题</view>
   </view>
 </template>
 

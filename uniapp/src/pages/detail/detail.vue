@@ -209,36 +209,36 @@ export default createPage({
 </script>
 
 <style>
-.breadcrumb { font-size: 24rpx; color: #8C817A; margin-bottom: 20rpx; }
-.qtitle { font-size: 27rpx; line-height: 1.8; color: #252C40; }
+.breadcrumb { font-size: 24rpx; color: #93A9D0; margin-bottom: 20rpx; }
+.qtitle { font-size: 27rpx; line-height: 1.8; color: #101A33; }
 .ansbox { display: flex; gap: 18rpx; margin-top: 24rpx; }
 .ansbox .ab { flex: 1; border-radius: 20rpx; padding: 18rpx 20rpx; font-size: 24rpx; min-width: 0; }
 .ansbox .lab { font-size: 24rpx; font-weight: 700; margin-bottom: 8rpx;
               display: flex; align-items: center; gap: 6rpx; }
-.ansbox .w { background: #FFF0EF; border: 2rpx solid #FFDAD7; color: #B63B36; }
-.ansbox .r { background: #EAF8F2; border: 2rpx solid #CFEEDF; color: #187A57; }
-.analyse { background: #F8F9FD; border-radius: 20rpx; padding: 22rpx; }
+.ansbox .w { background: #101A33; border: 2rpx solid #2A1028; color: #FF3D9A; }
+.ansbox .r { background: #101A33; border: 2rpx solid #101A33; color: #3DFFB0; }
+.analyse { background: #101A33; border-radius: 20rpx; padding: 22rpx; }
 .step { display: flex; gap: 14rpx; margin-bottom: 16rpx; font-size: 24rpx;
-        line-height: 1.75; color: #4B546B; }
+        line-height: 1.75; color: #93A9D0; }
 .step:last-child { margin-bottom: 0; }
-.sn { width: 34rpx; height: 34rpx; border-radius: 50%; background: #FFEDE1; color: #D6561F;
+.sn { width: 34rpx; height: 34rpx; border-radius: 50%; background: #101A33; color: #5BF0FF;
       font-size: 24rpx; display: flex; align-items: center; justify-content: center;
       flex: 0 0 34rpx; font-weight: 700; }
-.note-box { border: 2rpx dashed #CFD7EA; border-radius: 20rpx; padding: 20rpx;
-            font-size: 24rpx; color: #7A849A; background: #FBFCFF; min-height: 80rpx; }
+.note-box { border: 2rpx dashed #101A33; border-radius: 20rpx; padding: 20rpx;
+            font-size: 24rpx; color: #00E5FF; background: #101A33; min-height: 80rpx; }
 .timeline { position: relative; padding-left: 36rpx; }
 .timeline::before { content: ""; position: absolute; left: 10rpx; top: 10rpx; bottom: 10rpx;
-                    width: 3rpx; background: #E3E8F3; }
+                    width: 3rpx; background: #101A33; }
 .tl-item { position: relative; margin-bottom: 22rpx; font-size: 24rpx; }
 .tl-item:last-child { margin-bottom: 0; }
 .tl-item::before { content: ""; position: absolute; left: -33rpx; top: 10rpx;
-                   width: 16rpx; height: 16rpx; border-radius: 50%; background: #fff;
-                   border: 4rpx solid #D6561F; }
+                   width: 16rpx; height: 16rpx; border-radius: 50%; background: #101A33;
+                   border: 4rpx solid #5BF0FF; }
 .similar { display: flex; align-items: center; gap: 18rpx;
-           background: linear-gradient(120deg, #FFF0D9, #FFEDE1);
-           border: 2rpx solid #E4E0FF; border-radius: 24rpx; padding: 24rpx; }
-.similar .si { width: 68rpx; height: 68rpx; border-radius: 20rpx; background: #fff;
+           background: linear-gradient(120deg, rgba(0,229,255,.10), rgba(139,108,255,.10));
+           border: 2rpx solid #101A33; border-radius: 24rpx; padding: 24rpx; }
+.similar .si { width: 68rpx; height: 68rpx; border-radius: 20rpx; background: #101A33;
                display: flex; align-items: center; justify-content: center; flex: 0 0 68rpx; }
-.edit-area { width: 100%; min-height: 160rpx; background: #FFF6EE; border-radius: 18rpx;
+.edit-area { width: 100%; min-height: 160rpx; background: #101A33; border-radius: 18rpx;
              padding: 20rpx; font-size: 24rpx; line-height: 1.6; box-sizing: border-box; }
 </style>

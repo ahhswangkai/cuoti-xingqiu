@@ -1,13 +1,13 @@
 // 由 scripts/migrate.py 从原生小程序 utils 迁移生成
 const SUBJECT_COLORS = {
-  1: '#FF7A45', 2: '#7B5CF0', 3: '#12B3A8', 4: '#F2705A', 5: '#F5A623',
-  6: '#3FAE5A', 7: '#A67C52', 8: '#3E9BD8', 9: '#E0618C',
+  1: '#00E5FF', 2: '#B6A2FF', 3: '#00E5FF', 4: '#FF7A45', 5: '#FFC861',
+  6: '#3DFFB0', 7: '#FFC861', 8: '#00E5FF', 9: '#FF3D9A',
 };
 const SUBJECT_NAMES = {
   1: '数学', 2: '物理', 3: '化学', 4: '语文', 5: '英语',
   6: '生物', 7: '历史', 8: '地理', 9: '政治',
 };
-const MASTERY_COLORS = { '未掌握': '#F5524C', '巩固中': '#F5A623', '已掌握': '#22B07D' };
+const MASTERY_COLORS = { '未掌握': '#FF5C7A', '巩固中': '#FFC861', '已掌握': '#3DFFB0' };
 const MASTERY_TAGS = { '未掌握': 'red', '巩固中': 'amber', '已掌握': 'green' };
 
 function toast(title, icon) {
@@ -40,8 +40,8 @@ function setKPMap(list) {
 }
 function kpName(id) { return KP_MAP[id] || '未分类知识点'; }
 function subjectName(id) { return SUBJECT_NAMES[id] || '未分类'; }
-function subjectColor(id) { return SUBJECT_COLORS[id] || '#A79A91'; }
-function masteryColor(m) { return MASTERY_COLORS[m] || '#A79A91'; }
+function subjectColor(id) { return SUBJECT_COLORS[id] || '#7C8FB5'; }
+function masteryColor(m) { return MASTERY_COLORS[m] || '#7C8FB5'; }
 function masteryTag(m) { return MASTERY_TAGS[m] || 'gray'; }
 function safeBottom() {
   try {

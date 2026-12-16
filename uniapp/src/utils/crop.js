@@ -45,7 +45,7 @@ function cropH5(page, box) {
         canvas.width = r.w;
         canvas.height = r.h;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = '#EAF4FF';
         ctx.fillRect(0, 0, r.w, r.h);
         ctx.drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
         canvas.toBlob(function (blob) {
