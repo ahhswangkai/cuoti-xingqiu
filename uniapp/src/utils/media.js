@@ -20,13 +20,23 @@ export function hasLiveCamera() {
   return false;
 }
 
-/** 返回 [{ path, name }]；MP 的 path 是临时文件路径，H5 的 path 是 File 对象 */
-export function chooseImages(count) {
+/**
+ * 返回 [{ path, name }]；MP 的 path 是临时文件路径，H5 的 path 是 File 对象
+ * @param {number} count 最多可选张数
+ * @param {'album'|'camera'} source 来源。album = 只开相册、绝不调起相机；
+ *        camera = 只调相机（H5 用 capture 属性，MP 用 sourceType）。
+ *        二者必须分开：H5 上只要带 capture 属性，安卓/微信会直接进相机，
+ *        「相册导入」就名不副实。
+ */
+export function chooseImages(count, source) {
   count = count || 9;
+  source = source === 'camera' ? 'camera' : 'album';
   return new Promise((resolve, reject) => {
     // #ifdef MP-WEIXIN
     uni.chooseMedia({
-      count, mediaType: ['image'], sourceType: ['album', 'camera'], sizeType: ['compressed'],
+      count, mediaType: ['image'],
+      sourceType: source === 'camera' ? ['camera'] : ['album'],
+      sizeType: ['compressed'],
       success: (r) => resolve((r.tempFiles || []).map((f, i) => ({
         path: f.tempFilePath, name: 'paper_' + Date.now() + '_' + i + '.jpg',
       }))),
@@ -38,7 +48,10 @@ export function chooseImages(count) {
     input.type = 'file';
     input.accept = 'image/*';
     input.multiple = count > 1;
-    try { input.setAttribute('capture', config.H5_CAPTURE); } catch (e) { /* 桌面浏览器忽略 */ }
+    // 只有「拍照」才加 capture；相册入口绝不能带，否则手机上会直接拉起相机
+    if (source === 'camera') {
+      try { input.setAttribute('capture', config.H5_CAPTURE); } catch (e) { /* 桌面浏览器忽略 */ }
+    }
     input.style.display = 'none';
     input.onchange = (e) => {
       const files = Array.from((e.target && e.target.files) || []);
@@ -72,7 +85,7 @@ export function readAsBase64(path) {
   // #endif
 }
 
-/** MP 实时取景快门；H5 直接降级为 chooseImages(1) */
+/** MP 实时取景快门；H5 降级为「只调相机」的 chooseImages(1, 'camera') */
 export function takePhoto() {
   // #ifdef MP-WEIXIN
   return new Promise((resolve, reject) => {
@@ -85,7 +98,7 @@ export function takePhoto() {
   });
   // #endif
   // #ifdef H5
-  return chooseImages(1);
+  return chooseImages(1, 'camera');
   // #endif
 }
 

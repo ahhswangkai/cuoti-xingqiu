@@ -254,7 +254,7 @@ export default createPage({
   reshoot: function (e) {
     const id = Number(ds(e, 'id'));
     const that = this;
-    chooseImages(1).then(function (files) {
+    chooseImages(1, 'camera').then(function (files) {
       const f = (files || [])[0];
       if (!f) return Promise.reject(new Error('未选择图片'));
       uni.showLoading({ title: '正在保存题图…', mask: true });

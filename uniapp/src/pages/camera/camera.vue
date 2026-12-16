@@ -34,8 +34,8 @@
     <view :class="['h5-stage', (pending.length ? 'compact' : '')]" @click="chooseFromAlbum">
       <view class="h5-box">
         <view class="ic ic-image ic-lg"></view>
-        <text class="h5-title">点击拍照 / 选择试卷图片</text>
-        <text class="h5-sub">{{ pending.length ? '已拍 ' + pending.length + ' 页 · 点缩略图裁出题图，可继续加拍' : '拍完先预览，可裁出多道题或继续加拍下一页' }}</text>
+        <text class="h5-title">点这里从相册选试卷图片</text>
+        <text class="h5-sub">{{ pending.length ? '已选 ' + pending.length + ' 页 · 点缩略图裁出题图，可继续加图' : '从相册选已有的试卷照片；要现场拍照请点下方白色圆按钮' }}</text>
       </view>
     </view>
     <!-- #endif -->
@@ -61,22 +61,28 @@
           </view>
           <view v-if="pending.length < 5" class="pb-add" @click="addMore">
             <text class="pa-plus">＋</text>
-            <text class="pa-txt">加拍下一页</text>
+            <text class="pa-txt">{{ isH5 ? '继续加图' : '加拍下一页' }}</text>
           </view>
         </view>
       </scroll-view>
     </view>
 
+    <!-- 两个是「模式」(影响识别方式)，相册导入是「动作」(立即打开相册)，视觉上必须区分 -->
     <view class="cam-modes">
       <template v-for="(item, index) in modes" :key="item">
-        <text :class="modeIndex === index ? 'on' : ''" @click="switchMode" :data-idx="index">{{ item }}</text>
+        <text :class="['mode-tab', (modeIndex === index ? 'on' : '')]" @click="switchMode" :data-idx="index">{{ item }}</text>
       </template>
+      <text class="mode-album" @click="chooseFromAlbum">▣ 相册导入</text>
     </view>
 
     <view class="cam-bottom">
-      <view class="cam-side" @click="chooseFromAlbum"><view class="ic ic-image"></view></view>
+      <view class="cam-side" @click="chooseFromAlbum">
+        <view class="ic ic-image"></view><text class="cs-txt">相册</text>
+      </view>
       <view class="shutter" @click="takePhoto"><view class="shutter-inner"></view></view>
+      <view class="cam-side ghost"></view>
     </view>
+    <view class="cam-bottom-tip">左侧「相册」= 选已有照片 · 中间白色圆按钮 = 现场拍照</view>
 
     <view class="cam-actions">
       <!-- 未裁剪时的显式入口：点「去裁剪」把题目框出来，只上传裁出的小图 -->
@@ -86,7 +92,7 @@
         <text class="sc-go">去裁剪</text>
       </view>
       <view :class="['start-btn', (pending.length ? '' : 'off'), (uploading ? 'busy' : '')]"
-            @click="startRecognize">
+            @click="onStartTap">
         <text>{{ startLabel }}</text>
       </view>
       <view class="cam-hint">一框 = 一张题目小图 · 裁剪后只传裁剪图 · 不裁剪则整卷自动切题 · 最多 5 页 / 12 题</view>
@@ -194,7 +200,7 @@ export default {
     return {
       cameraReady: true,
       flash: 'off',
-      modes: ['整卷扫描', '单题拍摄', '相册导入'],
+      modes: ['整卷扫描', '单题拍摄'],
       modeIndex: 0,
       uploading: false,
       platformTip: '',
@@ -255,7 +261,7 @@ export default {
     },
     startLabel() {
       if (this.uploading) return '正在上传并识别…';
-      if (!this.pending.length) return '先拍照 / 导入试卷图片';
+      if (!this.pending.length) return '从相册选择试卷图片';
       if (this.selQuestionCount) {
         return '开始识别（' + this.selQuestionCount + ' 道题 · 仅传裁剪图）';
       }
@@ -268,7 +274,7 @@ export default {
     ensureCameraAuth();
     // #endif
     // #ifdef H5
-    this.platformTip = '请对准试卷，保持光线充足 · H5 端使用系统相机';
+    this.platformTip = '相册选已有照片，或点下方白色圆按钮现场拍照';
     this.cameraReady = false;
     this.isH5 = true;
     // #endif
@@ -277,7 +283,14 @@ export default {
   methods: {
     onCameraError() { this.cameraReady = false; },
     toggleFlash() { this.flash = this.flash === 'off' ? 'on' : 'off'; },
-    switchMode(e) { this.modeIndex = Number(ds(e, 'idx')); },
+    /** 两个模式 tab 必须真的改变行为，并明确告诉用户变成了什么 */
+    switchMode(e) {
+      const idx = Number(ds(e, 'idx'));
+      this.modeIndex = idx;
+      util.toast(idx === 1
+        ? '单题拍摄：拍完自动进入裁剪，框出一道题'
+        : '整卷扫描：可连拍多页，整页自动切题');
+    },
     close() {
       // 相机页是自定义导航的临时页：直接回首页，避免深链无历史栈时静默无响应，
       // 也避免浏览器历史里还有别的页面时 navigateBack 退到无关页面
@@ -285,22 +298,33 @@ export default {
     },
     noop() {},
 
-    /** 快门：只把照片放进待识别队列，不上传 */
+    /** 快门：只把照片放进待识别队列，不上传；单题模式下直接引导裁剪 */
     takePhoto() {
       if (this.uploading) return;
       const self = this;
-      takePhoto().then((list) => self.addPages(list))
-        .catch(() => util.toast('拍摄失败，请重试或改用相册导入'));
+      const single = this.modeIndex === 1;
+      takePhoto().then((list) => {
+        self.addPages(list);
+        if (single && list && list.length) {
+          self.$nextTick(function () { self.openSelect(self.pending.length - 1); });
+        }
+      }).catch(() => util.toast('拍摄失败，请重试或点「相册导入」'));
     },
 
-    /** 相册：选多张也只是追加到队列，不上传 */
+    /**
+     * 相册导入：唯一且真实的「从相册选已有照片」入口。
+     * 明确传 'album'，绝不调起相机；选多张也只是追加到队列，不上传。
+     */
     chooseFromAlbum() {
       if (this.uploading) return;
       if (this.pending.length >= MAX_PAGES) { util.toast('最多 5 页，请先删除不需要的页'); return; }
       const self = this;
-      chooseImages(MAX_PAGES - this.pending.length).then((list) => {
-        self.modeIndex = 2;
+      const single = this.modeIndex === 1;
+      chooseImages(MAX_PAGES - this.pending.length, 'album').then((list) => {
         self.addPages(list);
+        if (single && list && list.length) {
+          self.$nextTick(function () { self.openSelect(self.pending.length - 1); });
+        }
       }).catch(() => {});
     },
 
@@ -313,7 +337,7 @@ export default {
       takePhoto().then((list) => self.addPages(list)).catch(() => util.toast('拍摄失败'));
       // #endif
       // #ifdef H5
-      chooseImages(MAX_PAGES - this.pending.length)
+      chooseImages(MAX_PAGES - this.pending.length, 'album')
         .then((list) => self.addPages(list)).catch(() => {});
       // #endif
     },
@@ -650,6 +674,12 @@ export default {
       });
     },
 
+    /** 底部大按钮：没有图片时直接打开相册，而不是弹一句没有下文的提示 */
+    onStartTap() {
+      if (!this.pending.length) { this.chooseFromAlbum(); return; }
+      this.startRecognize();
+    },
+
     /** 唯一上传入口：队列确认后才调，按 pending 顺序即页序 */
     startRecognize() {
       if (this.uploading) return;
@@ -811,14 +841,24 @@ export default {
 .pa-plus { font-size: 44rpx; line-height: 44rpx; }
 .pa-txt { font-size: 19rpx; }
 
-.cam-modes { display: flex; justify-content: center; gap: 40rpx; color: rgba(255,255,255,.6);
-             font-size: 24rpx; padding: 8rpx 0 24rpx; position: relative; z-index: 2; }
-.cam-modes .on { color: #fff; font-weight: 600; border-bottom: 4rpx solid #FFD08A; padding-bottom: 8rpx; }
+.cam-modes { display: flex; align-items: center; justify-content: center; gap: 40rpx;
+             color: rgba(255,255,255,.6); font-size: 24rpx; padding: 8rpx 0 24rpx;
+             position: relative; z-index: 2; }
+.cam-modes .mode-tab.on { color: #fff; font-weight: 600; border-bottom: 4rpx solid #FFD08A;
+                          padding-bottom: 8rpx; }
+/* 相册导入是「动作按钮」，与两个状态 tab 明显不同，避免被当成模式切换 */
+.mode-album { color: #FFD08A; font-size: 22rpx; font-weight: 600;
+              padding: 10rpx 22rpx; border-radius: 30rpx;
+              border: 2rpx solid rgba(255,208,138,.75); background: rgba(255,208,138,.12); }
 
-.cam-bottom { height: 180rpx; display: flex; align-items: center; justify-content: center;
-              gap: 140rpx; padding: 0 68rpx; position: relative; z-index: 2; }
-.cam-side { width: 84rpx; height: 84rpx; border-radius: 50%; background: rgba(255,255,255,.12);
-            display: flex; align-items: center; justify-content: center; }
+.cam-bottom { height: 150rpx; display: flex; align-items: center; justify-content: space-between;
+              padding: 0 68rpx; position: relative; z-index: 2; }
+.cam-side { width: 96rpx; height: 96rpx; border-radius: 50%; background: rgba(255,255,255,.12);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rpx; }
+.cam-side.ghost { background: transparent; }
+.cs-txt { font-size: 17rpx; color: rgba(255,255,255,.85); }
+.cam-bottom-tip { text-align: center; color: rgba(255,255,255,.5); font-size: 20rpx;
+                  margin: -6rpx 0 14rpx; position: relative; z-index: 2; }
 .shutter { width: 140rpx; height: 140rpx; border-radius: 50%; background: #fff;
            box-shadow: 0 0 0 10rpx rgba(255,255,255,.22);
            display: flex; align-items: center; justify-content: center; }
@@ -828,7 +868,9 @@ export default {
 .start-btn { height: 88rpx; border-radius: 44rpx; background: #FFD08A; color: #241A08;
              font-size: 27rpx; font-weight: 700; display: flex; align-items: center;
              justify-content: center; }
-.start-btn.off { background: rgba(255,255,255,.14); color: rgba(255,255,255,.55); font-weight: 400; }
+/* 无图时这个按钮是「打开相册」的可点动作，不能做成禁用态观感 */
+.start-btn.off { background: rgba(255,208,138,.14); color: #FFD08A; font-weight: 600;
+                 border: 2rpx solid rgba(255,208,138,.65); }
 .start-btn.busy { opacity: .7; }
 .select-cta { display: flex; align-items: center; gap: 10rpx; margin-bottom: 14rpx;
               padding: 16rpx 20rpx; border-radius: 16rpx;
