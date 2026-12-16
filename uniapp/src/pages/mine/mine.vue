@@ -2,7 +2,13 @@
 <view class="uni-root">
   <view class="page-wrap has-tabbar">
     <view class="profile">
-      <view class="avatar">豆</view>
+      <view class="avatar">
+        <view class="mascot sm">
+          <view class="sprout"></view><view class="bean"></view>
+          <view class="eye l"></view><view class="eye r"></view>
+          <view class="blush l"></view><view class="blush r"></view><view class="mouth"></view>
+        </view>
+      </view>
       <view class="grow">
         <view class="pn">{{me.nickname || nickname}}</view>
         <view class="pd">已加入 {{joinedDays}} 天啦</view>
@@ -189,10 +195,10 @@ export default createPage({
 .profile::after { content: ''; position: absolute; right: -60rpx; top: -90rpx;
                   width: 240rpx; height: 240rpx; border-radius: 50%; background: rgba(255,255,255,.12); }
 .profile .avatar, .profile .grow { position: relative; z-index: 1; }
-.avatar { width: 104rpx; height: 104rpx; border-radius: 50%;
-          background: rgba(255,255,255,.28); border: 5rpx solid rgba(255,255,255,.7);
+.avatar { width: 112rpx; height: 112rpx; border-radius: 50%;
+          background: rgba(255,255,255,.30); border: 5rpx solid rgba(255,255,255,.75);
           display: flex; align-items: center; justify-content: center;
-          font-size: 44rpx; font-weight: 700; flex: 0 0 104rpx; }
+          flex: 0 0 112rpx; overflow: visible; }
 .pn { font-size: 32rpx; font-weight: 700; }
 .pd { font-size: 24rpx; opacity: .88; margin-top: 4rpx; }
 .vip { font-size: 24rpx; background: rgba(255,255,255,.2); padding: 4rpx 14rpx;

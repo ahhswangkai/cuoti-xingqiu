@@ -20,7 +20,11 @@ page {
   --teal: #12B3A8;
   --shadow: 0 10rpx 30rpx rgba(198,126,78,.10);
   background-color: var(--bg);
-  background-image: radial-gradient(760rpx 380rpx at 100% -80rpx, rgba(255,214,170,.55), rgba(255,214,170,0) 72%);
+  background-image:
+    radial-gradient(760rpx 380rpx at 100% -80rpx, rgba(255,214,170,.55), rgba(255,214,170,0) 72%),
+    radial-gradient(circle at 7% 20%, rgba(255,178,115,.20) 0 8rpx, transparent 9rpx),
+    radial-gradient(circle at 93% 46%, rgba(255,178,115,.16) 0 6rpx, transparent 7rpx),
+    radial-gradient(circle at 12% 78%, rgba(255,178,115,.14) 0 6rpx, transparent 7rpx);
   color: var(--text);
   font-size: 28rpx;
   line-height: 1.55;
@@ -36,7 +40,11 @@ page {
 }
 uni-page-body {
   background-color: var(--bg);
-  background-image: radial-gradient(760rpx 380rpx at 100% -80rpx, rgba(255,214,170,.55), rgba(255,214,170,0) 72%);
+  background-image:
+    radial-gradient(760rpx 380rpx at 100% -80rpx, rgba(255,214,170,.55), rgba(255,214,170,0) 72%),
+    radial-gradient(circle at 7% 20%, rgba(255,178,115,.20) 0 8rpx, transparent 9rpx),
+    radial-gradient(circle at 93% 46%, rgba(255,178,115,.16) 0 6rpx, transparent 7rpx),
+    radial-gradient(circle at 12% 78%, rgba(255,178,115,.14) 0 6rpx, transparent 7rpx);
   color: var(--text); font-size: 28rpx; line-height: 1.55; min-height: 100vh;
 }
 /* #endif */
@@ -48,12 +56,13 @@ button::after, uni-button::after { border: 0; }
 .page-wrap.has-floatbar { padding-bottom: 200rpx; }
 .page-wrap.has-tabbar { padding-bottom: 180rpx; }
 
-.card { background: #fff; border-radius: 36rpx; padding: 28rpx; border: 2rpx solid var(--card-line);
-        box-shadow: var(--shadow); margin-bottom: 24rpx; }
+.card { background: #fff; border-radius: 40rpx 40rpx 40rpx 14rpx; padding: 28rpx;
+        box-shadow: 0 14rpx 36rpx rgba(198,126,78,.14); margin-bottom: 26rpx; }
 .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24rpx; }
 .card-title { font-size: 29rpx; font-weight: 700; display: flex; align-items: center; gap: 14rpx; }
-.card-title .bar { width: 10rpx; height: 28rpx; border-radius: 10rpx;
-                   background: linear-gradient(180deg,#FFB96E,#FF7A45); display: block; }
+.card-title .bar { width: 20rpx; height: 20rpx; border-radius: 50%; flex: 0 0 20rpx;
+                   background: linear-gradient(140deg,#FFC06E,#FF7A45);
+                   box-shadow: 0 0 0 7rpx var(--primary-l); display: block; margin-right: 6rpx; }
 .card-more { font-size: 24rpx; color: var(--sub); display: flex; align-items: center; gap: 4rpx; }
 
 .row { display: flex; align-items: center; }
@@ -73,7 +82,7 @@ button::after, uni-button::after { border: 0; }
 .chip { display: inline-flex; align-items: center; padding: 10rpx 24rpx; border-radius: 999rpx;
         background: #FFF1E6; color: #7E716A; font-size: 24rpx; white-space: nowrap; }
 .chip.on { background: linear-gradient(135deg,#FF9A5C,#FF7043); color: #fff; font-weight: 600;
-           box-shadow: 0 6rpx 18rpx rgba(255,112,67,.28); }
+           box-shadow: 0 5rpx 0 #DB5524, 0 10rpx 20rpx rgba(255,112,67,.26); }
 .chip.soft { background: var(--primary-l); color: var(--primary-ink); font-weight: 600; }
 .chip-row { display: flex; gap: 14rpx; overflow-x: auto; white-space: nowrap; padding: 4rpx 0 8rpx; }
 .chip-row::-webkit-scrollbar { display: none; }
@@ -93,10 +102,12 @@ button::after, uni-button::after { border: 0; }
        height: 84rpx; border-radius: 999rpx;
        background: linear-gradient(135deg,#FF9F5C,#FF6B3D); color: #fff;
        font-size: 30rpx; font-weight: 600; width: 100%;
-       box-shadow: 0 10rpx 26rpx rgba(255,107,61,.30); }
+       box-shadow: 0 8rpx 0 #DB5524, 0 18rpx 30rpx rgba(255,107,61,.30); }
+.btn:active { transform: translateY(5rpx); box-shadow: 0 3rpx 0 #DB5524, 0 10rpx 20rpx rgba(255,107,61,.26); }
 .btn.ghost { background: #fff; color: var(--primary-ink); border: 2rpx solid #FFC9A8; box-shadow: none; }
 .btn.gray { background: #FFF1E6; color: #756A63; box-shadow: none; }
-.btn.orange { background: linear-gradient(135deg,#FFB25E,#FF6B3D); box-shadow: 0 10rpx 26rpx rgba(255,107,61,.32); }
+.btn.orange { background: linear-gradient(135deg,#FFB25E,#FF6B3D);
+              box-shadow: 0 8rpx 0 #DB5524, 0 18rpx 30rpx rgba(255,107,61,.32); }
 .btn.sm { height: 72rpx; font-size: 28rpx; border-radius: 999rpx; width: auto; padding: 0 34rpx; }
 .btn[disabled] { opacity: .5; }
 
@@ -127,7 +138,7 @@ button::after, uni-button::after { border: 0; }
                margin-top: 18rpx; padding-top: 16rpx; border-top: 2rpx solid var(--line);
                font-size: 24rpx; color: var(--mute); }
 
-.pbar { height: 14rpx; border-radius: 999rpx; background: #F8EADD; overflow: hidden; }
+.pbar { height: 18rpx; border-radius: 999rpx; background: #F8EADD; overflow: hidden; }
 .pbar .fill { display: block; height: 100%; border-radius: 999rpx; }
 
 .empty { text-align: center; color: var(--mute); padding: 100rpx 0; font-size: 25rpx; }
@@ -148,23 +159,24 @@ button::after, uni-button::after { border: 0; }
 .safe-tip { font-size: 24rpx; color: var(--mute); text-align: center; padding: 32rpx 0; }
 
 /* ---- 自定义 TabBar（双端统一，替代原生 tabBar 以保留中间凸起拍照按钮）---- */
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-          height: calc(112rpx + env(safe-area-inset-bottom));
-          padding-bottom: env(safe-area-inset-bottom);
-          background: #FFFDF9; border-top: 2rpx solid var(--line);
-          border-radius: 36rpx 36rpx 0 0;
+.tabbar { position: fixed; left: 24rpx; right: 24rpx;
+          bottom: calc(20rpx + env(safe-area-inset-bottom)); z-index: 30;
+          height: 112rpx;
+          background: #FFFDF9; border: 2rpx solid #FFE3CE;
+          border-radius: 44rpx;
           display: flex; align-items: flex-start; padding-top: 12rpx;
-          box-shadow: 0 -10rpx 30rpx rgba(198,126,78,.10); }
+          box-shadow: 0 16rpx 40rpx rgba(198,126,78,.26); }
 .tabbar .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
                gap: 4rpx; font-size: 24rpx; color: #A79A91; padding-top: 6rpx; height: 100rpx; }
 .tabbar .tab.on { color: #D6561F; font-weight: 700; }
+.tabbar .tab.on .ic { transform: translateY(-3rpx) scale(1.08); }
 .tabbar .tab-mid { flex: 0 0 112rpx; }
 .tabbar .ic { width: 42rpx; height: 42rpx; flex-basis: 42rpx; }
 .tabbar .fab { position: absolute; left: 50%; top: -44rpx; transform: translateX(-50%);
                width: 112rpx; height: 112rpx; border-radius: 50%; z-index: 31;
                background: linear-gradient(135deg,#FFA45B,#FF6B3D);
                display: flex; align-items: center; justify-content: center;
-               border: 8rpx solid #FFFDF9; box-shadow: 0 10rpx 28rpx rgba(255,107,61,.4); }
+               border: 8rpx solid #FFFDF9; box-shadow: 0 10rpx 28rpx rgba(255,107,61,.45); }
 .tabbar .fab .ic { width: 50rpx; height: 50rpx; flex-basis: 50rpx; }
 .tabbar .fab-label { position: absolute; left: 50%; top: 76rpx; transform: translateX(-50%);
                      font-size: 24rpx; color: #A79A91; white-space: nowrap; z-index: 31; }
@@ -181,3 +193,29 @@ button::after, uni-button::after { border: 0; }
 .qimg { display: block; width: 100%; border-radius: 24rpx;
         border: 2rpx solid var(--line); background: #FFF8F1; }
 .qimg-tip { font-size: 24rpx; color: #C8860F; margin-top: 8rpx; }
+
+
+/* ---- 毛豆吉祥物：纯 CSS 绘制，双端通用，无图片资源 ---- */
+.mascot { position: relative; width: 120rpx; height: 120rpx; flex: 0 0 120rpx; }
+.mascot .bean { position: absolute; left: 8rpx; top: 14rpx; right: 8rpx; bottom: 4rpx;
+                border-radius: 50% 50% 46% 46%; border: 4rpx solid rgba(255,255,255,.85);
+                background: linear-gradient(150deg,#BCEB7E,#59BE66);
+                box-shadow: inset -10rpx -12rpx 0 rgba(40,110,50,.10), 0 10rpx 22rpx rgba(60,120,60,.22); }
+.mascot .bean::after { content: ''; position: absolute; left: 20%; top: 12%;
+                       width: 36%; height: 22%; border-radius: 50%;
+                       background: rgba(255,255,255,.6); transform: rotate(-25deg); }
+.mascot .eye { position: absolute; top: 54rpx; width: 12rpx; height: 16rpx; border-radius: 50%;
+               background: #33502A; z-index: 2; }
+.mascot .eye.l { left: 38rpx; }
+.mascot .eye.r { right: 38rpx; }
+.mascot .mouth { position: absolute; top: 74rpx; left: 50%; transform: translateX(-50%);
+                 width: 24rpx; height: 12rpx; border-bottom: 4rpx solid #33502A;
+                 border-radius: 0 0 24rpx 24rpx; z-index: 2; }
+.mascot .blush { position: absolute; top: 70rpx; width: 16rpx; height: 9rpx; border-radius: 50%;
+                 background: rgba(255,116,106,.55); z-index: 2; }
+.mascot .blush.l { left: 22rpx; }
+.mascot .blush.r { right: 22rpx; }
+.mascot .sprout { position: absolute; top: -4rpx; left: 50%; transform: translateX(-50%) rotate(-12deg);
+                  width: 16rpx; height: 26rpx; border-radius: 0 16rpx 0 16rpx;
+                  background: #3FAE5A; z-index: 3; }
+.mascot.sm { transform: scale(.78); transform-origin: center center; }
