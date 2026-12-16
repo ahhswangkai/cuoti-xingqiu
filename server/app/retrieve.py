@@ -201,6 +201,12 @@ def export_paper(conn, user_id, mistake_ids=None, kp_ids=None, include_answer=Fa
         args += [f'%{k}%' for k in kp_ids]
     sql += " ORDER BY subject_id, difficulty, id"
     rows = conn.execute(sql, args).fetchall()
+    # 打印页与前端列表都要显示可读的知识点名，而不是内部 ID
+    kp_label = {}
+    for k in conn.execute("SELECT id,name,path FROM knowledge_points"):
+        seg = str(k["path"] or k["name"] or "").split("/")
+        seg = [x for x in seg if x]
+        kp_label[k["id"]] = "·".join(seg[-2:]) if seg else str(k["id"])
     items = []
     for i, r in enumerate(rows, 1):
         d = dict(r)   # 兼容未迁移的老库：缺图片列时按空处理
@@ -208,6 +214,7 @@ def export_paper(conn, user_id, mistake_ids=None, kp_ids=None, include_answer=Fa
             "no": i, "mistake_id": r["id"], "stem": r["stem"],
             "question_type": r["question_type"], "difficulty": r["difficulty"],
             "kp_ids": jload(r["kp_ids"]), "cause": r["cause"],
+            "kp_names": [kp_label.get(k, str(k)) for k in jload(r["kp_ids"])],
             "image_url": d.get("image_url") or "",
             "paper_image_url": d.get("paper_image_url") or "",
             "paper_image_urls": _jarr(d.get("paper_image_urls")),

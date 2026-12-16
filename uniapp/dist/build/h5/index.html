@@ -7,12 +7,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#070B18" />
     <title>错题星球</title>
+    <style>
+      /* uni-app H5 框架会预载第三方 CDN 阴影图，公网环境易 502 产生控制台噪音；深空主题无需该阴影 */
+      body:after { animation: none !important; }
+      .uni-page-head-shadow-grey:after, .uni-page-head-shadow-blue:after { background-image: none !important; }
+    </style>
     <script>
       var coverSupport = 'CSS' in window && typeof CSS.supports === 'function' &&
         (CSS.supports('top: env(a)') || CSS.supports('top: constant(a)'));
       document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover' + (coverSupport ? ',viewport-fit=cover' : '') + '" />');
     </script>
-    <script type="module" crossorigin src="./assets/index-CODZLNZP.js"></script>
+    <script type="module" crossorigin src="./assets/index-B2PwJgqk.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-wg-xw1tx.css">
   </head>
   <body><div id="app"><!--app-html--></div></body>

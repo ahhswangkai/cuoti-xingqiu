@@ -2,10 +2,10 @@
 <view class="uni-root">
   <view class="page-wrap has-floatbar">
     <view :class="['ocr-head', (loading ? 'pending' : '')]">
-      <view :class="['ic', (loading ? 'ic-sparkle-on' : 'ic-check-on')]"></view>
+      <view :class="['ic', (loading ? 'ic-sparkle-on' : (failed ? 'ic-image' : 'ic-check-on'))]"></view>
       <view class="grow">
-        <view class="t">{{loading ? 'AI 正在识别，请稍候' : '识别完成，共切分出 ' + cards.length + ' 道错题'}}</view>
-        <view class="s">{{loading ? '视觉切题 + 归类打标，通常需 1~2 分钟，请勿关闭页面' : (elapsed + ' · ' + (cropOnly ? '按裁剪图录入 ' + selectionCount + ' 道题' : (selectionMode ? '按圈选录入 ' + selectionCount + ' 道题' : '已过滤手写笔迹')) + (crossPageCount && !cropOnly ? ' · 含 ' + crossPageCount + ' 道跨页题' : '') + '，请核对后入库')}}</view>
+        <view class="t">{{loading ? 'AI 正在识别，请稍候' : (failed ? '识别没完成，可以重试' : '识别完成，共切分出 ' + cards.length + ' 道错题')}}</view>
+        <view class="s">{{loading ? '视觉切题 + 归类打标，通常需 1~2 分钟，请勿关闭页面' : (failed ? (hint || 'AI 通道超时，点「重新识别」再试一次') : (elapsed + ' · ' + (cropOnly ? '按裁剪图录入 ' + selectionCount + ' 道题' : (selectionMode ? '按圈选录入 ' + selectionCount + ' 道题' : '已过滤手写笔迹')) + (crossPageCount && !cropOnly ? ' · 含 ' + crossPageCount + ' 道跨页题' : '') + '，请核对后入库'))}}</view>
       </view>
     </view>
   
@@ -14,23 +14,25 @@
       <view v-else class="ph"><view class="ic ic-image"></view></view>
       <view class="grow">
         <view class="small bold">{{paperName}}.jpg</view>
-        <view class="tiny muted">{{loading ? '已上传图片 · 点击可查看' : (cropOnly ? '只上传了 ' + (selectionBoxCount || cards.length) + ' 张裁剪图 · 无整卷原图' : (pageCount > 1 ? '共 ' + pageCount + ' 页 · ' : '') + '整卷原图已保留 · 点击逐页查看')}}</view>
+        <view class="tiny muted">{{loading ? '已上传图片 · 点击可查看' : (failed ? '识别未完成，点下方重新识别' : (cropOnly ? '只上传了 ' + (selectionBoxCount || cards.length) + ' 张裁剪图 · 无整卷原图' : (pageCount > 1 ? '共 ' + pageCount + ' 页 · ' : '') + '整卷原图已保留 · 点击逐页查看'))}}</view>
       </view>
       <view class="ic ic-right ic-sm"></view>
     </view>
   
     <view v-if="loading" class="loading">
       <view class="loading-dot"></view>
-      <view>AI 正在切题与归类… 已等待 {{waitSec}} 秒</view>
-      <view class="loading-sub">① 图片已上传 → ② AI 视觉切题 → ③ 知识点与错因归类</view>
+      <view>{{progressText}} · 已等待 {{waitSec}} 秒</view>
+      <view class="pbar wait-bar"><view class="fill" :style="'width:' + progress + '%;background:#00E5FF'"></view></view>
+      <view class="loading-sub">第 {{progressStep}}/{{progressTotal}} 步：图片上传 → AI 视觉切题 → 原图整理 → 知识点归类 → 生成卡片</view>
       <view class="loading-sub">通常需 1~2 分钟，完成后这里会列出待确认的题目卡片</view>
     </view>
 
     <view v-if="!loading && cards.length === 0" class="empty-tip">
       <view class="ic ic-image"></view>
-      <view class="et-t">没有识别到错题</view>
+      <view class="et-t">{{failed ? '识别没完成' : '没有识别到错题'}}</view>
       <view class="tiny muted">{{hint || '请确认拍摄的是试卷，且错题处有叉号或红笔批改'}}</view>
-      <view class="btn" style="margin-top:28rpx" @click="goCamera">返回相机重拍</view>
+      <view class="btn" style="margin-top:28rpx" @click="recognize">重新识别</view>
+      <view class="btn ghost" style="margin-top:16rpx" @click="goCamera">返回相机重拍</view>
     </view>
   
     <view v-for="(item, index) in cards" :key="item.ocr_id" :class="['qcard', (item.selected ? 'sel' : ''), (item.needs_review ? 'warn' : '')]">
@@ -150,6 +152,7 @@ export default createPage({
     editText: '',
     editAnswer: '',
     waitSec: 0,
+    progress: 0, progressStep: 0, progressTotal: 5, progressText: '准备中…', failed: false,
   },
 
   onLoad: function (options) {
@@ -173,15 +176,37 @@ export default createPage({
     this._waitTimer = setInterval(function () {
       that.setData({ waitSec: (that.waitSec || 0) + 1 });
     }, 1000);
+    // 轮询服务端真实阶段（不是定时动画）：step 由 recognize() 各阶段埋点写入
+    this._pollTimer = setInterval(function () { that.pollStatus(); }, 1500);
+    this.pollStatus();
   },
 
   stopWait: function () {
     if (this._waitTimer) { clearInterval(this._waitTimer); this._waitTimer = null; }
+    if (this._pollTimer) { clearInterval(this._pollTimer); this._pollTimer = null; }
+  },
+
+  pollStatus: function () {
+    const that = this;
+    api.get('/recognize/status', { paper_id: this.paperId }, { silent: true }).then(function (s) {
+      const total = s.total || 5;
+      that.setData({
+        progress: Math.round((s.step || 0) / total * 100),
+        progressStep: s.step || 0, progressTotal: total,
+        progressText: s.stage || 'AI 正在识别',
+      });
+      if (s.failed) {
+        that.stopWait();
+        that.setData({ loading: false, failed: true,
+                       hint: 'AI 通道超时，点「重新识别」再试一次，或返回相机重拍。' });
+      }
+    }).catch(function () {});
   },
 
   recognize: function () {
     const that = this;
-    this.setData({ loading: true, waitSec: 0 });
+    this.setData({ loading: true, waitSec: 0, failed: false, progress: 0,
+                   progressText: '准备中…', hint: '' });
     this.startWait();
     api.post('/papers/' + this.paperId + '/recognize', { user_id: 1, mode: '整卷扫描' })
       .then(function (d) {
@@ -190,7 +215,8 @@ export default createPage({
         const paperRaw = d.paper_image_url || (cards[0] && cards[0].paper_image_url) || '';
         const urls = (d.paper_image_urls || []).map(fileUrl).filter(Boolean);
         that.setData({
-          loading: false, paperName: d.paper_name || '试卷', cards: cards,
+          loading: false, failed: false, progress: 100,
+          paperName: d.paper_name || '试卷', cards: cards,
           paperImage: fileUrl(paperRaw),
           paperUrls: urls.length ? urls : (paperRaw ? [fileUrl(paperRaw)] : []),
           pageCount: d.page_count || (d.paper_image_urls || []).length || 1,
@@ -205,8 +231,9 @@ export default createPage({
         });
       }).catch(function () {
         that.stopWait();
-        that.setData({ loading: false });
-        util.toast('识别失败，请返回重试');
+        that.setData({ loading: false, failed: true,
+                       hint: '识别失败，点「重新识别」再试一次，或返回相机重拍。' });
+        util.toast('识别失败，可点重新识别');
       });
   },
 
@@ -367,6 +394,7 @@ export default createPage({
 .loading-dot { width: 32rpx; height: 32rpx; border-radius: 50%; margin: 0 auto 24rpx;
                 border: 5rpx solid #2A1028; border-top-color: #5BF0FF; animation: ocrspin .9s linear infinite; }
 .loading-sub { font-size: 24rpx; color: #93A9D0; font-weight: 400; margin-top: 14rpx; line-height: 1.6; }
+.wait-bar { width: 76%; margin: 22rpx auto 6rpx; height: 12rpx; }
 @keyframes ocrspin { to { transform: rotate(360deg); } }
 .paper-thumb { display: flex; gap: 18rpx; align-items: center; background: #101A33;
                border-radius: 24rpx; padding: 16rpx; margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(0,150,255,.06); }

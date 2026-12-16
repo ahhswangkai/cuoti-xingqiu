@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>错题星球 · P0 核心链路验收报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070B18;color:#EAF4FF;
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:1060px;margin:0 auto;padding:40px 26px 80px}
+h1{font-size:34px;margin:0 0 8px;background:linear-gradient(90deg,#00E5FF,#8B6CFF);
+   -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#93A9D0;font-size:14px;margin-bottom:28px}
+.hero{display:flex;align-items:center;gap:26px;flex-wrap:wrap;background:linear-gradient(125deg,#0D2452,#25105A 70%,#3A1252);
+ border:2rpx solid rgba(0,229,255,.34);border:1px solid rgba(0,229,255,.34);border-radius:22px;padding:26px 30px;margin-bottom:28px}
+.badge{font-size:30px;font-weight:800;color:#5BF0FF;text-shadow:0 0 24px rgba(0,229,255,.6)}
+.badge small{display:block;font-size:13px;font-weight:400;color:#93A9D0;text-shadow:none;letter-spacing:1px}
+.hero p{margin:0;flex:1;min-width:300px;font-size:15px;color:#D6E6FF}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:30px}
+.c{background:#101A33;border:1px solid rgba(139,108,255,.22);border-radius:16px;padding:18px 20px}
+.c .n{font-size:28px;font-weight:800;color:#00E5FF}.c .l{font-size:13px;color:#93A9D0}
+.c .n.ok{color:#3DFFB0}
+h2{font-size:21px;margin:34px 0 14px;padding-left:12px;border-left:4px solid #00E5FF}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#101A33;border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(147,169,208,.14);vertical-align:top}
+th{background:rgba(0,229,255,.10);color:#5BF0FF;font-weight:700}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:rgba(61,255,176,.14);color:#3DFFB0}
+.tag.b{background:rgba(0,229,255,.14);color:#5BF0FF}.tag.p{background:rgba(255,61,154,.14);color:#FF7AB8}
+code{background:rgba(0,229,255,.08);color:#8FE9FF;padding:1px 5px;border-radius:5px;font-size:12.5px}
+.note{background:#101A33;border-left:3px solid #8B6CFF;border-radius:10px;padding:14px 18px;
+ font-size:13.5px;color:#B9C9E8;margin:16px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.shots a{display:block;background:#101A33;border:1px solid rgba(139,108,255,.22);border-radius:14px;
+ overflow:hidden;text-decoration:none;color:#D6E6FF;font-size:13px}
+.shots img{width:100%;height:250px;object-fit:cover;object-position:top;display:block;background:#070B18}
+.shots span{display:block;padding:9px 12px}
+a.link{color:#5BF0FF}
+.foot{margin-top:40px;color:#64789F;font-size:12.5px;border-top:1px solid rgba(147,169,208,.14);padding-top:18px}
+</style></head><body><div class="wrap">
+<h1>错题星球 · P0 核心链路验收报告</h1>
+<div class="sub">2026-12-17 · 按「错题本核心设计意图」执行：录入 → 归类 → 练习 → 复习 → 输出（组卷打印）｜非核心功能冻结</div>
+
+<div class="hero">
+  <div class="badge">210 / 210<small>全部真实通过</small></div>
+  <p>本轮把 P0 清单中的「假 / 空 / 坏」全部做实，并完成真实服务端改造、H5 与小程序双端构建、公网部署与四层验收。
+     所有断言均基于真实接口数据与真实浏览器点击，无 mock、无占位、无写死字典。</p>
+</div>
+
+<div class="cards">
+  <div class="c"><div class="n ok">32/32</div><div class="l">接口层断言（含 DB 一致性比对）</div></div>
+  <div class="c"><div class="n ok">37/37</div><div class="l">浏览器层真实点击与渲染</div></div>
+  <div class="c"><div class="n ok">7+5</div><div class="l">识别进度专项 + 重试专项</div></div>
+  <div class="c"><div class="n ok">129/129</div><div class="l">uni-app 静态校验（validate.py）</div></div>
+</div>
+
+<h2>一、P0 逐项落地与验证证据</h2>
+<table>
+<tr><th style="width:52px">#</th><th style="width:150px">原问题</th><th>改造</th><th style="width:290px">真实验收证据</th></tr>
+<tr><td><span class="tag b">1</span></td><td>筛选字典写死</td>
+<td>新增 <code>GET /api/filter-options</code>：学科 / 知识点 / 错因 / 掌握度全部由用户自己的错题聚合；错题本页与组卷页改为动态加载，知识点名取服务端字典。</td>
+<td>页面学科 <code>['全部学科','数学','物理','化学','英语']</code> 与接口完全一致；知识点 12 项、错因 6 项逐项比对通过；选知识点后 <code>kp_id</code> 过滤出 3 条，与 <code>/api/mistakes</code> total 一致。</td></tr>
+<tr><td><span class="tag b">2</span></td><td>「错题再练」3 选项一律 startPractice()</td>
+<td>三个选项各自取真实 <code>mistake_ids</code> 再交给推题引擎：今日复习计划用 <code>/review/today</code>、只练未掌握用 <code>/mistakes?mastery=未掌握</code>、按错因专项展开真实错因二级再用 <code>/mistakes?cause=</code>。</td>
+<td>三次浏览器点击实际 POST body：<code>[1,5,2,7,11,13,12,14,3,8]</code> / <code>[15,13,1,2,7,4,9]</code> / <code>[14,5,3,9]</code>，均生成 5 题练习并进入 quiz。</td></tr>
+<tr><td><span class="tag b">3</span></td><td>练习页「同步题库」题项不可点</td>
+<td>弹层列出 <code>/api/questions</code> 真实题目，点击按该题 <code>kp_ids</code> 生成同类练习，标注「练这类题」。</td>
+<td>6 道真实题目与接口一致；点击首项发出 <code>kp_ids:[3]</code> 的 generate 请求并进入 quiz。</td></tr>
+<tr><td><span class="tag b">4</span></td><td>专项突破格子写死</td>
+<td>新增 <code>GET /api/knowledge-progress</code>：按掌握度权重（未掌握 .30 / 巩固中 .65 / 已掌握 1.00）真实计算「会了 x%」与错题数，薄弱优先排序；格子与「全部知识点」弹层都用它。</td>
+<td>12 个知识点与 DB 逐项比对 pct/count 一致；页面格子 = 接口最薄弱前 3；「全部知识点」列出 12 项且点击真实生成练习。</td></tr>
+<tr><td><span class="tag b">5</span></td><td>组卷工具行有方法无 UI</td>
+<td>结果行补「全选 / 清空」并绑定已有方法，删除无用的反选与全量导出死方法。</td>
+<td>点击后已选数 <code>0 → 15 → 0</code>；勾选 2 题后提交 <code>mistake_ids:[14,15]</code> 精确组卷。</td></tr>
+<tr><td><span class="tag b">6</span></td><td>报告 period 只影响部分字段</td>
+<td>重写 <code>stats.overview</code>：错题集合、练习流水、雷达、错因、趋势分桶、薄弱排行、待复习数、建议文案全部按同一窗口计算；趋势按周期分桶 7/5/4。</td>
+<td>week/month/term 的 <code>since</code> 分别为 12-10 / 11-17 / 08-19，新增错题 1 / 13 / 15 与 DB 一致；趋势桶数 [7,5,4]；雷达、错因、薄弱、建议、待复习数均随周期变化；页面显示「统计范围 + 本周/本月/本学期新增」。</td></tr>
+<tr><td><span class="tag b">7</span></td><td>识别等待无进度 / 无重试</td>
+<td>服务端 recognize() 5 个阶段真实埋点 + <code>GET /api/recognize/status</code>；前端 1.5s 轮询显示分步进度条与阶段文案；失败/0 题态给出「重新识别」按钮；修复重试时计时未重置导致的误判超时。</td>
+<td>阶段序列 <code>2 AI视觉切题 → 4 知识点与错因归类 → 5 识别完成</code>（26.0s / 27.1s 真实 AI）；前端轮询 19 次；注入一次 502 后失败态明确显示「识别没完成」，点「重新识别」再次真实调用 AI 并出 1 张卡片。</td></tr>
+<tr><td><span class="tag b">8</span></td><td>「全部知识点」「看看报告」复用假 bank</td>
+<td>前者接真实知识点进度弹层，后者跳真实报告页；「我的」页非核心摆设项全部收起。</td>
+<td>「看看报告」进入 <code>/pages/report/report</code>；「我的」页只剩 2 个真实入口，教材 / 年级 / 帮助反馈 / 复习提醒 / 订阅 / 更多设置 命中数为 0。</td></tr>
+<tr><td><span class="tag p">9</span></td><td>打印链路在微信内浏览器断开</td>
+<td>服务端直出可打印 HTML：<code>POST /api/export/paper</code> 返回 <code>print_url</code>，<code>GET /api/paper/view?token=</code> 渲染打印页；图片链接带 sharecode 凭据（随组卷 body 缓存，规避平台剥离）；组卷数据补可读知识点名。</td>
+<td>公网打开 <code>/api/paper/view</code> 返回 200，含「打印 / 另存为 PDF」、共 2 题、2 张题目原图且 URL 带 <code>sharecode=T4CNPT5USP</code>；无效 token 404。</td></tr>
+</table>
+
+<h2>二、部署与数据状态</h2>
+<table>
+<tr><th style="width:190px">项</th><th>状态</th></tr>
+<tr><td>公网体验链接</td><td><a class="link" href="https://a9c80edf50e77c624.app.workbuddy.host/?sharecode=T4CNPT5USP">https://a9c80edf50e77c624.app.workbuddy.host/?sharecode=T4CNPT5USP</a>（sharecode 必须保留）</td></tr>
+<tr><td>服务端</td><td>FastAPI + SQLite，<code>run.py 3000</code> 运行中，<code>/api/health</code> 200，<code>ai_mode=real</code>；<code>/workspace/server/app</code> 与 <code>/workspace/deploy/app</code> 已同步</td></tr>
+<tr><td>前端产物</td><td>H5 与 mp-weixin 均重新构建；<code>deploy/static</code> 已同步，线上产物 <code>USE_MOCK:!1</code>，源码保持 <code>USE_MOCK:true</code> 便于本地预览</td></tr>
+<tr><td>数据快照</td><td>错题 15 条 / 试卷 20 张 / 题库 30 题 / 复习计划 13 条，验收未污染核心数据（推题与识别只产生 practices、ocr_questions 流水）</td></tr>
+<tr><td>控制台</td><td>修复 uni-app 框架预载第三方 CDN 阴影图造成的 502 噪音，最终 0 JS 报错 / 0 控制台错误</td></tr>
+</table>
+
+<h2>三、性能</h2>
+<table>
+<tr><th>指标</th><th>实测</th><th>结论</th></tr>
+<tr><td>首屏（含公网 CDN + 真实接口）</td><td>约 1.9 ~ 2.0 s</td><td>达标</td></tr>
+<tr><td>页面切换（hash 路由 + 接口回填）</td><td>约 0.7 ~ 1.5 s</td><td>达标</td></tr>
+<tr><td>核心 GET 接口</td><td>3 ~ 47 ms（health 7ms、filter-options 3ms、knowledge-progress 3ms、report 3ms、推题 33~47ms）</td><td>达标</td></tr>
+<tr><td>真实 AI 识别（裁剪一图一题）</td><td>23.9 ~ 27.1 s</td><td>符合 1~2 分钟预期</td></tr>
+</table>
+
+<h2>四、冻结清单（本轮不做，界面已收起）</h2>
+<div class="note">帮助与反馈、订阅消息 / 复习提醒、年级与教材设置、隐私与数据、复习计划设置、儿童模式、社交分享、装饰性假试卷。
+理由：均不在「录入 → 归类 → 练习 → 复习 → 输出」核心链路上；且原有「已保存但业务无处读取」的摆设状态会误导使用者，故从界面收起而非保留空壳。</div>
+
+<h2>五、验收截图</h2>
+<div class="shots">
+<a href="./验收截图/P0/01-错题本.png"><img src="./验收截图/P0/01-错题本.png"><span>01 错题本（真实数据）</span></a>
+<a href="./验收截图/P0/02-错题本筛选.png"><img src="./验收截图/P0/02-错题本筛选.png"><span>02 动态筛选字典</span></a>
+<a href="./验收截图/P0/04-报告-本学期.png"><img src="./验收截图/P0/04-报告-本学期.png"><span>04 报告周期切换</span></a>
+<a href="./验收截图/P0/05-组卷-完成弹层.png"><img src="./验收截图/P0/05-组卷-完成弹层.png"><span>05 组卷完成弹层</span></a>
+<a href="./验收截图/P0/06-可打印试卷.png"><img src="./验收截图/P0/06-可打印试卷.png"><span>06 服务端直出可打印试卷</span></a>
+<a href="./验收截图/P0/07-我的页.png"><img src="./验收截图/P0/07-我的页.png"><span>07 我的页（只剩真实入口）</span></a>
+<a href="./验收截图/P0/08-识别分步进度.png"><img src="./验收截图/P0/08-识别分步进度.png"><span>08 识别分步进度</span></a>
+<a href="./验收截图/P0/10-识别失败态.png"><img src="./验收截图/P0/10-识别失败态.png"><span>10 失败态与重试入口</span></a>
+<a href="./验收截图/P0/11-重试进行态.png"><img src="./验收截图/P0/11-重试进行态.png"><span>11 重试进行态</span></a>
+</div>
+
+<h2>六、下一阶段（未做，待你决定）</h2>
+<table>
+<tr><th style="width:80px">级别</th><th>内容</th></tr>
+<tr><td><span class="tag">P1</span></td><td>AI 分步解析规则模板 → 真实 LLM 解析；主观题 LLM 判题；题库扩容并与错题关联；组卷打印打通小程序端；复习统计维度补齐</td></tr>
+<tr><td><span class="tag p">P2</span></td><td>后付费方舟 API Key、JWT / 登录态（当前 user_id=1 硬编码）、配额校验、备案域名、PG/pgvector、COS 图片存储</td></tr>
+</table>
+
+<div class="foot">验收脚本与结果快照存放于会话临时目录；本轮产出：服务端 4 个模块改造 + 新增 paper_view.py、前端 7 个页面/工具改造、uniapp/index.html 修复、双端构建产物同步、本报告与 11 张截图。</div>
+</div></body></html>

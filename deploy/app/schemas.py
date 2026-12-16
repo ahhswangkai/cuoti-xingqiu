@@ -90,6 +90,9 @@ class ExportPaperReq(BaseModel):
     kp_ids: List[int] = Field(default_factory=list)
     include_answer: bool = False
     title: str = "错题重做卷"
+    # 发布平台会把 sharecode 当作访问凭据消费掉，GET 转发到后端时可能被剥离；
+    # 组卷时随 body 一并缓存，保证打印页里的题目原图链接仍带凭据。
+    sharecode: str = ""
 
 
 class WxLoginReq(BaseModel):

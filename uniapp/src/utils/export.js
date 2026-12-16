@@ -87,7 +87,26 @@ export function renderPaperHtml(d) {
     '</body></html>';
 }
 
-/** H5 触发下载；成功返回 true，不支持的环境返回 false */
+/**
+ * 服务端直出的可打印页 URL（P0 主路径）。
+ * 微信内置浏览器 / iOS 不触发 <a download>，打开链接即可用系统打印或另存为 PDF。
+ * 显式带上 sharecode，保证发布平台的访问凭据在图片请求里也不丢。
+ */
+export function printPageUrl(d) {
+  const p = (d && d.print_url) || '';
+  if (!p) return '';
+  let share = '';
+  try {
+    if (typeof window !== 'undefined' && window.location) {
+      const m = window.location.search.match(/[?&]sharecode=([^&]+)/);
+      if (m) share = m[1];
+    }
+  } catch (e) { /* 非浏览器环境忽略 */ }
+  if (!share || p.indexOf('sharecode=') >= 0) return p;
+  return p + (p.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + encodeURIComponent(share);
+}
+
+/** H5 触发下载（桌面兜底）；成功返回 true，不支持的环境返回 false */
 export function exportPaperFile(d) {
   if (typeof document === 'undefined' || typeof Blob === 'undefined' ||
       typeof URL === 'undefined' || !URL.createObjectURL) return false;
@@ -107,4 +126,4 @@ export function exportPaperFile(d) {
   }
 }
 
-export default { renderPaperHtml, exportPaperFile };
+export default { renderPaperHtml, exportPaperFile, printPageUrl };

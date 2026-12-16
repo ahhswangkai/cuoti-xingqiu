@@ -29,7 +29,7 @@
         <text class="small bold">AI 帮过你</text>
         <text class="small" style="color:#5BF0FF">{{me.quota_used || 0}} 次</text>
       </view>
-      <view class="tiny muted" style="margin-top:12rpx">用来生成你的学习报告和复习提醒</view>
+      <view class="tiny muted" style="margin-top:12rpx">用来生成你的学习报告和针对性练习</view>
     </view>
   
     <view class="list">
@@ -39,23 +39,13 @@
         <view class="lv">{{item.value}}</view>
         <view class="ic ic-right ic-sm"></view>
       </view>
-      <view v-if="showMore" class="li" @click="goReport">
-        <view class="lic" style="background:#101A33"><view class="ic ic-chart-on"></view></view>
-        <view class="lt">学情报告</view>
-        <view class="lv">看看学得怎么样</view>
-        <view class="ic ic-right ic-sm"></view>
-      </view>
-      <view class="li more" @click="toggleMore">
-        <text class="lt">{{ showMore ? '收起设置' : '更多设置' }}</text>
-        <view class="ic ic-right ic-sm"></view>
-      </view>
     </view>
   </view>
   
   <view v-if="sheetShow" class="sheet-mask" @click="closeSheet"></view>
   <view v-if="sheetShow" class="sheet">
     <view class="sheet-title">{{sheetTitle}}</view>
-    <view class="sheet-sub">选择后立即生效</view>
+    <view class="sheet-sub">选择后进入对应功能</view>
     <view v-for="(item, index) in sheetOptions" :key="item" class="sheet-opt" @click="onOption" :data-value="item">{{item}}</view>
     <view class="btn gray" style="margin-top:20rpx" @click="closeSheet">关闭</view>
   </view>
@@ -69,21 +59,16 @@ import { createPage, ds, goTab } from '@/utils/page.js';
 import api from '@/utils/request.js';
 import util from '@/utils/util.js';
 import config from '@/config/index.js';
-import auth from '@/utils/auth.js';
 
+/**
+ * P0：只留核心链路里真实可用的入口。
+ * 教材/年级、复习提醒、订阅、帮助反馈、隐私等非核心摆设项全部收起，
+ * 避免「点了已保存但业务无处读取」的误导状态。
+ */
 const ITEMS = [
-  { key: 'subject', icon: 'ic-layers-on', bg: '#101A33', title: '我的学科与教材', value: '6 学科 · 人教版',
-    options: ['数学 · 人教A版', '物理 · 人教版', '化学 · 人教版', '语文 · 统编版', '英语 · 外研版', '生物 · 人教版'] },
-  { key: 'remind', icon: 'ic-bell-on', bg: '#101A33', title: '复习提醒', value: '每天 19:30',
-    options: ['每天 19:30 提醒', '仅工作日提醒', '考试前 7 天加强提醒', '关闭提醒'] },
   { key: 'export', icon: 'ic-download-on', bg: '#101A33', title: '错题本导出 / 打印', value: '可勾选题目',
-    advanced: true, options: ['全部错题 PDF（含答案）', '未掌握错题 PDF（隐藏答案）', '按知识点分册导出'] },
-  { key: 'plan', icon: 'ic-calendar-on', bg: '#101A33', title: '复习计划设置', value: '1/3/7/15/30 天',
-    advanced: true, options: ['标准：1/3/7/15/30 天', '紧凑：1/2/4/7/15 天', '每日最大复习 20 题'] },
-  { key: 'privacy', icon: 'ic-shield-on', bg: '#101A33', title: '隐私与数据', value: '原图仅本人可见',
-    advanced: true, options: ['试卷原图加密存储', '不对外共享题目数据', '注销并删除全部数据'] },
-  { key: 'help', icon: 'ic-bulb-on', bg: '#101A33', title: '帮助与反馈', value: '',
-    options: ['拍照识别不准怎么办？', '如何修改知识点标签？', '题库题目来源说明', '提交反馈'] },
+    options: ['全部错题（含答案）', '未掌握错题（隐藏答案）', '按知识点挑题'] },
+  { key: 'report', icon: 'ic-chart-on', bg: '#101A33', title: '学情报告', value: '看看学得怎么样' },
 ];
 
 /** 显示真实在用的服务地址：H5 同源部署时不能把源码里的小程序绝对地址露给用户 */
@@ -100,7 +85,7 @@ function serverDesc() {
 export default createPage({
   data: {
     // stats 预置空对象：接口返回前模板访问 me.stats.xxx 不会抛 TypeError
-    me: { stats: {} }, items: ITEMS, joinedDays: 0, showMore: false,
+    me: { stats: {} }, items: ITEMS, joinedDays: 0,
     nickname: config.NICKNAME,
     modeText: config.USE_MOCK ? '离线演示模式' : '已连接服务端',
     modeDesc: serverDesc(),
@@ -109,10 +94,8 @@ export default createPage({
   },
 
   computed: {
-    // 默认只给小孩看 3 项，家长向的设置收进「更多设置」，一次点击可达
-    visibleItems: function () {
-      return this.showMore ? this.items : (this.items || []).filter(function (x) { return !x.advanced; });
-    },
+    // 只展示真实可用的入口，不做折叠的摆设项
+    visibleItems: function () { return this.items || ITEMS; },
   },
 
   onLoad: function () { this.load(); },
@@ -129,19 +112,13 @@ export default createPage({
       const days = born ? Math.max(1, Math.ceil((Date.now() - born) / 86400000)) : 0;
       that.setData({ me: d, joinedDays: days });
     }).catch(function () {});
-    // 已保存的设置回显到列表，刷新后不丢失
-    api.get('/me/settings', { user_id: 1 }).then(function (s) {
-      const items = (that.items || []).map(function (x) {
-        return s && s[x.key] ? Object.assign({}, x, { value: s[x.key] }) : x;
-      });
-      that.setData({ items: items });
-    }).catch(function () {});
   },
 
   openItem: function (e) {
     const key = ds(e, 'key');
     const it = ITEMS.find(function (x) { return x.key === key; });
     if (!it) return;
+    if (key === 'report') { this.goReport(); return; }
     this.setData({ sheetShow: true, sheetTitle: it.title, sheetOptions: it.options, sheetKey: key });
   },
   closeSheet: function () { this.setData({ sheetShow: false }); },
@@ -159,32 +136,9 @@ export default createPage({
       uni.navigateTo({ url: url });
       return;
     }
-    // 其余设置项真实落库（/api/me/settings），并同步更新列表上显示的值
-    const items = (this.items || []).map(function (x) {
-      return x.key === key ? Object.assign({}, x, { value: v }) : x;
-    });
-    this.setData({ items: items });
-    api.patch('/me/settings', { user_id: 1, key: key || 'common', value: v })
-      .then(function () { util.toast('已保存：' + v); })
-      .catch(function () { util.toast('已选择：' + v + '（离线未保存）'); });
   },
 
-  subscribe: function () {
-    auth.subscribe(function (r) {
-      util.toast(r ? '订阅消息设置已提交'
-                   : '当前环境不支持微信订阅消息，可在「复习提醒」中设置提醒时间');
-    });
-  },
-  toggleMore: function () { this.setData({ showMore: !this.showMore }); },
   goReport: function () { uni.navigateTo({ url: '/pages/report/report' }); },
-  showDeploy: function () {
-    uni.showModal({
-      title: '服务端连接',
-      content: '当前连接：' + serverDesc() + '。AI 识别、归类、题库、复习计划均为真实接口；'
-             + '正式上线需在微信公众平台配置 request 合法域名并接入自有备案域名。',
-      showCancel: false,
-    });
-  },
 });
 </script>
 

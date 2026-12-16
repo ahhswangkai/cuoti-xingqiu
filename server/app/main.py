@@ -13,12 +13,13 @@ import base64
 import secrets
 import datetime
 import urllib.request
+import urllib.parse
 from typing import Optional, List
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, Response, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from .db import init_db, get_conn, jload, jdump, today, dstr, _fingerprint
@@ -34,6 +35,7 @@ from . import review as review_svc
 from . import retrieve as retrieve_svc
 from . import stats as stats_svc
 from . import image_crop
+from . import paper_view
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(BASE, "..", "static")
@@ -43,6 +45,27 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 # recognize 阶段的 AI 打标结果按 ocr_id 缓存，供 confirm 在客户端未回传 tags 时复用，
 # 避免「识别是 LLM 归类、入库却退化成规则打标」。进程内缓存，重启后自然回落规则。
 _OCR_TAGS = {}
+
+# recognize 的真实阶段进度（单 worker 内存态）：前端轮询 /api/recognize/status 显示分步进度，
+# 不是定时动画。step/total 与下方 recognize() 中的埋点一一对应。
+_RECOG_STATUS = {}
+_RECOG_TOTAL = 5
+
+
+def _recog(paper_id, step, stage, **extra):
+    d = _RECOG_STATUS.setdefault(paper_id, {"step": 0, "total": _RECOG_TOTAL,
+                                            "stage": "准备中", "started": time.time(),
+                                            "done": False, "failed": False})
+    if step == 1:
+        # 新一轮识别（含重试）必须重置计时，否则 status 的 180s 超时兜底
+        # 会把刚发起的重试误判为超时，前端立刻退回失败态。
+        d.update({"started": time.time(), "done": False, "failed": False})
+    d.update({"step": step, "stage": stage, "elapsed": round(time.time() - d["started"], 1)})
+    d.update(extra)
+    if len(_RECOG_STATUS) > 100:
+        _RECOG_STATUS.clear()
+        _RECOG_STATUS[paper_id] = d
+
 
 app = FastAPI(title="错题星球 · 服务端 API", version="1.0.0",
               description="拍照录入 → AI 归类 → 错题本 → 复习计划 → 举一反三题库 → 学情报告")
@@ -311,6 +334,7 @@ def recognize(paper_id: int, req: RecognizeReq):
     配置 AI_BASE_URL/AI_API_KEY 且试卷带真实图片时走视觉模型；否则回落 mock。
     """
     t0 = time.time()
+    _recog(paper_id, 1, "读取试卷图片", done=False, failed=False)
     # 阶段 1：短事务读试卷信息后立刻释放连接。
     # 真实视觉模型 + LLM 可能耗时 20 秒以上，绝不能在此期间持有数据库写锁，
     # 否则并发的上传 / 入库请求会全部 database is locked。
@@ -354,12 +378,14 @@ def recognize(paper_id: int, req: RecognizeReq):
             print("[IMG] 圈选裁图失败，回落整卷自动切题：%s" % e)
             sel_uris, sel_groups = [], []
     selection_mode = bool(sel_groups)
+    _recog(paper_id, 2, "AI 视觉切题")
     t_ocr = time.time()
     raw = ocr.cut_questions(paper_id, req.mode, images=data_uris, image_refs=refs,
                             selections=sel_groups or None,
                             selection_images=sel_uris or None)
     # 题目含几何图 / 函数图像 / 电路图时，纯文本题干是不完整的：
     # 整卷模式按 bbox 从原图裁出「整题图」；crop_only 模式题图就是上传的小图。
+    _recog(paper_id, 3, "整理题目原图")
     if crop_only and sel_groups:
         raw = image_crop.attach_crop_only(raw, crop_displays, crop_refs)
     else:
@@ -369,6 +395,7 @@ def recognize(paper_id: int, req: RecognizeReq):
     # 不能因为空列表就把 ai_mode 写成 mock。
     real_channel = bool(ai_client.enabled() and data_uris)
     # 整卷题目一次 LLM 调用打标，避免 N 道题串行等待 N × 10 秒
+    _recog(paper_id, 4, "知识点与错因归类")
     cls_list = classifier.classify_batch([
         {"stem": i["stem"], "my_answer": i["my_answer"], "right_answer": i["right_answer"]}
         for i in raw
@@ -377,6 +404,7 @@ def recognize(paper_id: int, req: RecognizeReq):
           % (t_cut - t_ocr, time.time() - t_cut, len(raw)))
 
     # 阶段 3：短事务一次性写库。任何异常都必须关闭连接，否则会长期持有写锁
+    _recog(paper_id, 5, "写入待确认卡片")
     c = get_conn()
     try:
         c.execute("DELETE FROM ocr_questions WHERE paper_id=?", (paper_id,))
@@ -425,6 +453,7 @@ def recognize(paper_id: int, req: RecognizeReq):
         c.commit()
     finally:
         c.close()
+    _recog(paper_id, _RECOG_TOTAL, "识别完成", done=True)
     return ok({"paper_id": paper_id, "paper_name": p["name"],
                "elapsed": "%.1fs" % (time.time() - t0),
                "ai_powered": real_channel,
@@ -552,6 +581,86 @@ def edit_ocr_question(ocr_id: int, payload: dict):
     cls = rule_based_classify(fresh["stem"], fresh["my_answer"], fresh["right_answer"])
     c.close()
     return ok({"ocr_id": ocr_id, "reclassified": cls}, "已修正并重新归类")
+
+
+# ---------------------------------------------------------------- 真实聚合字典 / 进度
+def _kp_label(row, kid):
+    if not row:
+        return "知识点 " + str(kid)
+    seg = [x for x in str(row["path"] or row["name"] or "").split("/") if x]
+    return "·".join(seg[-2:]) if seg else str(kid)
+
+
+@app.get("/api/filter-options")
+def filter_options(user_id: int = 1):
+    """筛选面板的真实选项：学科 / 知识点 / 错因 / 掌握度全部由用户自己的错题聚合而来。
+
+    替换前端写死的知识点名与错因字典，新增学科、新知识点、新错因都自动出现在筛选项里。
+    """
+    c = get_conn()
+    subs = {r["id"]: r["name"] for r in c.execute("SELECT id,name FROM subjects")}
+    kps = {r["id"]: r for r in c.execute("SELECT id,name,path,subject_id FROM knowledge_points")}
+    rows = c.execute("SELECT subject_id,kp_ids,cause,mastery FROM mistakes WHERE user_id=?",
+                     (user_id,)).fetchall()
+    sub_cnt, kp_cnt, cause_cnt, mastery_cnt = {}, {}, {}, {}
+    for r in rows:
+        sub_cnt[r["subject_id"]] = sub_cnt.get(r["subject_id"], 0) + 1
+        for k in jload(r["kp_ids"]):
+            kp_cnt[k] = kp_cnt.get(k, 0) + 1
+        cause_cnt[r["cause"]] = cause_cnt.get(r["cause"], 0) + 1
+        mastery_cnt[r["mastery"]] = mastery_cnt.get(r["mastery"], 0) + 1
+    c.close()
+    return ok({
+        "subjects": [{"id": 0, "name": "全部学科", "count": len(rows)}] + [
+            {"id": k, "name": subs.get(k, str(k)), "count": v}
+            for k, v in sorted(sub_cnt.items())],
+        "knowledge_points": [{"id": k, "name": _kp_label(kps.get(k), k), "count": v,
+                              "subject_id": (kps[k]["subject_id"] if k in kps else 0)}
+                             for k, v in sorted(kp_cnt.items(), key=lambda x: -x[1])],
+        "causes": [{"name": k, "count": v} for k, v in
+                   sorted(cause_cnt.items(), key=lambda x: -x[1])],
+        "mastery": [{"name": k, "count": v} for k, v in mastery_cnt.items()],
+    })
+
+
+@app.get("/api/knowledge-progress")
+def knowledge_progress(user_id: int = 1, limit: int = Query(12, le=50)):
+    """专项突破格子的真实数据：每个知识点的掌握率与错题数，按薄弱优先排序。"""
+    c = get_conn()
+    kps = {r["id"]: r for r in c.execute("SELECT id,name,path,subject_id FROM knowledge_points")}
+    subs = {r["id"]: r["name"] for r in c.execute("SELECT id,name FROM subjects")}
+    agg = {}
+    for r in c.execute("SELECT kp_ids,mastery FROM mistakes WHERE user_id=?", (user_id,)):
+        for k in jload(r["kp_ids"]):
+            a = agg.setdefault(k, {"count": 0, "score": 0.0, "unmastered": 0})
+            a["count"] += 1
+            a["score"] += stats_svc.WEIGHT.get(r["mastery"], 0.3)
+            if r["mastery"] == "未掌握":
+                a["unmastered"] += 1
+    c.close()
+    items = []
+    for k, a in agg.items():
+        row = kps.get(k)
+        sid = row["subject_id"] if row else 0
+        items.append({
+            "kp_id": k, "name": _kp_label(row, k), "subject_id": sid,
+            "subject": subs.get(sid, ""), "count": a["count"],
+            "pct": round(a["score"] / a["count"] * 100),
+            "error_rate": round(a["unmastered"] / a["count"], 2),
+        })
+    items.sort(key=lambda x: (x["pct"], -x["count"]))
+    return ok({"total": len(items), "items": items[:limit]})
+
+
+@app.get("/api/recognize/status")
+def recognize_status(paper_id: int):
+    """识别真实阶段进度，供等待页轮询；超过 3 分钟未完成视为失败可重试。"""
+    d = dict(_RECOG_STATUS.get(paper_id, {
+        "step": 0, "total": _RECOG_TOTAL, "stage": "准备中",
+        "elapsed": 0, "done": False, "failed": False}))
+    if not d.get("done") and d.get("elapsed", 0) > 180:
+        d["failed"] = True
+    return ok(d)
 
 
 # ---------------------------------------------------------------- 错题本
@@ -848,7 +957,23 @@ def export_paper(req: ExportPaperReq):
     d = retrieve_svc.export_paper(c, req.user_id, req.mistake_ids, req.kp_ids,
                                   req.include_answer, req.title)
     c.close()
-    return ok(d, "组卷数据已生成，可直接渲染为 PDF")
+    # 服务端直出可打印页：微信内置浏览器 / iOS 不触发前端 <a download>，打开链接即可打印
+    token = paper_view.store(d, req.sharecode)
+    d["print_url"] = "/api/paper/view?token=" + token
+    if req.sharecode:
+        d["print_url"] += "&sharecode=" + urllib.parse.quote(req.sharecode)
+    return ok(d, "组卷成功，已生成可打印试卷")
+
+
+@app.get("/api/paper/view")
+def paper_view_page(token: str, sharecode: Optional[str] = None):
+    rec = paper_view.get(token)
+    if not rec:
+        return HTMLResponse('<meta charset="utf-8"><p>试卷链接已过期，请返回组卷页重新生成。</p>',
+                            status_code=404)
+    share = rec.get("share") or sharecode or ""
+    return HTMLResponse(paper_view.render(rec["data"], share),
+                        headers={"Cache-Control": "no-store"})
 
 
 # ---------------------------------------------------------------- 微信能力

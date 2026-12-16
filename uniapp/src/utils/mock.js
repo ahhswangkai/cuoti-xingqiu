@@ -267,9 +267,53 @@ function handle(path, method, data) {
                analysis: PRACTICE_ANALYSIS[q.question_id], question_type: q.question_type,
                difficulty: q.difficulty, kp_ids: q.kp_ids, source: q.source, correct_rate: 0.6 };
     });
-  } else if (p === '/report') {
+  } else if (p === '/filter-options') {
+    // 与服务端 /api/filter-options 同构：离线预览时也从演示错题聚合，选项不写死
+    const subCnt = {}, kpCnt = {}, causeCnt = {}, masteryCnt = {};
+    MISTAKES.forEach(function (m) {
+      subCnt[m.subject_id] = (subCnt[m.subject_id] || 0) + 1;
+      (m.kp_ids || []).forEach(function (k) { kpCnt[k] = (kpCnt[k] || 0) + 1; });
+      causeCnt[m.cause] = (causeCnt[m.cause] || 0) + 1;
+      masteryCnt[m.mastery] = (masteryCnt[m.mastery] || 0) + 1;
+    });
     res = {
-      period: q.period || 'week',
+      subjects: [{ id: 0, name: '全部学科', count: MISTAKES.length }].concat(
+        Object.keys(subCnt).map(function (k) {
+          const s = SUBJECTS.find(function (x) { return x.id === Number(k); });
+          return { id: Number(k), name: s ? s.name : k, count: subCnt[k] };
+        })),
+      knowledge_points: Object.keys(kpCnt).map(function (k) {
+        const x = KPS.find(function (y) { return y.id === Number(k); });
+        return { id: Number(k), name: x ? x.path.split('/').slice(-2).join('·') : k,
+                 count: kpCnt[k], subject_id: x ? x.subject_id : 0 };
+      }),
+      causes: Object.keys(causeCnt).map(function (k) { return { name: k, count: causeCnt[k] }; }),
+      mastery: Object.keys(masteryCnt).map(function (k) { return { name: k, count: masteryCnt[k] }; }),
+    };
+  } else if (p === '/knowledge-progress') {
+    const agg = {};
+    MISTAKES.forEach(function (m) {
+      (m.kp_ids || []).forEach(function (k) {
+        const a = agg[k] || (agg[k] = { count: 0, score: 0 });
+        a.count += 1;
+        a.score += m.mastery === '已掌握' ? 1 : m.mastery === '巩固中' ? 0.65 : 0.3;
+      });
+    });
+    res = { total: Object.keys(agg).length, items: Object.keys(agg).map(function (k) {
+      const x = KPS.find(function (y) { return y.id === Number(k); });
+      return { kp_id: Number(k), name: x ? x.path.split('/').slice(-2).join('·') : k,
+               subject: x ? (SUBJECTS.find(function (s) { return s.id === x.subject_id; }) || {}).name : '',
+               count: agg[k].count, pct: Math.round(agg[k].score / agg[k].count * 100),
+               error_rate: 0.5 };
+    }) };
+  } else if (p === '/recognize/status') {
+    res = { step: 5, total: 5, stage: '识别完成', elapsed: 6, done: true, failed: false };
+  } else if (p === '/report') {
+    const period = q.period || 'week';
+    res = {
+      period: period,
+      period_label: period === 'month' ? '本月' : period === 'term' ? '本学期' : '本周',
+      since: '2026-12-01', bucket_unit: period === 'week' ? '天' : period === 'month' ? '周' : '月',
       summary: { total_mistakes: 128, mastered: 29, mastery_rate: 0.23,
                  practiced: 46, accuracy: 0.78, pending_review: 12 },
       radar: [
@@ -285,9 +329,12 @@ function handle(path, method, data) {
         { cause: '知识遗忘', count: 12 },
       ],
       accuracy_trend: [
-        { week: '第1周', accuracy: 0.60, count: 8 }, { week: '第2周', accuracy: 0.65, count: 8 },
-        { week: '第3周', accuracy: 0.68, count: 8 }, { week: '第4周', accuracy: 0.72, count: 8 },
-        { week: '第5周', accuracy: 0.75, count: 8 }, { week: '本周', accuracy: 0.78, count: 6 },
+        { week: '第1周', label: '第1周', accuracy: 0.60, count: 8 },
+        { week: '第2周', label: '第2周', accuracy: 0.65, count: 8 },
+        { week: '第3周', label: '第3周', accuracy: 0.68, count: 8 },
+        { week: '第4周', label: '第4周', accuracy: 0.72, count: 8 },
+        { week: '第5周', label: '第5周', accuracy: 0.75, count: 8 },
+        { week: '本周', label: '本周', accuracy: 0.78, count: 6 },
       ],
       weak_ranking: [
         { rank: 1, subject_id: 3, subject: '化学', score: 58, mistakes: 28, top_kp_ids: [20] },

@@ -11,9 +11,10 @@
   
     <template v-if="!loading">
       <view class="stat4">
-        <view class="s"><view class="v">{{r.summary.total_mistakes}}</view><view class="l">累计错题</view></view>
+        <view class="s"><view class="v">{{r.summary.total_mistakes}}</view><view class="l">{{periodLabel}}新增</view></view>
         <view class="s"><view class="v" style="color:#FFC861">{{r.summary.accuracyText}}</view><view class="l">正确率</view></view>
       </view>
+      <view class="tiny muted range-line">统计范围 {{r.since}} 起 · {{periodLabel}}</view>
   
       <view class="card">
         <view class="card-head"><view class="card-title"><view class="bar"></view>各科学得怎么样</view></view>
@@ -44,6 +45,7 @@
         </view>
       </view>
   
+      <view class="trend-tip">{{trendSummary}}</view>
       <view class="advice">{{adviceShort}}</view>
     </template>
     
@@ -67,7 +69,7 @@ export default createPage({
   },
 
   data: {
-    periods: PERIODS, periodIndex: 0, periodLabel: '本周',
+    periods: PERIODS, periodIndex: 0, periodLabel: '本周', trendSummary: '',
     loading: true, r: {}, trend: [],
   },
   onLoad: function () { this.load(); },
@@ -102,7 +104,16 @@ export default createPage({
       const s = d.summary || {};
       s.masteryText = Math.round((s.mastery_rate || 0) * 100) + '%';
       s.accuracyText = Math.round((s.accuracy || 0) * 100) + '%';
+      // 趋势摘要由服务端按周期分桶的真实流水算出，切周期一定会变
+      const active = (d.accuracy_trend || []).filter(function (t) { return t.count > 0; });
+      const avg = active.length ? Math.round(active.reduce(function (s, t) {
+        return s + (t.accuracy || 0); }, 0) / active.length * 100) : 0;
+      const label = d.period_label || '本周';
       that.setData({ loading: false, r: Object.assign({}, d, { summary: s }),
+                     periodLabel: label,
+                     trendSummary: active.length
+                       ? label + '有 ' + active.length + ' ' + (d.bucket_unit || '天') + '记录练习，平均正确率 ' + avg + '%'
+                       : label + '还没有练习记录',
                      causes: causes, radar: radar, trend: trend });
     }).catch(function () {
       that.setData({ loading: false });
@@ -142,6 +153,8 @@ export default createPage({
             color: #93A9D0; font-size: 24rpx; font-weight: 700;
             display: flex; align-items: center; justify-content: center; flex: 0 0 36rpx; }
 .rank .rk.top { background: #101A33; color: #FF5C7A; }
+.range-line { margin: -12rpx 4rpx 20rpx; }
+.trend-tip { font-size: 24rpx; color: #93A9D0; padding: 0 4rpx 18rpx; }
 .advice { background: linear-gradient(120deg, rgba(0,229,255,.10), rgba(139,108,255,.10));
           border: 2rpx solid #2A1028; border-radius: 22rpx; padding: 24rpx;
           font-size: 24rpx; line-height: 1.75; color: #FF7A45; }

@@ -92,29 +92,20 @@ import { createPage, ds, goTab } from '@/utils/page.js';
 import api, { fileUrl } from '@/utils/request.js';
 import util from '@/utils/util.js';
 
-const SUBJECT_CHIPS = [
-  { id: 0, name: '全部学科' }, { id: 1, name: '数学' }, { id: 2, name: '物理' },
-  { id: 3, name: '化学' }, { id: 4, name: '语文' }, { id: 5, name: '英语' },
-  { id: 6, name: '生物' },
-];
+// 学科 / 知识点 / 错因选项由 /api/filter-options 按真实错题聚合，见 loadOptions()
+const DEFAULT_CHIPS = [{ id: 0, name: '全部学科' }];
 const STATUS_CHIPS = ['全部状态', '未掌握', '巩固中', '已掌握', '待复习'];
-// 知识点下拉项 -> 服务端 knowledge_points.id，选择后以 kp_id 精确筛选
-const KP_ID_BY_LABEL = {
-  '二次函数·图像与性质': 3, '一元二次不等式': 6, '牛顿第二定律应用': 13,
-  '氧化还原·方程式配平': 20, '完形填空·上下文逻辑': 25,
-};
 const FILTERS = {
-  kp: { title: '选择知识点', options: ['全部知识点', '二次函数·图像与性质', '一元二次不等式',
-                                    '牛顿第二定律应用', '氧化还原·方程式配平', '完形填空·上下文逻辑'] },
-  cause: { title: '选择错因', options: ['全部错因', '概念不清', '计算失误', '审题偏差',
-                                     '思路卡壳', '知识遗忘', '表达不规范', '时间不够'] },
-  source: { title: '选择来源', options: ['全部来源', '12月月考', '周测卷', '单元测', '期末模拟', '高考真题'] },
+  kp: { title: '选择知识点', options: ['全部知识点'] },
+  cause: { title: '选择错因', options: ['全部错因'] },
+  source: { title: '选择来源', options: ['全部来源'] },
   sort: { title: '时间范围', options: ['全部时间', '近 7 天', '近 30 天', '本学期'] },
 };
 
 export default createPage({
   data: {
-    subjectChips: SUBJECT_CHIPS, statusChips: STATUS_CHIPS,
+    subjectChips: DEFAULT_CHIPS, statusChips: STATUS_CHIPS,
+    filterOptions: FILTERS, kpIdByLabel: {},
     subjectIndex: 0, statusIndex: 0,
     keyword: '', counts: {}, countTotal: 0, items: [], total: 0, loading: true,
     filterLabels: { kp: '知识点', cause: '错因', source: '来源', sort: '时间' },
@@ -133,7 +124,7 @@ export default createPage({
     visibleItems() { return (this.items || []).slice(0, this.shown); },
   },
 
-  onLoad: function () { this.load(); this.loadPapers(); },
+  onLoad: function () { this.load(); this.loadPapers(); this.loadOptions(); },
   onShow: function () {
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 1 });
@@ -145,7 +136,8 @@ export default createPage({
     const that = this;
     const s = this.filterState;
     const params = { user_id: 1, limit: 50 };
-    const sid = SUBJECT_CHIPS[this.subjectIndex].id;
+    const chips = this.subjectChips || DEFAULT_CHIPS;
+    const sid = (chips[this.subjectIndex] || chips[0]).id;
     if (sid) params.subject_id = sid;
     const st = STATUS_CHIPS[this.statusIndex];
     if (st === '未掌握' || st === '巩固中' || st === '已掌握') params.mastery = st;
@@ -211,9 +203,24 @@ export default createPage({
     }).catch(function () { /* 接口失败时保留兜底选项 */ });
   },
 
+  /** 真实筛选字典：学科 / 知识点 / 错因都来自用户自己的错题聚合 */
+  loadOptions: function () {
+    const that = this;
+    api.get('/filter-options', { user_id: 1 }).then(function (d) {
+      const chips = (d.subjects && d.subjects.length) ? d.subjects : DEFAULT_CHIPS;
+      const kpOpts = ['全部知识点'], causeOpts = ['全部错因'], map = {};
+      (d.knowledge_points || []).forEach(function (k) { map[k.name] = k.id; kpOpts.push(k.name); });
+      (d.causes || []).forEach(function (c) { causeOpts.push(c.name); });
+      const fo = Object.assign({}, that.filterOptions || FILTERS);
+      fo.kp = Object.assign({}, fo.kp, { options: kpOpts });
+      fo.cause = Object.assign({}, fo.cause, { options: causeOpts });
+      that.setData({ subjectChips: chips, kpIdByLabel: map, filterOptions: fo });
+    }).catch(function () {});
+  },
+
   openFilter: function (e) {
     const type = ds(e, 'type');
-    const f = FILTERS[type];
+    const f = (this.filterOptions || FILTERS)[type];
     const opts = type === 'source' ? this.sourceOptions : f.options;
     this.setData({ sheetShow: true, sheetType: type, sheetTitle: f.title, sheetOptions: opts });
   },
@@ -231,7 +238,7 @@ export default createPage({
     if (type === 'kp') {
       labels.kp = v === '全部知识点' ? '知识点' : util.cut(v, 6);
       state.kp = v;
-      state.kpId = KP_ID_BY_LABEL[v] || 0;
+      state.kpId = (this.kpIdByLabel || {})[v] || 0;
     } else if (type === 'cause') {
       labels.cause = v === '全部错因' ? '错因' : v;
       state.cause = v;
