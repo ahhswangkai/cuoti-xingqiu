@@ -12,13 +12,11 @@
     <template v-if="!loading">
       <view class="stat4">
         <view class="s"><view class="v">{{r.summary.total_mistakes}}</view><view class="l">累计错题</view></view>
-        <view class="s"><view class="v" style="color:#3DFFB0">{{r.summary.mastered}}<text class="unit"> 道</text></view><view class="l">已掌握 · {{r.summary.masteryText}}</view></view>
-        <view class="s"><view class="v" style="color:#5BF0FF">{{r.summary.practiced}}<text class="unit"> 题</text></view><view class="l">{{periodLabel}}练习</view></view>
         <view class="s"><view class="v" style="color:#FFC861">{{r.summary.accuracyText}}</view><view class="l">正确率</view></view>
       </view>
   
       <view class="card">
-        <view class="card-head"><view class="card-title"><view class="bar"></view>各科学得怎么样</view><text class="tiny muted">按错题情况统计</text></view>
+        <view class="card-head"><view class="card-title"><view class="bar"></view>各科学得怎么样</view></view>
         <view v-for="(item, index) in radar" :key="item.subject_id" class="bar-row">
           <text class="bn">{{item.subject}}</text>
           <view class="pbar"><view class="fill" :style="'width:' + (item.score) + '%;background:' + (item.color)"></view></view>
@@ -27,22 +25,11 @@
       </view>
   
       <view class="card">
-        <view class="card-head"><view class="card-title"><view class="bar"></view>错因分布</view><text class="tiny muted">共 {{r.summary.total_mistakes}} 题</text></view>
-        <view v-for="(item, index) in causes" :key="item.cause" class="bar-row">
+        <view class="card-head"><view class="card-title"><view class="bar"></view>错因分布</view></view>
+        <view v-for="(item, index) in causesTop" :key="item.cause" class="bar-row">
           <text class="bn">{{item.cause}}</text>
           <view class="pbar"><view class="fill" :style="'width:' + (item.pct) + '%;background:' + (item.color)"></view></view>
           <text class="bv">{{item.count}}</text>
-        </view>
-      </view>
-  
-      <view class="card">
-        <view class="card-head"><view class="card-title"><view class="bar"></view>正确率趋势</view><text class="tiny muted">近 6 周</text></view>
-        <view class="chart">
-          <view v-for="(item, index) in trend" :key="item.week" class="col">
-            <text class="cv">{{item.label}}</text>
-            <view class="bar" :style="'height:' + (item.barH) + 'rpx'"></view>
-            <text class="cl">{{item.week}}</text>
-          </view>
         </view>
       </view>
   
@@ -52,13 +39,12 @@
           <view :class="['rk', (item.rank <= 2 ? 'top' : '')]">{{item.rank}}</view>
           <view class="grow">
             <view class="small bold">{{item.subject}}</view>
-            <view class="tiny muted">{{item.mistakes}} 题未掌握</view>
           </view>
           <text :class="['tag', (item.score < 65 ? 'red' : 'amber')]">{{item.score}} 分</text>
         </view>
       </view>
   
-      <view class="advice">{{r.advice}}</view>
+      <view class="advice">{{adviceShort}}</view>
     </template>
     
   </view>
@@ -75,6 +61,11 @@ const PERIODS = [
 ];
 
 export default createPage({
+  computed: {
+    causesTop() { return (this.causes || []).slice(0, 4); },
+    adviceShort() { const a = String(this.r && this.r.advice || ''); return a.length > 42 ? a.slice(0, 42) + '…' : a; },
+  },
+
   data: {
     periods: PERIODS, periodIndex: 0, periodLabel: '本周',
     loading: true, r: {}, trend: [],

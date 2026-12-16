@@ -48,7 +48,7 @@
           <text class="tag amber">错 {{d.error_count}} 次</text>
           <text :class="['tag', (d.masteryTag)]">{{d.mastery}}</text>
         </view>
-        <view class="note-box" @click="openSheet" data-type="note">{{d.noteText || '记一笔：写下这次的易错点，复习时会一并展示…'}}</view>
+        <view class="note-box" @click="openSheet" data-type="note">{{d.noteText || '记一笔：写下这次哪里错了'}}</view>
       </view>
   
       <view class="card">
@@ -68,7 +68,6 @@
         <view class="si"><view class="ic ic-sparkle-on"></view></view>
         <view class="grow">
           <view class="small bold">为你找到 {{d.similar_questions || 0}} 道同类题</view>
-          <view class="tiny muted">和这道题很像，练一练</view>
         </view>
         <view class="ic ic-right ic-sm"></view>
       </view>
@@ -83,7 +82,6 @@
   <view v-if="sheetShow" class="sheet-mask" @click="closeSheet"></view>
   <view v-if="sheetShow" class="sheet">
     <view class="sheet-title">{{sheetTitle}}</view>
-    <view class="sheet-sub">{{sheetType === 'note' ? '仅自己可见，复习时一并展示' : '选择后立即生效'}}</view>
     <template v-if="sheetType === 'note'">
       <textarea class="edit-area" :value="editText" @input="onEditInput" maxlength="300" auto-height="" placeholder="写下这次的易错点…"></textarea>
       <view class="btn" style="margin-top:24rpx" @click="saveNote">保存笔记</view>

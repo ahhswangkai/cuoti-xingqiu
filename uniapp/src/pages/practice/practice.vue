@@ -4,9 +4,8 @@
     <view class="ph">
       <view class="ph-tag"><view class="ic ic-sparkle-on ic-sm"></view>照着你的错题出</view>
       <view class="ph-t">今天练这些</view>
-      <view class="ph-s">挑几道和你做错的题很像的，由易到难</view>
       <view class="ph-b">
-        <text class="tiny muted">5 题 · 约 8 分钟 · 由易到难</text>
+        <text class="tiny muted">5 题 · 由易到难</text>
         <view class="btn sm" @click="startPractice">开始练习</view>
       </view>
     </view>
@@ -17,7 +16,7 @@
         <view class="card-more" @click="openSheet" data-type="bank">全部知识点 <view class="ic ic-right ic-sm"></view></view>
       </view>
       <view class="grid2">
-        <view v-for="(item, index) in kpCells" :key="item.kp_id" class="kp-cell" @click="onKpTap" :data-id="item.kp_id">
+        <view v-for="(item, index) in kpTop" :key="item.kp_id" class="kp-cell" @click="onKpTap" :data-id="item.kp_id">
           <view class="kn">{{item.name}}</view>
           <view class="pbar"><view class="fill" :style="'width:' + (item.pct) + '%;background:' + (item.color)"></view></view>
           <view class="ks"><text>会了 {{item.pct}}%</text><text>{{item.count}} 题</text></view>
@@ -29,17 +28,17 @@
       <view class="card-head"><view class="card-title"><view class="bar"></view>练习方式</view></view>
       <view class="entry" @click="openSheet" data-type="review">
         <view class="ei" style="background:#101A33"><view class="ic ic-refresh-on"></view></view>
-        <view class="grow"><view class="et">错题再练</view><view class="ed">按提醒重做原来的错题，先不看答案</view></view>
+        <view class="grow"><view class="et">错题再练</view></view>
         <view class="ic ic-right ic-sm"></view>
       </view>
       <view class="entry" @click="openSheet" data-type="export">
         <view class="ei" style="background:#101A33"><view class="ic ic-print-on"></view></view>
-        <view class="grow"><view class="et">组卷打印</view><view class="ed">勾选要打印的错题，生成可打印试卷</view></view>
+        <view class="grow"><view class="et">组卷打印</view></view>
         <view class="ic ic-right ic-sm"></view>
       </view>
       <view class="entry" @click="openSheet" data-type="bank">
         <view class="ei" style="background:#101A33"><view class="ic ic-layers-on"></view></view>
-        <view class="grow"><view class="et">同步题库</view><view class="ed">跟着课本章节练，还有往年考题</view></view>
+        <view class="grow"><view class="et">同步题库</view></view>
         <view class="ic ic-right ic-sm"></view>
       </view>
     </view>
@@ -52,8 +51,6 @@
       <view class="wk-stat">
         <view><view class="v" style="color:#5BF0FF">{{week.practiced || 0}}</view><view class="l">已练题目</view></view>
         <view><view class="v" style="color:#3DFFB0">{{week.accuracyText || '0%'}}</view><view class="l">正确率</view></view>
-        <view><view class="v" style="color:#FFC861">{{weakCount}}</view><view class="l">要多练的</view></view>
-        <view><view class="v">{{week.pending_review || 0}}</view><view class="l">待复习</view></view>
       </view>
     </view>
   </view>
@@ -93,6 +90,10 @@ const KP_CELLS = [
 ];
 
 export default createPage({
+  computed: {
+    kpTop() { return (this.kpCells || []).slice(0, 3); },
+  },
+
   data: {
     kpCells: KP_CELLS,
     week: {}, weakCount: 0,

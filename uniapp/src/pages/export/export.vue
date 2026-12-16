@@ -6,12 +6,10 @@
         <view class="card-title"><view class="bar"></view>挑出要打印的题</view>
         <text class="tiny muted">共 {{total}} 条</text>
       </view>
-      <view class="ex-desc">勾选题目，就能生成一张可以打印的试卷</view>
       <input class="title-input" placeholder="试卷标题" :value="paperTitle" @input="onTitleInput" />
       <view class="opt-row" @click="toggleAnswer">
         <view :class="['box', (includeAnswer ? 'on' : '')]">{{includeAnswer ? '✓' : ''}}</view>
         <text>把答案也印出来</text>
-        <text class="tiny muted">{{includeAnswer ? '有答案' : '没答案'}}</text>
       </view>
     </view>
 
@@ -32,9 +30,9 @@
       <view class="f" @click="selectWeakQuick">只看还不会的</view>
     </view>
 
-    <view class="result-line">当前显示 {{items.length}} 题 · 已选 {{selectedCount}} 题</view>
+    <view class="result-line">已选 {{selectedCount}} 题</view>
 
-    <view v-for="(item, index) in items" :key="item.id"
+    <view v-for="(item, index) in visibleItems" :key="item.id"
           :class="['ecard', (selected[item.id] ? 'on' : '')]" @click="toggleItem" :data-id="item.id">
       <view :class="['ck', (selected[item.id] ? 'on' : '')]">{{selected[item.id] ? '✓' : ''}}</view>
       <view class="grow">
@@ -45,17 +43,16 @@
         <view class="stem ell2">{{item.short}}</view>
         <view v-if="item.thumbUrl" class="thumb-row">
           <image class="thumb" :src="item.thumbUrl" mode="aspectFill" />
-          <text class="tiny muted">含题目原图</text>
         </view>
         <view class="tagline">
-          <text v-for="(kn, ki) in item.kpNames" :key="ki" class="tag blue">{{kn}}</text>
+          <text v-if="item.kpNames.length" class="tag blue">{{item.kpNames[0]}}</text>
           <text class="tag red">{{item.cause}}</text>
-          <text class="tag gray">{{item.stars}}</text>
         </view>
       </view>
     </view>
 
     <view v-if="!loading && items.length === 0" class="empty">没有符合条件的错题，换个筛选试试</view>
+    <view v-if="items.length > shown" class="btn ghost more-btn" @click="showMore">再看几题（还有 {{items.length - shown}} 题）</view>
     
   </view>
 
@@ -67,7 +64,6 @@
   <view v-if="sheetShow" class="sheet-mask" @click="closeSheet"></view>
   <view v-if="sheetShow" class="sheet">
     <view class="sheet-title">按知识点筛选</view>
-    <view class="sheet-sub">选择后只显示该知识点的错题，已选题目仍保留</view>
     <view v-for="(item, index) in kpOptions" :key="index" class="sheet-opt" @click="onKpOption" :data-value="item">{{item}}</view>
     <view class="btn gray" style="margin-top:20rpx" @click="closeSheet">取消</view>
   </view>
@@ -115,7 +111,7 @@ export default createPage({
     subjectChips: SUBJECT_CHIPS, kpOptions: KP_OPTIONS,
     subjectIndex: 0, keyword: '', filterLabel: '知识点', kpId: 0, mastery: '',
     paperTitle: '错题重做卷', includeAnswer: false,
-    items: [], total: 0, loading: true, selected: {},
+    items: [], total: 0, loading: true, selected: {}, shown: 5,
     sheetShow: false, generating: false,
     modalShow: false, modalText: '',
   },
@@ -125,6 +121,7 @@ export default createPage({
       const s = this.selected || {};
       return Object.keys(s).filter(function (k) { return !!s[k]; }).length;
     },
+    visibleItems() { return (this.items || []).slice(0, this.shown); },
   },
 
   onLoad: function (options) {
@@ -145,6 +142,7 @@ export default createPage({
     }.bind(this));
   },
 
+  showMore: function () { this.setData({ shown: this.shown + 5 }); },
   onTitleInput: function (e) {
     const v = (e && e.detail && e.detail.value !== undefined) ? e.detail.value
             : (e && e.target && e.target.value !== undefined) ? e.target.value : '';

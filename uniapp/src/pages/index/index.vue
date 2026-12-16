@@ -18,7 +18,6 @@
         <view class="t">今日复习任务</view>
         <view class="n">{{today.pending_count || 0}}<text class="unit"> 题待攻克</text></view>
         <view class="pbar hero-bar"><view class="fill" :style="'width:' + (today.pct || 0) + '%;background:#00E5FF'"></view></view>
-        <view class="f">已完成 {{today.completed_today || 0}} / {{today.total_planned || 0}} · 待复习 {{today.pending_count || 0}} 题</view>
       </view>
       <view class="planet"><view class="p-body"></view><view class="p-ring"></view></view>
       <view class="ring">
@@ -36,26 +35,10 @@
       <view class="card-head">
         <view class="card-title"><view class="bar"></view>要多练的</view>
       </view>
-      <view v-for="(item, index) in weak" :key="item.kp_id" class="weak-row">
+      <view v-for="(item, index) in weakTop" :key="item.kp_id" class="weak-row">
         <text class="wk">{{item.name}}</text>
         <view class="pbar"><view class="fill" :style="'width:' + (item.pct) + '%;background:' + (item.color)"></view></view>
         <text class="pct" :style="'color:' + (item.color)">{{item.pct}}%</text>
-      </view>
-      <view v-if="weak.length" class="tip">先练「{{weak[0].name}}」，点「错题再练」就行</view>
-    </view>
-  
-    <view class="card">
-      <view class="card-head">
-        <view class="card-title"><view class="bar"></view>最近录入</view>
-        <view class="card-more" @click="goMistakes">查看全部 <view class="ic ic-right ic-sm"></view></view>
-      </view>
-      <view v-for="(item, index) in recent" :key="item.id" class="mini" @click="goDetail" :data-id="item.id">
-        <view class="mm-strip" :style="'background:' + (item.strip)"></view>
-        <view class="grow">
-          <view class="small ell2">{{item.short}}</view>
-          <view class="tiny muted mt4">{{item.subject}} · {{item.cause}} · {{item.date}}<text v-if="item.has_figure" style="color:#B6A2FF;font-weight:600"> · 含图</text></view>
-        </view>
-        <view class="ic ic-right ic-sm"></view>
       </view>
     </view>
   
@@ -67,8 +50,6 @@
       <view class="wk-stat">
         <view><view class="v" style="color:#5BF0FF">{{week.practiced || 0}}</view><view class="l">练习题</view></view>
         <view><view class="v" style="color:#3DFFB0">{{week.accuracyText || '0%'}}</view><view class="l">正确率</view></view>
-        <view><view class="v" style="color:#FFC861">{{week.total_mistakes || 0}}</view><view class="l">累计错题</view></view>
-        <view><view class="v">{{week.pending_review || 0}}</view><view class="l">待复习</view></view>
       </view>
     </view>
   
@@ -86,6 +67,10 @@ import util from '@/utils/util.js';
 import config from '@/config/index.js';
 
 export default createPage({
+  computed: {
+    weakTop() { return (this.weak || []).slice(0, 2); },
+  },
+
   data: {
     loading: true,
     greeting: '下午好，' + config.NICKNAME,

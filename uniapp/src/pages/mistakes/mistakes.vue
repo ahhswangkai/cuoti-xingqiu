@@ -62,31 +62,23 @@
         <view v-if="item.thumbUrl" class="mthumb-row">
           <image class="mthumb" :src="item.thumbUrl" mode="aspectFill"
                  @click.stop="previewImg" :data-src="item.thumbUrl" />
-          <text v-if="item.hasFigure" class="tag purple">含图形原图</text>
-          <text v-else class="tiny muted">含题目原图</text>
         </view>
         <view class="tagline">
-          <text v-for="(kn, index) in item.kpNames" :key="kn" class="tag blue">{{kn}}</text>
+          <text v-if="item.kpNames.length" class="tag blue">{{item.kpNames[0]}}</text>
           <text class="tag red">{{item.cause}}</text>
-          <text class="tag gray">{{item.stars}}</text>
-        </view>
-        <view class="meta">
-          <text>{{item.date}} 录入 · 错 {{item.error_count}} 次</text>
-          <text>下次 {{item.nextText}}</text>
         </view>
       </view>
     </view>
   
     <view v-if="items.length > shown" class="btn ghost more-btn" @click="showMore">再看几题（还有 {{items.length - shown}} 题）</view>
     <view v-if="!loading && items.length === 0" class="empty">没有符合条件的错题，换个筛选试试</view>
-    <view class="btn ghost" style="margin-top:16rpx" @click="goCamera"><view class="ic ic-plus-on ic-sm"></view>继续录入错题</view>
+    <view class="btn ghost" style="margin-top:16rpx" @click="goCamera"><view class="ic ic-plus-on ic-sm"></view>录新错题</view>
     
   </view>
   
   <view v-if="sheetShow" class="sheet-mask" @click="closeSheet"></view>
   <view v-if="sheetShow" class="sheet">
     <view class="sheet-title">{{sheetTitle}}</view>
-    <view class="sheet-sub">选择后自动刷新错题列表</view>
     <view v-for="(item, index) in sheetOptions" :key="item" class="sheet-opt" @click="onFilterOption" :data-value="item">{{item}}</view>
     <view class="btn gray" style="margin-top:20rpx" @click="closeSheet">取消</view>
   </view>
