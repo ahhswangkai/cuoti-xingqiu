@@ -12,7 +12,7 @@
       <view class="row gap8" style="flex-wrap:wrap;margin-bottom:24rpx">
         <text class="tag blue">{{current.kpText || '数学'}}</text>
         <text class="tag gray">{{current.stars}}</text>
-        <text class="tag amber">变式题</text>
+        <text class="tag amber">同类题</text>
       </view>
   
       <view class="card">
@@ -47,8 +47,8 @@
         <view class="finish-icon"><view class="ic ic-check-on ic-lg"></view></view>
         <view class="finish-t">练习完成</view>
         <view class="finish-s">共 {{total}} 题，答对 {{correctCount}} 题，正确率 {{total ? correctCount * 100 / total : 0}}%</view>
-        <view class="finish-tip">作答结果已回写掌握度与艾宾浩斯复习计划</view>
-        <view class="btn" style="margin-top:40rpx" @click="goReport">查看学情报告</view>
+        <view class="finish-tip">答完会自动记进错题本和复习提醒</view>
+        <view class="btn" style="margin-top:40rpx" @click="goReport">看看学得怎么样</view>
         <view class="btn gray" style="margin-top:20rpx" @click="goBack">返回</view>
       </view>
     </template>
@@ -139,7 +139,7 @@ export default createPage({
           cls: r.correct ? 'ok' : 'no',
         }),
       });
-      util.toast(r.correct ? '掌握度 +8%' : '已记入错题本');
+      util.toast(r.correct ? '又熟练了一点' : '已记入错题本');
     }).catch(function () { util.toast('提交失败'); });
   },
 
@@ -204,17 +204,17 @@ export default createPage({
 .answer-input { background: #F7F8FC; border-radius: 20rpx; padding: 24rpx;
                 font-size: 26rpx; min-height: 88rpx; }
 .feedback { border-radius: 20rpx; padding: 22rpx; margin-top: 24rpx;
-            font-size: 23rpx; line-height: 1.7; }
+            font-size: 24rpx; line-height: 1.7; }
 .feedback.ok { background: #EAF8F2; color: #187A57; border: 2rpx solid #CFEEDF; }
 .feedback.no { background: #FFF0EF; color: #B63B36; border: 2rpx solid #FFDAD7; }
 .quiz-actions { display: flex; gap: 16rpx; margin-top: 28rpx; }
 .qa { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8rpx;
-      font-size: 22rpx; color: #77809A; background: #fff; border-radius: 20rpx;
+      font-size: 24rpx; color: #77809A; background: #fff; border-radius: 20rpx;
       padding: 20rpx 0; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); }
 .finish { padding: 100rpx 20rpx; text-align: center; }
 .finish-icon { width: 140rpx; height: 140rpx; border-radius: 50%; background: #EAF8F2;
                display: flex; align-items: center; justify-content: center; margin: 0 auto 32rpx; }
 .finish-t { font-size: 38rpx; font-weight: 700; }
 .finish-s { font-size: 26rpx; color: #4B546B; margin-top: 12rpx; }
-.finish-tip { font-size: 22rpx; color: #8A93A6; margin-top: 20rpx; }
+.finish-tip { font-size: 24rpx; color: #8A93A6; margin-top: 20rpx; }
 </style>

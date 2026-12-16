@@ -19,45 +19,30 @@
   
     <view class="card">
       <view class="row between">
-        <text class="small bold">累计 AI 识别</text>
+        <text class="small bold">AI 帮过你</text>
         <text class="small" style="color:#4B63F0">{{me.quota_used || 0}} 次</text>
       </view>
-      <view class="tiny muted" style="margin-top:12rpx">识别记录用于生成学情报告与复习计划，数据保存在服务端</view>
-    </view>
-  
-    <view class="mode-card" @click="showDeploy">
-      <view class="row gap12">
-        <view class="mode-dot" :style="'background:' + (modeText === '离线演示模式' ? '#F5A623' : '#22B07D')"></view>
-        <view class="grow">
-          <view class="small bold">{{modeText}}</view>
-          <view class="tiny muted">{{modeDesc}}</view>
-        </view>
-        <view class="ic ic-right ic-sm"></view>
-      </view>
+      <view class="tiny muted" style="margin-top:12rpx">用来生成你的学习报告和复习提醒</view>
     </view>
   
     <view class="list">
-      <view v-for="(item, index) in items" :key="item.key" class="li" @click="openItem" :data-key="item.key">
+      <view v-for="(item, index) in visibleItems" :key="item.key" class="li" @click="openItem" :data-key="item.key">
         <view class="lic" :style="'background:' + (item.bg)"><view :class="['ic', (item.icon)]"></view></view>
         <view class="lt">{{item.title}}</view>
         <view class="lv">{{item.value}}</view>
         <view class="ic ic-right ic-sm"></view>
       </view>
-      <view class="li" @click="subscribe">
-        <view class="lic" style="background:#FFF7E8"><view class="ic ic-bell-on"></view></view>
-        <view class="lt">开启复习提醒</view>
-        <view class="lv">订阅消息</view>
-        <view class="ic ic-right ic-sm"></view>
-      </view>
-      <view class="li" @click="goReport">
+      <view v-if="showMore" class="li" @click="goReport">
         <view class="lic" style="background:#EEF1FF"><view class="ic ic-chart-on"></view></view>
         <view class="lt">学情报告</view>
-        <view class="lv">查看完整数据</view>
+        <view class="lv">看看学得怎么样</view>
+        <view class="ic ic-right ic-sm"></view>
+      </view>
+      <view class="li more" @click="toggleMore">
+        <text class="lt">{{ showMore ? '收起设置' : '更多设置' }}</text>
         <view class="ic ic-right ic-sm"></view>
       </view>
     </view>
-  
-    <view class="safe-tip">错题星球 v1.0.0 · 小程序正式工程</view>
   </view>
   
   <view v-if="sheetShow" class="sheet-mask" @click="closeSheet"></view>
@@ -85,11 +70,11 @@ const ITEMS = [
   { key: 'remind', icon: 'ic-bell-on', bg: '#FFF0E6', title: '复习提醒', value: '每天 19:30',
     options: ['每天 19:30 提醒', '仅工作日提醒', '考试前 7 天加强提醒', '关闭提醒'] },
   { key: 'export', icon: 'ic-download-on', bg: '#EAF8F2', title: '错题本导出 / 打印', value: '可勾选题目',
-    options: ['全部错题 PDF（含答案）', '未掌握错题 PDF（隐藏答案）', '按知识点分册导出'] },
-  { key: 'plan', icon: 'ic-calendar-on', bg: '#F2EEFF', title: '复习计划设置', value: '艾宾浩斯 1/3/7/15/30',
-    options: ['标准：1/3/7/15/30 天', '紧凑：1/2/4/7/15 天', '每日最大复习 20 题'] },
+    advanced: true, options: ['全部错题 PDF（含答案）', '未掌握错题 PDF（隐藏答案）', '按知识点分册导出'] },
+  { key: 'plan', icon: 'ic-calendar-on', bg: '#F2EEFF', title: '复习计划设置', value: '1/3/7/15/30 天',
+    advanced: true, options: ['标准：1/3/7/15/30 天', '紧凑：1/2/4/7/15 天', '每日最大复习 20 题'] },
   { key: 'privacy', icon: 'ic-shield-on', bg: '#EEF4FF', title: '隐私与数据', value: '原图仅本人可见',
-    options: ['试卷原图加密存储', '不对外共享题目数据', '注销并删除全部数据'] },
+    advanced: true, options: ['试卷原图加密存储', '不对外共享题目数据', '注销并删除全部数据'] },
   { key: 'help', icon: 'ic-bulb-on', bg: '#F2F4F9', title: '帮助与反馈', value: '',
     options: ['拍照识别不准怎么办？', '如何修改知识点标签？', '题库题目来源说明', '提交反馈'] },
 ];
@@ -108,11 +93,18 @@ function serverDesc() {
 export default createPage({
   data: {
     // stats 预置空对象：接口返回前模板访问 me.stats.xxx 不会抛 TypeError
-    me: { stats: {} }, items: ITEMS, joinedDays: 0,
+    me: { stats: {} }, items: ITEMS, joinedDays: 0, showMore: false,
     modeText: config.USE_MOCK ? '离线演示模式' : '已连接服务端',
     modeDesc: serverDesc(),
     apiBase: config.API_BASE_URL,
     sheetShow: false, sheetTitle: '', sheetOptions: [], sheetKey: '',
+  },
+
+  computed: {
+    // 默认只给小孩看 3 项，家长向的设置收进「更多设置」，一次点击可达
+    visibleItems: function () {
+      return this.showMore ? this.items : (this.items || []).filter(function (x) { return !x.advanced; });
+    },
   },
 
   onLoad: function () { this.load(); },
@@ -175,6 +167,7 @@ export default createPage({
                    : '当前环境不支持微信订阅消息，可在「复习提醒」中设置提醒时间');
     });
   },
+  toggleMore: function () { this.setData({ showMore: !this.showMore }); },
   goReport: function () { uni.navigateTo({ url: '/pages/report/report' }); },
   showDeploy: function () {
     uni.showModal({
@@ -196,15 +189,15 @@ export default createPage({
           display: flex; align-items: center; justify-content: center;
           font-size: 44rpx; font-weight: 700; flex: 0 0 104rpx; }
 .pn { font-size: 32rpx; font-weight: 700; }
-.pd { font-size: 22rpx; opacity: .88; margin-top: 4rpx; }
-.vip { font-size: 19rpx; background: rgba(255,255,255,.2); padding: 4rpx 14rpx;
+.pd { font-size: 24rpx; opacity: .88; margin-top: 4rpx; }
+.vip { font-size: 24rpx; background: rgba(255,255,255,.2); padding: 4rpx 14rpx;
        border-radius: 40rpx; display: inline-block; margin-top: 10rpx; }
 .m3 { display: flex; background: #fff; border-radius: 26rpx; padding: 26rpx 0;
       margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); }
 .m3 view { flex: 1; text-align: center; border-right: 2rpx solid #EDF0F6; }
 .m3 view:last-child { border: 0; }
 .m3 .v { font-size: 34rpx; font-weight: 700; }
-.m3 .l { font-size: 20rpx; color: #8A93A6; }
+.m3 .l { font-size: 24rpx; color: #8A93A6; }
 .mode-card { background: #fff; border-radius: 24rpx; padding: 24rpx;
              margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); }
 .mode-dot { width: 20rpx; height: 20rpx; border-radius: 50%; flex: 0 0 20rpx; }
@@ -215,6 +208,8 @@ export default createPage({
 .li:last-child { border: 0; }
 .li .lic { width: 60rpx; height: 60rpx; border-radius: 18rpx; flex: 0 0 60rpx;
            display: flex; align-items: center; justify-content: center; }
-.li .lt { flex: 1; font-size: 25rpx; }
-.li .lv { font-size: 21rpx; color: #8A93A6; max-width: 220rpx; text-align: right; }
+.li .lt { flex: 1; font-size: 26rpx; }
+.li .lv { font-size: 24rpx; color: #8A93A6; max-width: 220rpx; text-align: right; }
+.li.more { justify-content: center; background: #F7F8FC; }
+.li.more .lt { flex: 0 0 auto; color: #6B7488; font-size: 25rpx; }
 </style>

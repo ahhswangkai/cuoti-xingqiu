@@ -3,21 +3,21 @@
   <view class="page-wrap has-floatbar">
     <view class="card">
       <view class="card-head">
-        <view class="card-title"><view class="bar"></view>选择要打印的错题</view>
+        <view class="card-title"><view class="bar"></view>挑出要打印的题</view>
         <text class="tiny muted">共 {{total}} 条</text>
       </view>
-      <view class="ex-desc">勾选需要的题目，生成可打印试卷（浏览器打开后可另存为 PDF）；题目原图会一并保留，答案可自行决定是否附带。</view>
+      <view class="ex-desc">勾选题目，就能生成一张可以打印的试卷</view>
       <input class="title-input" placeholder="试卷标题" :value="paperTitle" @input="onTitleInput" />
       <view class="opt-row" @click="toggleAnswer">
         <view :class="['box', (includeAnswer ? 'on' : '')]">{{includeAnswer ? '✓' : ''}}</view>
-        <text>附带正确答案与我的答案</text>
-        <text class="tiny muted">{{includeAnswer ? '含答案版' : '隐藏答案版'}}</text>
+        <text>把答案也印出来</text>
+        <text class="tiny muted">{{includeAnswer ? '有答案' : '没答案'}}</text>
       </view>
     </view>
 
     <view class="searchbar">
       <view class="ic ic-search"></view>
-      <input placeholder="搜索题干、知识点或试卷名" :value="keyword" @input="onSearch" @confirm="doSearch" confirm-type="search" />
+      <input placeholder="搜一搜题目" :value="keyword" @input="onSearch" @confirm="doSearch" confirm-type="search" />
       <view class="sbtn" @click="doSearch">搜索</view>
     </view>
 
@@ -29,16 +29,10 @@
 
     <view class="filter-row">
       <view class="f" @click="openKp">{{filterLabel}} <view class="ic ic-right ic-sm"></view></view>
-      <view class="f" @click="selectWeakQuick">只练未掌握</view>
+      <view class="f" @click="selectWeakQuick">只看还不会的</view>
     </view>
 
-    <view class="tool-row">
-      <view class="tl" @click="selectAll">全选本页</view>
-      <view class="tl" @click="selectNone">清空已选</view>
-      <view class="tl" @click="selectInvert">反选</view>
-      <view class="tl" @click="exportAll">导出全部</view>
-    </view>
-    <view class="result-line">当前显示 {{items.length}} 题 · 已选 {{selectedCount}} 题（切换筛选不会清掉已选）</view>
+    <view class="result-line">当前显示 {{items.length}} 题 · 已选 {{selectedCount}} 题</view>
 
     <view v-for="(item, index) in items" :key="item.id"
           :class="['ecard', (selected[item.id] ? 'on' : '')]" @click="toggleItem" :data-id="item.id">
@@ -62,12 +56,12 @@
     </view>
 
     <view v-if="!loading && items.length === 0" class="empty">没有符合条件的错题，换个筛选试试</view>
-    <view class="safe-tip">导出内容来自 /api/export/paper · 仅包含你勾选的题目</view>
+    
   </view>
 
   <view class="floatbar">
     <view class="fb-info">已选 <text class="n">{{selectedCount}}</text> 题</view>
-    <view :class="['btn', (selectedCount ? '' : 'gray')]" @click="generate">生成打印试卷</view>
+    <view :class="['btn', (selectedCount ? '' : 'gray')]" @click="generate">生成试卷</view>
   </view>
 
   <view v-if="sheetShow" class="sheet-mask" @click="closeSheet"></view>
@@ -281,36 +275,36 @@ export default createPage({
 </script>
 
 <style>
-.ex-desc { font-size: 22rpx; color: var(--sub); line-height: 1.7; margin-bottom: 20rpx; }
+.ex-desc { font-size: 24rpx; color: var(--sub); line-height: 1.7; margin-bottom: 20rpx; }
 .title-input { background: #F7F8FC; border-radius: 16rpx; padding: 18rpx 20rpx;
                font-size: 25rpx; color: var(--text); }
 .opt-row { display: flex; align-items: center; gap: 14rpx; margin-top: 20rpx; font-size: 24rpx; }
 .opt-row .box { width: 34rpx; height: 34rpx; border: 2rpx solid #C9D1E4; border-radius: 8rpx;
                 display: flex; align-items: center; justify-content: center;
-                font-size: 22rpx; color: #fff; flex: 0 0 34rpx; }
+                font-size: 24rpx; color: #fff; flex: 0 0 34rpx; }
 .opt-row .box.on { background: var(--primary); border-color: var(--primary); }
 .opt-row .muted { margin-left: auto; }
 .filter-row { display: flex; gap: 12rpx; margin-bottom: 18rpx; }
 .filter-row .f { flex: 1; background: #fff; border-radius: 18rpx; padding: 14rpx 4rpx;
-                 text-align: center; font-size: 21rpx; color: #606B82;
+                 text-align: center; font-size: 24rpx; color: #606B82;
                  box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06);
                  display: flex; align-items: center; justify-content: center; gap: 4rpx; }
 .tool-row { display: flex; gap: 12rpx; margin-bottom: 14rpx; }
 .tool-row .tl { flex: 1; text-align: center; background: #fff; border: 2rpx solid #E7EAF4;
-                border-radius: 16rpx; padding: 12rpx 0; font-size: 21rpx; color: var(--primary); }
-.result-line { font-size: 21rpx; color: #B4BBC9; padding: 0 4rpx 12rpx; }
+                border-radius: 16rpx; padding: 12rpx 0; font-size: 24rpx; color: var(--primary); }
+.result-line { font-size: 24rpx; color: #B4BBC9; padding: 0 4rpx 12rpx; }
 .ecard { display: flex; align-items: flex-start; gap: 18rpx; background: #fff;
          border: 2rpx solid transparent; border-radius: 24rpx; padding: 22rpx;
          box-shadow: var(--shadow); margin-bottom: 18rpx; }
 .ecard.on { border-color: var(--primary); background: #FAFBFF; }
 .ecard .ck { flex: 0 0 36rpx; width: 36rpx; height: 36rpx; margin-top: 4rpx;
              border: 2rpx solid #C9D1E4; border-radius: 10rpx; color: #fff;
-             display: flex; align-items: center; justify-content: center; font-size: 22rpx; }
+             display: flex; align-items: center; justify-content: center; font-size: 24rpx; }
 .ecard .ck.on { background: var(--primary); border-color: var(--primary); }
 .ecard .stem { font-size: 25rpx; line-height: 1.6; margin-bottom: 10rpx; }
 .thumb-row { display: flex; align-items: center; gap: 12rpx; margin: 8rpx 0; }
 .thumb { width: 88rpx; height: 66rpx; border-radius: 10rpx; background: #F2F3F7;
          border: 2rpx solid #EDF0F6; flex: 0 0 88rpx; }
-.fb-info { font-size: 23rpx; color: var(--sub); white-space: nowrap; }
+.fb-info { font-size: 24rpx; color: var(--sub); white-space: nowrap; }
 .fb-info .n { font-size: 34rpx; font-weight: 700; color: var(--primary); }
 </style>

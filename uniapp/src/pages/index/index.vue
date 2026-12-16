@@ -22,21 +22,18 @@
     <view class="quick">
       <view class="q" @click="goCamera"><view class="qi" style="background:#FFF0E6"><view class="ic ic-camera-on"></view></view><text>拍照录题</text></view>
       <view class="q" @click="goPractice"><view class="qi" style="background:#EEF1FF"><view class="ic ic-refresh-on"></view></view><text>错题再练</text></view>
-      <view class="q" @click="goPractice"><view class="qi" style="background:#F2EEFF"><view class="ic ic-target-on"></view></view><text>专项突破</text></view>
-      <view class="q" @click="goExport"><view class="qi" style="background:#EAF8F2"><view class="ic ic-print-on"></view></view><text>导出打印</text></view>
     </view>
   
     <view class="card">
       <view class="card-head">
-        <view class="card-title"><view class="bar"></view>薄弱知识点</view>
-        <view class="card-more" @click="goReport">近 30 天 <view class="ic ic-right ic-sm"></view></view>
+        <view class="card-title"><view class="bar"></view>要多练的</view>
       </view>
       <view v-for="(item, index) in weak" :key="item.kp_id" class="weak-row">
         <text class="wk">{{item.name}}</text>
         <view class="pbar"><view class="fill" :style="'width:' + (item.pct) + '%;background:' + (item.color)"></view></view>
         <text class="pct" :style="'color:' + (item.color)">{{item.pct}}%</text>
       </view>
-      <view v-if="weak.length" class="tip">建议：优先攻克「{{weak[0].name}}」，可用「错题再练」针对性练习</view>
+      <view v-if="weak.length" class="tip">先练「{{weak[0].name}}」，点「错题再练」就行</view>
     </view>
   
     <view class="card">
@@ -56,7 +53,7 @@
   
     <view class="card" @click="goReport">
       <view class="card-head">
-        <view class="card-title"><view class="bar"></view>本周学情</view>
+        <view class="card-title"><view class="bar"></view>这周的表现</view>
         <view class="card-more">完整报告 <view class="ic ic-right ic-sm"></view></view>
       </view>
       <view class="wk-stat">
@@ -68,7 +65,6 @@
     </view>
   
     <view v-if="loading" class="loading">加载中…</view>
-    <view class="safe-tip">错题星球 v1.0 · 数据由服务端 /api/home 提供</view>
   </view>
     <tab-bar :current="0" />
 </view>
@@ -152,7 +148,7 @@ export default createPage({
 <style>
 .greet { padding: 16rpx 4rpx 24rpx; }
 .greet .h1 { font-size: 38rpx; font-weight: 700; }
-.greet .h2 { font-size: 23rpx; color: #8A93A6; margin-top: 6rpx; }
+.greet .h2 { font-size: 24rpx; color: #8A93A6; margin-top: 6rpx; }
 
 .hero { background: linear-gradient(135deg, #546BF5, #7C5BEF); border-radius: 36rpx;
         padding: 32rpx; color: #fff; display: flex; align-items: center;
@@ -161,28 +157,28 @@ export default createPage({
 .hero .t { font-size: 24rpx; opacity: .88; }
 .hero .n { font-size: 58rpx; font-weight: 700; line-height: 1.2; margin: 6rpx 0 16rpx; }
 .hero .unit { font-size: 24rpx; font-weight: 400; opacity: .9; margin-left: 8rpx; }
-.hero .f { font-size: 21rpx; opacity: .9; margin-top: 16rpx; }
+.hero .f { font-size: 24rpx; opacity: .9; margin-top: 16rpx; }
 .hero-bar { background: rgba(255,255,255,.25); width: 360rpx; }
 .ring { width: 152rpx; height: 152rpx; border-radius: 50%; flex: 0 0 152rpx;
         border: 14rpx solid rgba(255,255,255,.25); border-top-color: #fff;
         border-right-color: #fff; transform: rotate(-45deg);
         display: flex; flex-direction: column; align-items: center; justify-content: center; margin-left: 20rpx; }
 .ring-num { font-size: 34rpx; font-weight: 700; transform: rotate(45deg); }
-.ring-cap { font-size: 18rpx; opacity: .85; transform: rotate(45deg); }
+.ring-cap { font-size: 22rpx; opacity: .9; transform: rotate(45deg); }
 
 .quick { display: flex; gap: 12rpx; margin-bottom: 28rpx; }
 .quick .q { flex: 1; background: #fff; border-radius: 28rpx; padding: 24rpx 8rpx 20rpx;
-            text-align: center; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); font-size: 22rpx; color: #4E586D; }
+            text-align: center; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); font-size: 24rpx; color: #4E586D; }
 .quick .qi { width: 72rpx; height: 72rpx; border-radius: 22rpx; margin: 0 auto 12rpx;
              display: flex; align-items: center; justify-content: center; }
 .quick .ic { width: 38rpx; height: 38rpx; flex-basis: 38rpx; }
 
 .weak-row { display: flex; align-items: center; gap: 18rpx; margin-bottom: 22rpx; }
-.weak-row .wk { font-size: 23rpx; width: 236rpx; flex: 0 0 236rpx; }
+.weak-row .wk { font-size: 24rpx; width: 236rpx; flex: 0 0 236rpx; }
 .weak-row .pbar { flex: 1; }
-.weak-row .pct { font-size: 23rpx; font-weight: 700; width: 64rpx; text-align: right; }
+.weak-row .pct { font-size: 24rpx; font-weight: 700; width: 64rpx; text-align: right; }
 .tip { margin-top: 20rpx; background: #F7F9FE; padding: 16rpx; border-radius: 16rpx;
-       font-size: 22rpx; color: #6C768C; }
+       font-size: 24rpx; color: #6C768C; }
 
 .mini { display: flex; gap: 18rpx; padding: 18rpx 0; border-bottom: 2rpx solid #EDF0F6; }
 .mini:first-of-type { padding-top: 0; }
@@ -192,5 +188,5 @@ export default createPage({
 
 .wk-stat { display: flex; justify-content: space-around; text-align: center; }
 .wk-stat .v { font-size: 34rpx; font-weight: 700; }
-.wk-stat .l { font-size: 20rpx; color: #8A93A6; }
+.wk-stat .l { font-size: 24rpx; color: #8A93A6; }
 </style>

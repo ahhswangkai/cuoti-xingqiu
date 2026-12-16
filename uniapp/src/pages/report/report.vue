@@ -18,7 +18,7 @@
       </view>
   
       <view class="card">
-        <view class="card-head"><view class="card-title"><view class="bar"></view>学科掌握度</view><text class="tiny muted">按错题掌握度加权</text></view>
+        <view class="card-head"><view class="card-title"><view class="bar"></view>各科学得怎么样</view><text class="tiny muted">按错题情况统计</text></view>
         <view v-for="(item, index) in radar" :key="item.subject_id" class="bar-row">
           <text class="bn">{{item.subject}}</text>
           <view class="pbar"><view class="fill" :style="'width:' + (item.score) + '%;background:' + (item.color)"></view></view>
@@ -60,7 +60,7 @@
   
       <view class="advice">{{r.advice}}</view>
     </template>
-    <view class="safe-tip">数据由 /api/report 聚合，支持周 / 月 / 学期切换</view>
+    
   </view>
 </view>
 </template>
@@ -122,7 +122,7 @@ export default createPage({
 
 <style>
 .seg { display: flex; background: #EDF0F7; border-radius: 18rpx; padding: 6rpx; margin-bottom: 24rpx; }
-.seg view { flex: 1; text-align: center; font-size: 23rpx; padding: 12rpx;
+.seg view { flex: 1; text-align: center; font-size: 24rpx; padding: 12rpx;
             border-radius: 14rpx; color: #78839A; }
 .seg view.on { background: #fff; color: #4B63F0; font-weight: 700;
                box-shadow: 0 4rpx 12rpx rgba(30,45,90,.08); }
@@ -130,12 +130,12 @@ export default createPage({
 .stat4 .s { width: calc(50% - 9rpx); background: #fff; border-radius: 26rpx;
             padding: 24rpx; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); box-sizing: border-box; }
 .stat4 .v { font-size: 42rpx; font-weight: 700; }
-.stat4 .unit { font-size: 22rpx; font-weight: 400; color: #8A93A6; }
-.stat4 .l { font-size: 21rpx; color: #8A93A6; margin-top: 4rpx; }
+.stat4 .unit { font-size: 24rpx; font-weight: 400; color: #8A93A6; }
+.stat4 .l { font-size: 24rpx; color: #8A93A6; margin-top: 4rpx; }
 .bar-row { display: flex; align-items: center; gap: 16rpx; margin-bottom: 18rpx; }
-.bar-row .bn { font-size: 22rpx; width: 132rpx; flex: 0 0 132rpx; color: #5E677D; }
+.bar-row .bn { font-size: 24rpx; width: 132rpx; flex: 0 0 132rpx; color: #5E677D; }
 .bar-row .pbar { flex: 1; height: 16rpx; }
-.bar-row .bv { width: 60rpx; text-align: right; font-size: 21rpx; font-weight: 700; }
+.bar-row .bv { width: 60rpx; text-align: right; font-size: 24rpx; font-weight: 700; }
 .chart { display: flex; align-items: flex-end; justify-content: space-around;
          height: 260rpx; padding-top: 20rpx; }
 .chart .col { display: flex; flex-direction: column; align-items: center;
@@ -148,10 +148,10 @@ export default createPage({
         border-bottom: 2rpx solid #EDF0F6; }
 .rank:last-child { border: 0; }
 .rank .rk { width: 36rpx; height: 36rpx; border-radius: 10rpx; background: #F2F4F9;
-            color: #8A93A6; font-size: 20rpx; font-weight: 700;
+            color: #8A93A6; font-size: 24rpx; font-weight: 700;
             display: flex; align-items: center; justify-content: center; flex: 0 0 36rpx; }
 .rank .rk.top { background: #FFF0EF; color: #F5524C; }
 .advice { background: linear-gradient(120deg, #FFF8EE, #FFF3F0);
           border: 2rpx solid #FFE7D2; border-radius: 22rpx; padding: 24rpx;
-          font-size: 23rpx; line-height: 1.75; color: #8A6234; }
+          font-size: 24rpx; line-height: 1.75; color: #8A6234; }
 </style>

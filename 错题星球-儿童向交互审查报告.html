@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>错题星球 · 儿童向 UI 交互审查报告</title>
+<style>
+  :root{--ink:#1F2430;--sub:#6B7488;--line:#E8EBF2;--bg:#F6F8FC;--blue:#4B63F0;--warn:#F5524C;--ok:#22B07D;--orange:#F5A623}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 24px 80px}
+  h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}
+  .meta{color:var(--sub);font-size:14px;margin-bottom:28px}
+  h2{font-size:21px;margin:38px 0 14px;padding-left:12px;border-left:4px solid var(--blue)}
+  h3{font-size:16px;margin:22px 0 10px}
+  p{margin:8px 0;font-size:15px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px}
+  .verdict{background:linear-gradient(135deg,#4B63F0,#6E7CF5);color:#fff;border:0;padding:26px 28px}
+  .verdict h2{color:#fff;border-left-color:#fff;margin:0 0 10px;font-size:22px}
+  .verdict p{font-size:15px;opacity:.95}
+  .score{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+  .score div{background:rgba(255,255,255,.16);border-radius:12px;padding:12px 18px;font-size:14px;min-width:170px}
+  .score b{display:block;font-size:22px;margin-bottom:2px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px;margin:12px 0 18px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#F0F3FA;font-weight:600;color:#4A5368}
+  tr:last-child td{border-bottom:0}
+  .bad{color:var(--warn);font-weight:600}
+  .mid{color:var(--orange);font-weight:600}
+  .good{color:var(--ok);font-weight:600}
+  code{background:#F0F3FA;padding:2px 6px;border-radius:5px;font-size:13px;color:#3B4A7A}
+  .tag{display:inline-block;background:#EEF1FF;color:var(--blue);border-radius:6px;padding:1px 8px;font-size:12px;margin:2px 4px 2px 0}
+  .tag.r{background:#FFF0EF;color:var(--warn)}
+  .tag.g{background:#EAF8F2;color:var(--ok)}
+  .quote{border-left:3px solid #FFD08A;background:#FFFBF2;padding:10px 16px;margin:8px 0;font-size:14px;color:#6A5626;border-radius:0 8px 8px 0}
+  ol,ul{padding-left:22px;font-size:15px}
+  li{margin:6px 0}
+  .foot{color:var(--sub);font-size:13px;text-align:center;margin-top:44px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>错题星球 · 儿童向 UI 交互审查报告</h1>
+  <div class="meta">审查视角：小孩独立使用 · 低成本（改动量小）· 低交互（点击少、路径短）｜审查方式：10 个页面真实浏览器遍历 + 文案/字号/色彩/点击位全量统计｜2026-12-16</div>
+
+  <div class="card verdict">
+    <h2>总结论：当前版本是「功能齐全的成人 / 家长向工具」，不是小孩能独立用的产品</h2>
+    <p>底层能力和视觉底子不差（卡片圆角、留白、图标统一），但交互密度、文案术语、字号都按成人效率工具设计。让小孩用，主要障碍不是功能缺失，而是<strong>功能太多、字太小、话太难</strong>。好消息是：最影响体验的问题里，大半属于纯文案与样式改动，不动业务逻辑、成本极低。</p>
+    <div class="score">
+      <div><b class="bad">不合格</b>功能键冗余度</div>
+      <div><b class="bad">不合格</b>可理解性</div>
+      <div><b class="mid">部分合格</b>简洁大方</div>
+    </div>
+  </div>
+
+  <h2>一、功能键是否冗余 —— 冗余明显</h2>
+  <div class="card">
+    <h3>1. 点击位密度（模板内 @click 实测）</h3>
+    <table>
+      <tr><th>页面</th><th>点击位</th><th>小孩视角的问题</th></tr>
+      <tr><td>拍照录题</td><td class="bad">25</td><td>裁剪浮层里有「撤销 / 清空本页 / 删除选中 / 合并为一题 / 清空全部 / 上一页 / 下一页 / 完成」等 8+ 个操作，还有拖拽画框、点框选中、合并分组，属于专业标注工具</td></tr>
+      <tr><td>错题本</td><td class="bad">17</td><td>顶部 4 行筛选 + 搜索 + 筛选按钮，列表 15 条全铺开，每条还带「重做 / 标为掌握」等小按钮</td></tr>
+      <tr><td>组卷打印</td><td class="bad">16</td><td>「全选 / 全选当页 / 反选 / 清空 / 取消 / 仅显示有图」等批量操作，是家长/老师才需要的表格思维</td></tr>
+      <tr><td>识别归类 / 练习 / 答题 / 详情 / 首页 / 我的</td><td>11 / 10 / 9 / 9 / 8 / 7</td><td>单页 7~11 个入口，尚可，但存在跨页重复</td></tr>
+      <tr><td>学情报告</td><td class="good">1</td><td>唯一接近「低交互」的页面</td></tr>
+    </table>
+
+    <h3>2. 同一功能在多个页面反复出现</h3>
+    <p><span class="tag r">组卷打印 ×3 处</span><span class="tag r">学情报告 ×3 处</span><span class="tag r">错题再练 ×2</span><span class="tag r">专项突破 ×2</span><span class="tag r">导出打印 ×2</span></p>
+    <p>首页已有 4 个快捷入口（拍照录题 / 错题再练 / 专项突破 / 导出打印），底部 TabBar 又有 5 个（含中间凸起大橙按钮「拍照录题」），练习页再放一组「错因再练 / 组卷打印 / 同步题库」，「我的」页再放 7 个设置项。<strong>同一个动作有 2~3 个入口</strong>，小孩会不确定「该点哪个」——这正是上一轮「为什么出现两个相册入口」的同类问题，只是范围更大。</p>
+    <div class="quote">低成本低交互原则：一个页面只留一个主动作；全局同一动作只留一个固定入口（放底部中央），其余页面靠返回路径抵达，不做重复快捷入口。</div>
+  </div>
+
+  <h2>二、是否好理解 —— 主要卡在「成人术语 + 技术文案 + 字太小」</h2>
+  <div class="card">
+    <h3>1. 小孩看不懂的词（实测文案黑名单）</h3>
+    <p>
+      <span class="tag r">艾宾浩斯 1/3/7/15/30</span><span class="tag r">难度自适应</span><span class="tag r">知识点树</span>
+      <span class="tag r">人教版 · 教材章节 + 近 5 年真题</span><span class="tag r">变式题</span><span class="tag r">掌握度</span>
+      <span class="tag r">错因归类</span><span class="tag r">同知识点 · 难度相近 · 已排除原题</span><span class="tag r">累计 AI 识别</span>
+    </p>
+    <h3>2. 把实现细节写给小孩看（应全部删除）</h3>
+    <div class="quote">「错题星球 v1.0 · 数据由服务端 /api/home 提供」</div>
+    <div class="quote">「题库与错题本共用知识点树，推荐基于 /api/practice/generate」</div>
+    <div class="quote">「导出内容来自 /api/export/paper · 仅包含你勾选的题目」</div>
+    <div class="quote">「已连接服务端 https://a9c80edf50e77c624.app.workbuddy.host · 同源服务端」</div>
+    <div class="quote">「这就是你裁出的题目小图，整页原图未上传」／「识别记录用于生成学情报告与复习计划，数据保存在服务端」</div>
+    <div class="quote">「当前显示 15 题 · 已选 0 题（切换筛选不会清掉已选）」—— 括号里是实现说明，小孩不需要</div>
+    <p>这类文案共 <strong>12+ 处</strong>，分散在 6 个页面，属于纯文本替换，<strong>零逻辑改动、零回归风险</strong>，是性价比最高的一批。</p>
+
+    <h3>3. 字号偏小（rpx，2rpx ≈ 1px）</h3>
+    <table>
+      <tr><th>区间</th><th>出现次数</th><th>换算</th><th>判断</th></tr>
+      <tr><td>15~22 rpx</td><td class="bad">83 处</td><td>约 7.5~11 px</td><td>占比最高，小孩看不清，连「拍照」「相册」这类关键标签都在 20rpx</td></tr>
+      <tr><td>23~28 rpx</td><td>54 处</td><td>约 11.5~14 px</td><td>勉强可用，应作为正文下限</td></tr>
+      <tr><td>30 rpx 以上</td><td>14 处</td><td>≥15 px</td><td>只有少量标题/数字</td></tr>
+    </table>
+    <p>建议：全局注释/次要文字下限提到 <code>24rpx</code>，主按钮与关键动作 <code>≥30rpx</code>，标签 <code>22rpx</code> 起。同样只是 CSS 数值改动。</p>
+  </div>
+
+  <h2>三、风格是否简洁大方 —— 底子可以，但太"满"、太"花"</h2>
+  <div class="card">
+    <p><strong>合格的部分：</strong>统一白卡片 + 浅灰底、16~28rpx 圆角、图标线性风格一致、留白节奏基本稳定，整体不土气。</p>
+    <p><strong>不合格的部分：</strong></p>
+    <ul>
+      <li><strong>颜色太多：</strong>源码出现 20+ 种颜色值，5 种强调色并用（蓝 <code>#4B63F0</code>、紫 <code>#7B5CF0</code>、绿 <code>#22B07D</code>、红 <code>#F5524C</code>、橙 <code>#FF8A3D / #F5A623</code>），再加大量浅色底标签，视觉噪音高。建议收敛为 1 主色 + 1 成功色 + 1 警示色。</li>
+      <li><strong>层级太深：</strong>灰底 → 白大卡 → 内部分区 → 小卡 → 标签 → 小字，最多 5 层；小孩更容易理解「一屏一件事」。</li>
+      <li><strong>信息密度成人化：</strong>错题本、组卷打印都是 15 条题目一次铺满，配合每行 3~5 个彩色小标签，扫读负担大。建议默认只显示 3~5 条 + 一个大「再看几题」。</li>
+      <li><strong>中间凸起大橙按钮：</strong>视觉抢眼但和顶部紫色渐变、蓝色主按钮形成三套强调体系；对小孩反而更适合「更大、更明确、带文字」的单一主按钮。（注：长截图中它看起来压住内容，是全页截图拼接固定底栏造成的假象，真机固定底栏不遮挡内容。）</li>
+    </ul>
+  </div>
+
+  <h2>四、低成本改造清单（按投入产出排序）</h2>
+  <div class="card">
+    <h3>P0 · 纯文案 / 样式，不动逻辑（成本最低，建议先做）</h3>
+    <ol>
+      <li>删除全部 12+ 处 <code>/api/...</code>、域名、「数据保存在服务端」「整页原图未上传」等技术文案与括号说明</li>
+      <li>术语白名单化：艾宾浩斯→「按 1/3/7/15/30 天提醒」、难度自适应→「由易到难」、掌握度→「会了几成」、变式题→「同类题」、错因归类→「为什么错」</li>
+      <li>字号下限 24rpx、主按钮 ≥30rpx；标签减少彩色底，改成文字 + 一个圆点</li>
+      <li>「我的」页删掉「已连接服务端」整张卡片和版本号行；设置项从 7 项收到 3 项</li>
+    </ol>
+    <h3>P1 · 结构收敛（小改，需要回归验证）</h3>
+    <ol>
+      <li>首页快捷入口 4 → 2（只留「拍照录题」「错题再练」），去掉与 TabBar / 练习页重复的入口</li>
+      <li>错题本默认收起 4 行筛选，只留搜索框 + 一个「筛选」按钮；列表默认 5 条 + 「再看几题」</li>
+      <li>组卷打印隐藏「全选 / 反选 / 清空 / 全选当页」，只留逐题勾选 + 一个「生成试卷」</li>
+      <li>相机页裁剪浮层收起「撤销 / 合并为一题 / 清空全部」到「更多」，主界面只留「框住题目 → 完成 → 开始识别」三步</li>
+    </ol>
+    <h3>P2 · 需要产品决策（不属于"低成本"）</h3>
+    <ol>
+      <li>是否把「组卷打印 / 学情报告 / 复习计划设置 / 隐私与数据」整体收进「家长」二级入口，小孩主界面完全不出现</li>
+      <li>是否做独立「儿童模式」：大按钮、图形化进度、更少的文字、答对即时反馈</li>
+      <li>是否引入语音读题 / 语音提示（涉及真实能力开发与成本）</li>
+    </ol>
+  </div>
+
+  <h2>五、审查覆盖</h2>
+  <div class="card">
+    <p>已遍历并留存截图：首页、错题本、练习、我的、拍照录题、学情报告、组卷打印、错题详情、在线答题（9 张，另含识别归类页代码审查）。全站 <code>pageerror 0</code>，静态校验 129/129 通过；<strong>本次审查结论针对"儿童可用性"，不推翻此前功能与性能验收结果</strong>。</p>
+  </div>
+
+  <div class="foot">错题星球 · 儿童向交互审查｜基于线上 H5 真实产物</div>
+</div>
+</body>
+</html>

@@ -67,8 +67,8 @@
       <view class="similar" @click="goPractice">
         <view class="si"><view class="ic ic-sparkle-on"></view></view>
         <view class="grow">
-          <view class="small bold">为你找到 {{d.similar_questions || 0}} 道同类变式题</view>
-          <view class="tiny muted">同知识点 · 难度相近 · 已排除原题</view>
+          <view class="small bold">为你找到 {{d.similar_questions || 0}} 道同类题</view>
+          <view class="tiny muted">和这道题很像，练一练</view>
         </view>
         <view class="ic ic-right ic-sm"></view>
       </view>
@@ -120,7 +120,9 @@ export default createPage({
     api.get('/mistakes/' + this.id, { user_id: 1 }).then(function (d) {
       const kpText = (d.kp_paths || []).map(function (k) { return k.name; }).join(' › ');
       const timeline = (d.timeline || []).map(function (t) {
-        return Object.assign({}, t, { date: util.formatDate(t.created_at) });
+        // 历史数据里带「艾宾浩斯」等成人术语，展示时统一白话化
+        const detail = String(t.detail || '').replace('艾宾浩斯第', '第');
+        return Object.assign({}, t, { date: util.formatDate(t.created_at), detail: detail });
       });
       that.setData({
         loading: false,
@@ -177,7 +179,7 @@ export default createPage({
         .then(function (r) {
           that.setData({ sheetShow: false });
           that.load();
-          uni.showModal({ title: '复习已记录', content: r.detail || '掌握度已更新', showCancel: false });
+          uni.showModal({ title: '复习已记录', content: r.detail || '已记下这次复习', showCancel: false });
         }).catch(function () { util.toast('提交失败'); });
     }
   },
@@ -207,27 +209,27 @@ export default createPage({
 </script>
 
 <style>
-.breadcrumb { font-size: 21rpx; color: #8A93A6; margin-bottom: 20rpx; }
+.breadcrumb { font-size: 24rpx; color: #8A93A6; margin-bottom: 20rpx; }
 .qtitle { font-size: 27rpx; line-height: 1.8; color: #252C40; }
 .ansbox { display: flex; gap: 18rpx; margin-top: 24rpx; }
-.ansbox .ab { flex: 1; border-radius: 20rpx; padding: 18rpx 20rpx; font-size: 22rpx; min-width: 0; }
-.ansbox .lab { font-size: 20rpx; font-weight: 700; margin-bottom: 8rpx;
+.ansbox .ab { flex: 1; border-radius: 20rpx; padding: 18rpx 20rpx; font-size: 24rpx; min-width: 0; }
+.ansbox .lab { font-size: 24rpx; font-weight: 700; margin-bottom: 8rpx;
               display: flex; align-items: center; gap: 6rpx; }
 .ansbox .w { background: #FFF0EF; border: 2rpx solid #FFDAD7; color: #B63B36; }
 .ansbox .r { background: #EAF8F2; border: 2rpx solid #CFEEDF; color: #187A57; }
 .analyse { background: #F8F9FD; border-radius: 20rpx; padding: 22rpx; }
-.step { display: flex; gap: 14rpx; margin-bottom: 16rpx; font-size: 23rpx;
+.step { display: flex; gap: 14rpx; margin-bottom: 16rpx; font-size: 24rpx;
         line-height: 1.75; color: #4B546B; }
 .step:last-child { margin-bottom: 0; }
 .sn { width: 34rpx; height: 34rpx; border-radius: 50%; background: #EEF1FF; color: #4B63F0;
-      font-size: 20rpx; display: flex; align-items: center; justify-content: center;
+      font-size: 24rpx; display: flex; align-items: center; justify-content: center;
       flex: 0 0 34rpx; font-weight: 700; }
 .note-box { border: 2rpx dashed #CFD7EA; border-radius: 20rpx; padding: 20rpx;
-            font-size: 23rpx; color: #7A849A; background: #FBFCFF; min-height: 80rpx; }
+            font-size: 24rpx; color: #7A849A; background: #FBFCFF; min-height: 80rpx; }
 .timeline { position: relative; padding-left: 36rpx; }
 .timeline::before { content: ""; position: absolute; left: 10rpx; top: 10rpx; bottom: 10rpx;
                     width: 3rpx; background: #E3E8F3; }
-.tl-item { position: relative; margin-bottom: 22rpx; font-size: 23rpx; }
+.tl-item { position: relative; margin-bottom: 22rpx; font-size: 24rpx; }
 .tl-item:last-child { margin-bottom: 0; }
 .tl-item::before { content: ""; position: absolute; left: -33rpx; top: 10rpx;
                    width: 16rpx; height: 16rpx; border-radius: 50%; background: #fff;

@@ -110,11 +110,11 @@
     <view v-if="selectShow" class="sel-mask">
       <view class="sel-panel">
         <view class="sel-top">
-          <text class="st-side" @click="clearAllBoxes">清空全部</text>
-          <text class="st-title">裁剪题目 · 第 {{ selPage + 1 }}/{{ pending.length }} 页</text>
+          <text class="st-side" @click="toggleSelMore">{{ selMore ? '收起' : '更多' }}</text>
+          <text class="st-title">框住题目 · 第 {{ selPage + 1 }}/{{ pending.length }} 页</text>
           <text class="st-done" @click="finishSelect">完成</text>
         </view>
-        <view class="sel-tip">在题目上拖拽裁出区域，一框 = 一张小图；点框可选中，多个框可合并成一道题</view>
+        <view class="sel-tip">在题目上拖一个框，框住几道就识别几道</view>
         <view class="sel-stage">
           <image class="sel-img" :src="selImg" mode="aspectFit" />
           <view class="sel-overlay" :style="overlayStyle"
@@ -134,13 +134,14 @@
           <text class="sp-info">已裁 {{ selBoxCount }} 块 · 合并后 {{ selQuestionCount }} 道题</text>
           <text :class="['sp-btn', (selPage >= pending.length - 1 ? 'off' : '')]" @click="goSelPage" data-step="1">下一页</text>
         </view>
-        <view class="sel-tools">
+        <view v-if="selMore" class="sel-tools">
           <text @click="undoBox">撤销</text>
           <text @click="clearBoxes">清空本页</text>
           <text @click="removeActive">删除选中</text>
           <text :class="activeBoxIds.length >= 2 ? '' : 'off'" @click="mergeActive">合并为一题</text>
+          <text @click="clearAllBoxes">清空全部</text>
         </view>
-        <view class="sel-foot">裁剪完成后回到相机页，点「开始识别」只上传裁出的题目小图</view>
+        <view class="sel-foot">框好后点「完成」，再点「开始识别」</view>
       </view>
     </view>
     <!-- 小程序端裁剪用的离屏画布（H5 用内存 Canvas，无需 DOM） -->
@@ -215,6 +216,7 @@ export default {
       pending: [],          // [{ id, path, name, preview, boxes: [] }]
       // 裁剪浮层状态
       selectShow: false,
+      selMore: false,       // 裁剪浮层的高级操作默认收起
       selPage: 0,
       selImg: '',
       imgW: 0, imgH: 0,
@@ -398,6 +400,7 @@ export default {
       this.selPage = i;
       this.activeBoxIds = [];
       this.drag = null;
+      this.selMore = false;
       this.selectShow = true;
       const self = this;
       this.$nextTick(function () {
@@ -418,6 +421,7 @@ export default {
 
     /** 底部引导按钮：直接打开第 1 页的裁剪浮层 */
     openSelectFirst() { this.openSelect(0); },
+    toggleSelMore() { this.selMore = !this.selMore; },
 
     /** 读取当前页图片真实尺寸，并测量舞台；两者决定 aspectFit 显示矩形 */
     loadSelImage() {
@@ -770,7 +774,7 @@ export default {
 .cam-placeholder { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
                    background: linear-gradient(160deg, #1B2030, #0E1016);
                    display: flex; flex-direction: column; align-items: center; justify-content: center;
-                   gap: 20rpx; color: rgba(255,255,255,.5); font-size: 22rpx; text-align: center; padding: 0 80rpx; }
+                   gap: 20rpx; color: rgba(255,255,255,.5); font-size: 24rpx; text-align: center; padding: 0 80rpx; }
 .cam-placeholder .ic { opacity: .5; }
 /* #ifdef H5 */
 /* H5 无实时取景：用等高的引导区替换模拟试卷框，保持与 MP 一致的布局节奏 */
@@ -781,15 +785,15 @@ export default {
           width: 100%; padding: 80rpx 30rpx; border: 4rpx dashed rgba(255,208,138,.45);
           border-radius: 28rpx; cursor: pointer; }
 .h5-title { font-size: 28rpx; color: #fff; font-weight: 600; }
-.h5-sub { font-size: 21rpx; color: rgba(255,255,255,.45); }
+.h5-sub { font-size: 24rpx; color: rgba(255,255,255,.45); }
 /* #endif */
 
 .cam-top { height: 96rpx; display: flex; align-items: center; justify-content: space-between;
            padding: 0 32rpx; position: relative; z-index: 2; }
 .ct-l { display: flex; align-items: center; gap: 10rpx; min-width: 140rpx; }
-.ct-txt { font-size: 21rpx; opacity: .8; }
+.ct-txt { font-size: 24rpx; opacity: .8; }
 .ct-title { font-size: 26rpx; font-weight: 600; }
-.cam-tip { text-align: center; color: rgba(255,255,255,.7); font-size: 22rpx; position: relative; z-index: 2; }
+.cam-tip { text-align: center; color: rgba(255,255,255,.7); font-size: 24rpx; position: relative; z-index: 2; }
 
 .cam-frame { position: relative; margin: 32rpx 40rpx; height: 700rpx; border-radius: 16rpx; z-index: 2; }
 .cam-frame.compact { height: 380rpx; margin: 20rpx 40rpx; }
@@ -801,14 +805,14 @@ export default {
 .paper { position: absolute; inset: 32rpx 24rpx; background: #F7F7F4; border-radius: 6rpx;
          transform: rotate(-1.5deg); padding: 32rpx 28rpx; box-shadow: 0 16rpx 56rpx rgba(0,0,0,.4);
          color: #3A3A3A; overflow: hidden; }
-.pt { font-size: 20rpx; text-align: center; font-weight: 700; margin-bottom: 18rpx; letter-spacing: 2rpx; }
+.pt { font-size: 24rpx; text-align: center; font-weight: 700; margin-bottom: 18rpx; letter-spacing: 2rpx; }
 .pl { height: 10rpx; background: #D9D9D5; border-radius: 6rpx; margin-bottom: 14rpx; }
 .pl.s { width: 72%; } .pl.m { width: 88%; } .pl.xs { width: 45%; }
-.pq { margin: 22rpx 0 12rpx; font-size: 19rpx; font-weight: 700; }
+.pq { margin: 22rpx 0 12rpx; font-size: 24rpx; font-weight: 700; }
 .paper-block { background: rgba(75,99,240,.13); border: 3rpx dashed rgba(120,150,255,.9);
                border-radius: 8rpx; padding: 16rpx; margin-top: 16rpx; position: relative; }
 .paper-block .badge { position: absolute; top: -18rpx; left: 12rpx; background: #4B63F0;
-                      color: #fff; font-size: 15rpx; padding: 2rpx 10rpx; border-radius: 6rpx; }
+                      color: #fff; font-size: 22rpx; padding: 2rpx 10rpx; border-radius: 6rpx; }
 .bl { height: 8rpx; background: #C9CCD6; border-radius: 4rpx; margin-bottom: 10rpx; }
 .bl.short { width: 80%; } .bl.xshort { width: 55%; }
 
@@ -817,30 +821,30 @@ export default {
                background: rgba(255,255,255,.08); border: 2rpx solid rgba(255,208,138,.28);
                position: relative; z-index: 3; }
 .pb-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14rpx; }
-.pb-title { font-size: 21rpx; color: rgba(255,255,255,.85); }
-.pb-clear { font-size: 21rpx; color: #FFB4A8; padding: 4rpx 8rpx; }
+.pb-title { font-size: 24rpx; color: rgba(255,255,255,.85); }
+.pb-clear { font-size: 24rpx; color: #FFB4A8; padding: 4rpx 8rpx; }
 .pb-scroll { width: 100%; white-space: nowrap; }
 .pb-row { display: inline-flex; align-items: center; gap: 16rpx; }
 .pb-item { position: relative; width: 116rpx; height: 146rpx; flex: 0 0 116rpx; }
 .pb-thumb { width: 116rpx; height: 146rpx; border-radius: 10rpx; background: #2A2F3E;
             border: 2rpx solid rgba(255,255,255,.18); }
 .pb-no { position: absolute; left: 6rpx; top: 6rpx; min-width: 30rpx; height: 30rpx;
-         border-radius: 15rpx; background: #4B63F0; color: #fff; font-size: 19rpx;
+         border-radius: 15rpx; background: #4B63F0; color: #fff; font-size: 24rpx;
          text-align: center; line-height: 30rpx; }
 .pb-del { position: absolute; right: -6rpx; top: -8rpx; width: 36rpx; height: 36rpx;
           border-radius: 18rpx; background: rgba(0,0,0,.75); color: #fff; font-size: 26rpx;
           text-align: center; line-height: 34rpx; }
 .pb-badge { position: absolute; left: 6rpx; top: 34rpx; padding: 2rpx 8rpx; border-radius: 8rpx;
-            background: #FFD08A; color: #241A08; font-size: 17rpx; font-weight: 700; }
+            background: #FFD08A; color: #241A08; font-size: 22rpx; font-weight: 700; }
 .pb-ops { position: absolute; left: 4rpx; right: 4rpx; bottom: 4rpx; display: flex; gap: 4rpx; }
 .pb-op { flex: 1; text-align: center; padding: 5rpx 0; border-radius: 8rpx;
-         background: rgba(0,0,0,.78); color: #E9ECF5; font-size: 18rpx; line-height: 1.2; }
+         background: rgba(0,0,0,.78); color: #E9ECF5; font-size: 22rpx; line-height: 1.2; }
 .pb-op.main { background: #FFD08A; color: #241A08; font-weight: 700; }
 .pb-add { width: 116rpx; height: 146rpx; flex: 0 0 116rpx; border-radius: 10rpx;
           border: 3rpx dashed rgba(255,208,138,.55); display: flex; flex-direction: column;
           align-items: center; justify-content: center; gap: 8rpx; color: #FFD08A; }
 .pa-plus { font-size: 44rpx; line-height: 44rpx; }
-.pa-txt { font-size: 19rpx; }
+.pa-txt { font-size: 24rpx; }
 
 .cam-modes { display: flex; align-items: center; justify-content: center; gap: 40rpx;
              color: rgba(255,255,255,.6); font-size: 24rpx; padding: 8rpx 0 24rpx;
@@ -854,30 +858,30 @@ export default {
            box-shadow: 0 0 0 10rpx rgba(255,255,255,.22);
            display: flex; align-items: center; justify-content: center; }
 .shutter-inner { width: 116rpx; height: 116rpx; border-radius: 50%; background: #fff; }
-.shutter-label { font-size: 20rpx; color: rgba(255,255,255,.75); letter-spacing: 2rpx; }
+.shutter-label { font-size: 24rpx; color: rgba(255,255,255,.75); letter-spacing: 2rpx; }
 /* 小程序端：相册 + 快门左右对称，相册是唯一选图入口 */
 .cam-bottom.mp { flex-direction: row; justify-content: space-between; gap: 0;
                  padding: 0 68rpx; height: 180rpx; }
 .cam-album { width: 96rpx; height: 96rpx; border-radius: 50%; background: rgba(255,255,255,.12);
              display: flex; flex-direction: column; align-items: center; justify-content: center;
-             gap: 2rpx; font-size: 17rpx; color: rgba(255,255,255,.85); }
+             gap: 2rpx; font-size: 22rpx; color: rgba(255,255,255,.85); }
 .cam-album.ghost { background: transparent; }
 
 .cam-actions { padding: 0 40rpx calc(28rpx + env(safe-area-inset-bottom)); position: relative; z-index: 2; }
-.start-btn { height: 88rpx; border-radius: 44rpx; background: #FFD08A; color: #241A08;
-             font-size: 27rpx; font-weight: 700; display: flex; align-items: center;
+.start-btn { height: 96rpx; border-radius: 48rpx; background: #FFD08A; color: #241A08;
+             font-size: 30rpx; font-weight: 700; display: flex; align-items: center;
              justify-content: center; }
 .start-btn.busy { opacity: .7; }
 /* 无图时只给一句占位说明，绝不做成可点按钮（避免第二个相册入口） */
 .start-tip { height: 88rpx; display: flex; align-items: center; justify-content: center;
-             font-size: 22rpx; color: rgba(255,255,255,.42); }
+             font-size: 24rpx; color: rgba(255,255,255,.42); }
 .select-cta { display: flex; align-items: center; gap: 10rpx; margin-bottom: 14rpx;
               padding: 16rpx 20rpx; border-radius: 16rpx;
               background: rgba(255,208,138,.14); border: 2rpx solid rgba(255,208,138,.45); }
 .sc-ic { color: #FFD08A; font-size: 24rpx; }
-.sc-txt { flex: 1; color: #FFE6BF; font-size: 21rpx; line-height: 1.4; }
-.sc-go { color: #FFD08A; font-size: 22rpx; font-weight: 700; }
-.cam-hint { text-align: center; color: rgba(255,255,255,.45); font-size: 20rpx; margin-top: 14rpx; }
+.sc-txt { flex: 1; color: #FFE6BF; font-size: 24rpx; line-height: 1.4; }
+.sc-go { color: #FFD08A; font-size: 24rpx; font-weight: 700; }
+.cam-hint { text-align: center; color: rgba(255,255,255,.45); font-size: 24rpx; margin-top: 14rpx; }
 
 /* 裁剪浮层 */
 .sel-mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9999;
@@ -885,10 +889,10 @@ export default {
 .sel-panel { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; }
 .sel-top { height: 96rpx; flex: 0 0 96rpx; display: flex; align-items: center;
            justify-content: space-between; padding: 0 28rpx; }
-.st-side { font-size: 23rpx; color: #FFB4A8; min-width: 140rpx; }
+.st-side { font-size: 24rpx; color: rgba(255,255,255,.75); min-width: 140rpx; }
 .st-done { font-size: 25rpx; font-weight: 700; color: #FFD08A; min-width: 140rpx; text-align: right; }
 .st-title { font-size: 26rpx; font-weight: 600; }
-.sel-tip { font-size: 20rpx; color: rgba(255,255,255,.62); padding: 0 28rpx 12rpx; line-height: 1.5; }
+.sel-tip { font-size: 24rpx; color: rgba(255,255,255,.62); padding: 0 28rpx 12rpx; line-height: 1.5; }
 .sel-stage { position: relative; width: 100%; height: 56vh; flex: 0 0 56vh; background: #171B28; }
 .sel-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .sel-overlay { position: absolute; border: 2rpx solid rgba(255,255,255,.22); box-sizing: border-box;
@@ -898,22 +902,22 @@ export default {
 .sel-box.active { border-color: #6E86FF; background: rgba(75,99,240,.25); }
 .sel-box.drawing { border-style: dashed; background: rgba(255,208,138,.08); }
 .sb-no { position: absolute; left: -4rpx; top: -34rpx; min-width: 34rpx; height: 34rpx;
-         border-radius: 17rpx; background: #FFD08A; color: #241A08; font-size: 20rpx;
+         border-radius: 17rpx; background: #FFD08A; color: #241A08; font-size: 24rpx;
          font-weight: 700; text-align: center; line-height: 34rpx; }
 .sel-box.active .sb-no { background: #6E86FF; color: #fff; }
 .sb-del { position: absolute; right: -16rpx; top: -18rpx; width: 36rpx; height: 36rpx;
           border-radius: 18rpx; background: rgba(0,0,0,.8); color: #fff; font-size: 26rpx;
           text-align: center; line-height: 34rpx; }
 .sel-pager { display: flex; align-items: center; justify-content: space-between;
-             padding: 20rpx 28rpx 8rpx; font-size: 22rpx; }
+             padding: 20rpx 28rpx 8rpx; font-size: 24rpx; }
 .sp-btn { color: #FFD08A; min-width: 130rpx; }
 .sp-btn.off { color: rgba(255,255,255,.25); }
 .sp-info { color: rgba(255,255,255,.75); }
-.sel-tools { display: flex; justify-content: space-between; gap: 10rpx; padding: 12rpx 28rpx 8rpx; }
-.sel-tools text { flex: 1; text-align: center; font-size: 21rpx; padding: 16rpx 0;
+.sel-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10rpx; padding: 12rpx 28rpx 8rpx; }
+.sel-tools text { flex: 1; text-align: center; font-size: 24rpx; padding: 16rpx 0;
                   border-radius: 12rpx; background: rgba(255,255,255,.1); color: #fff; }
 .sel-tools text.off { color: rgba(255,255,255,.32); background: rgba(255,255,255,.05); }
-.sel-foot { text-align: center; font-size: 19rpx; color: rgba(255,255,255,.4);
+.sel-foot { text-align: center; font-size: 24rpx; color: rgba(255,255,255,.4);
             padding: 8rpx 28rpx calc(16rpx + env(safe-area-inset-bottom)); }
 .crop-canvas { position: fixed; left: -9999px; top: -9999px; z-index: -1; }
 </style>

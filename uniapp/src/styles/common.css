@@ -45,7 +45,7 @@ button::after, uni-button::after { border: 0; }
 .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24rpx; }
 .card-title { font-size: 29rpx; font-weight: 700; display: flex; align-items: center; gap: 14rpx; }
 .card-title .bar { width: 6rpx; height: 28rpx; border-radius: 4rpx; background: var(--primary); display: block; }
-.card-more { font-size: 23rpx; color: var(--sub); display: flex; align-items: center; gap: 4rpx; }
+.card-more { font-size: 24rpx; color: var(--sub); display: flex; align-items: center; gap: 4rpx; }
 
 .row { display: flex; align-items: center; }
 .between { justify-content: space-between; }
@@ -54,7 +54,7 @@ button::after, uni-button::after { border: 0; }
 .gap12 { gap: 24rpx; }
 .muted { color: var(--sub); }
 .small { font-size: 24rpx; }
-.tiny { font-size: 21rpx; }
+.tiny { font-size: 24rpx; }
 .bold { font-weight: 700; }
 .center { text-align: center; }
 .ell1 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -62,14 +62,14 @@ button::after, uni-button::after { border: 0; }
 .divider { height: 2rpx; background: var(--line); margin: 24rpx 0; }
 
 .chip { display: inline-flex; align-items: center; padding: 10rpx 22rpx; border-radius: 40rpx;
-        background: #F2F4F9; color: #69738A; font-size: 23rpx; white-space: nowrap; }
+        background: #F2F4F9; color: #69738A; font-size: 24rpx; white-space: nowrap; }
 .chip.on { background: var(--primary); color: #fff; font-weight: 600; box-shadow: 0 4rpx 16rpx rgba(75,99,240,.28); }
 .chip.soft { background: var(--primary-l); color: var(--primary); font-weight: 600; }
 .chip-row { display: flex; gap: 14rpx; overflow-x: auto; white-space: nowrap; padding: 4rpx 0 8rpx; }
 .chip-row::-webkit-scrollbar { display: none; }
 
 .tag { display: inline-flex; align-items: center; padding: 5rpx 14rpx; border-radius: 10rpx;
-       font-size: 21rpx; line-height: 1.4; white-space: nowrap; }
+       font-size: 24rpx; line-height: 1.4; white-space: nowrap; }
 .tag.blue { background: var(--primary-l); color: var(--primary); }
 .tag.red { background: var(--red-l); color: var(--red); }
 .tag.amber { background: var(--amber-l); color: #C8860F; }
@@ -81,12 +81,12 @@ button::after, uni-button::after { border: 0; }
 
 .btn { display: flex; align-items: center; justify-content: center; gap: 12rpx;
        height: 80rpx; border-radius: 24rpx; background: var(--primary); color: #fff;
-       font-size: 27rpx; font-weight: 600; width: 100%;
+       font-size: 30rpx; font-weight: 600; width: 100%;
        box-shadow: 0 8rpx 24rpx rgba(75,99,240,.25); }
 .btn.ghost { background: #fff; color: var(--primary); border: 2rpx solid #D9E0FF; box-shadow: none; }
 .btn.gray { background: #F2F4F9; color: #616B80; box-shadow: none; }
 .btn.orange { background: linear-gradient(135deg,#FF9A4D,#FF6B3D); box-shadow: 0 8rpx 24rpx rgba(255,120,60,.32); }
-.btn.sm { height: 64rpx; font-size: 24rpx; border-radius: 18rpx; width: auto; padding: 0 28rpx; }
+.btn.sm { height: 72rpx; font-size: 28rpx; border-radius: 18rpx; width: auto; padding: 0 30rpx; }
 .btn[disabled] { opacity: .5; }
 
 .floatbar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff;
@@ -104,7 +104,7 @@ button::after, uni-button::after { border: 0; }
 .stat-strip .s { flex: 1; text-align: center; border-right: 2rpx solid var(--line); }
 .stat-strip .s:last-child { border: 0; }
 .stat-strip .v { font-size: 34rpx; font-weight: 700; }
-.stat-strip .l { font-size: 20rpx; color: var(--sub); margin-top: 2rpx; }
+.stat-strip .l { font-size: 24rpx; color: var(--sub); margin-top: 2rpx; }
 
 .mcard { background: #fff; border-radius: 28rpx; padding: 24rpx; margin-bottom: 20rpx;
          box-shadow: var(--shadow); display: flex; gap: 20rpx; }
@@ -112,7 +112,7 @@ button::after, uni-button::after { border: 0; }
 .mcard .stem { font-size: 25rpx; line-height: 1.55; color: #2A3247; margin-bottom: 16rpx; }
 .mcard .meta { display: flex; align-items: center; justify-content: space-between;
                margin-top: 18rpx; padding-top: 16rpx; border-top: 2rpx solid var(--line);
-               font-size: 21rpx; color: var(--mute); }
+               font-size: 24rpx; color: var(--mute); }
 
 .pbar { height: 12rpx; border-radius: 12rpx; background: #F0F2F8; overflow: hidden; }
 .pbar .fill { display: block; height: 100%; border-radius: 12rpx; }
@@ -126,13 +126,13 @@ button::after, uni-button::after { border: 0; }
          border-radius: 40rpx 40rpx 0 0; padding: 32rpx 32rpx calc(48rpx + env(safe-area-inset-bottom));
          z-index: 1001; max-height: 76vh; overflow-y: auto; }
 .sheet-title { font-size: 28rpx; font-weight: 700; text-align: center; }
-.sheet-sub { font-size: 22rpx; color: var(--sub); text-align: center; margin: 8rpx 0 28rpx; }
+.sheet-sub { font-size: 24rpx; color: var(--sub); text-align: center; margin: 8rpx 0 28rpx; }
 .sheet-opt { display: block; width: 100%; text-align: left; padding: 20rpx 24rpx;
              background: #F7F8FC; border-radius: 18rpx; font-size: 25rpx; margin-bottom: 14rpx; }
 .sheet-opt.on { background: var(--primary-l); color: var(--primary); font-weight: 600; }
 
-.toast-line { font-size: 22rpx; color: var(--sub); }
-.safe-tip { font-size: 20rpx; color: var(--mute); text-align: center; padding: 32rpx 0; }
+.toast-line { font-size: 24rpx; color: var(--sub); }
+.safe-tip { font-size: 24rpx; color: var(--mute); text-align: center; padding: 32rpx 0; }
 
 /* ---- 自定义 TabBar（双端统一，替代原生 tabBar 以保留中间凸起拍照按钮）---- */
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
@@ -142,7 +142,7 @@ button::after, uni-button::after { border: 0; }
           display: flex; align-items: flex-start; padding-top: 12rpx;
           box-shadow: 0 -8rpx 28rpx rgba(30,45,90,.05); }
 .tabbar .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-               gap: 4rpx; font-size: 20rpx; color: #9AA3B5; padding-top: 6rpx; height: 100rpx; }
+               gap: 4rpx; font-size: 24rpx; color: #9AA3B5; padding-top: 6rpx; height: 100rpx; }
 .tabbar .tab.on { color: #4B63F0; font-weight: 600; }
 .tabbar .tab-mid { flex: 0 0 112rpx; }
 .tabbar .ic { width: 42rpx; height: 42rpx; flex-basis: 42rpx; }
@@ -153,17 +153,17 @@ button::after, uni-button::after { border: 0; }
                border: 8rpx solid #fff; box-shadow: 0 10rpx 28rpx rgba(255,120,60,.4); }
 .tabbar .fab .ic { width: 50rpx; height: 50rpx; flex-basis: 50rpx; }
 .tabbar .fab-label { position: absolute; left: 50%; top: 76rpx; transform: translateX(-50%);
-                     font-size: 20rpx; color: #9AA3B5; white-space: nowrap; z-index: 31; }
+                     font-size: 24rpx; color: #9AA3B5; white-space: nowrap; z-index: 31; }
 
 /* ---- 题目原图（几何图 / 函数图像 / 表格无法转成文字，必须原样保留）---- */
 .qimg-wrap { margin-bottom: 18rpx; }
 .qimg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10rpx; }
-.qimg-flag { font-size: 20rpx; color: #7B86A0; background: #F2F4F9;
+.qimg-flag { font-size: 24rpx; color: #7B86A0; background: #F2F4F9;
              border-radius: 10rpx; padding: 6rpx 12rpx; }
 .qimg-flag.fig { color: #7B5CF0; background: #F5F1FF; font-weight: 600; }
 .qimg-flag.cross { color: #B26A00; background: #FFF4E3; font-weight: 600; }
 .qimg-tip.cross { color: #7B5CF0; }
-.qimg-link { font-size: 20rpx; color: #4B63F0; padding: 6rpx 8rpx; }
+.qimg-link { font-size: 24rpx; color: #4B63F0; padding: 6rpx 8rpx; }
 .qimg { display: block; width: 100%; border-radius: 16rpx;
         border: 2rpx solid #EDF0F6; background: #F7F8FC; }
-.qimg-tip { font-size: 19rpx; color: #C8860F; margin-top: 8rpx; }
+.qimg-tip { font-size: 24rpx; color: #C8860F; margin-top: 8rpx; }

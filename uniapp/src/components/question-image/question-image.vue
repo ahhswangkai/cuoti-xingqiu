@@ -69,8 +69,8 @@ export default {
       return this.hasFigure ? '含图形 · 已保留题目原图' : '题目原图';
     },
     tipText() {
-      if (this.scope === 'crop_only_multi') return '你裁出的多块小图已拼成一道题；整页原图未上传';
-      if (this.scope === 'crop_only') return '这就是你裁出的题目小图，整页原图未上传';
+      if (this.scope === 'crop_only_multi') return '几块小图拼成了一道题';
+      if (this.scope === 'crop_only') return '这就是你框出来的题目';
       if (this.scope === 'selection_cross_page') {
         return '你圈选的多个区域已拼成一道题；点「查看整卷」可核对原始页面';
       }

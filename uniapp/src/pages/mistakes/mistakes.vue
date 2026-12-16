@@ -3,10 +3,12 @@
   <view class="page-wrap has-tabbar">
     <view class="searchbar">
       <view class="ic ic-search"></view>
-      <input placeholder="搜索题目、知识点或试卷名" :value="keyword" @input="onSearch" @confirm="doSearch" confirm-type="search" />
+      <input placeholder="搜一搜题目" :value="keyword" @input="onSearch" @confirm="doSearch" confirm-type="search" />
       <view class="sbtn" @click="doSearch">搜索</view>
+      <view :class="['sbtn', 'filter-btn', (filterOpen ? 'on' : '')]" @click="toggleFilter">筛选</view>
     </view>
   
+    <template v-if="filterOpen">
     <scroll-view scroll-x="" class="chip-row">
       <template v-for="(item, index) in subjectChips" :key="item.id">
         <view :class="['chip', (subjectIndex === index ? 'on' : '')]" @click="onSubject" :data-idx="index">{{item.name}}</view>
@@ -32,6 +34,7 @@
       <view class="f" @click="openFilter" data-type="source">{{filterLabels.source}} <view class="ic ic-right ic-sm"></view></view>
       <view class="f" @click="openFilter" data-type="sort">{{filterLabels.sort}} <view class="ic ic-right ic-sm"></view></view>
     </view>
+    </template>
   
     <view class="result-line row between">
       <text>共 {{total}} 条结果</text>
@@ -45,7 +48,7 @@
       <text class="pt main" @click="goExportWithIds">去组卷打印</text>
     </view>
   
-    <view v-for="(item, index) in items" :key="item.id"
+    <view v-for="(item, index) in visibleItems" :key="item.id"
           :class="['mcard', (selectMode ? 'pickable' : ''), (selected[item.id] ? 'picked' : '')]"
           @click="onCardTap" :data-id="item.id">
       <view v-if="selectMode" :class="['pk', (selected[item.id] ? 'on' : '')]">{{selected[item.id] ? '✓' : ''}}</view>
@@ -74,9 +77,10 @@
       </view>
     </view>
   
+    <view v-if="items.length > shown" class="btn ghost more-btn" @click="showMore">再看几题（还有 {{items.length - shown}} 题）</view>
     <view v-if="!loading && items.length === 0" class="empty">没有符合条件的错题，换个筛选试试</view>
     <view class="btn ghost" style="margin-top:16rpx" @click="goCamera"><view class="ic ic-plus-on ic-sm"></view>继续录入错题</view>
-    <view class="safe-tip">下拉可刷新 · 数据由 /api/mistakes 提供</view>
+    
   </view>
   
   <view v-if="sheetShow" class="sheet-mask" @click="closeSheet"></view>
@@ -125,7 +129,7 @@ export default createPage({
     sheetShow: false, sheetTitle: '', sheetOptions: [], sheetType: '',
     filterState: { kp: '', kpId: 0, cause: '', source: '', paperId: 0, days: 0 },
     sourceOptions: FILTERS.source.options.slice(), paperByLabel: {},
-    selectMode: false, selected: {},
+    selectMode: false, selected: {}, filterOpen: false, shown: 5,
   },
 
   computed: {
@@ -133,6 +137,8 @@ export default createPage({
       const s = this.selected || {};
       return Object.keys(s).filter(function (k) { return !!s[k]; }).length;
     },
+    // 默认只看 5 条，避免一屏铺满 15 条；点「再看几题」逐步展开
+    visibleItems() { return (this.items || []).slice(0, this.shown); },
   },
 
   onLoad: function () { this.load(); this.loadPapers(); },
@@ -178,7 +184,7 @@ export default createPage({
       const c = d.counts || {};
       const countTotal = (c['未掌握'] || 0) + (c['巩固中'] || 0) + (c['已掌握'] || 0);
       that.setData({ loading: false, items: items, counts: c, countTotal: countTotal,
-                     total: d.total || items.length });
+                     total: d.total || items.length, shown: 5 });
       if (cb) cb();
     }).catch(function () {
       that.setData({ loading: false });
@@ -256,6 +262,8 @@ export default createPage({
   goCamera: function () { uni.navigateTo({ url: '/pages/camera/camera' }); },
 
   /** 批量选择：勾选若干错题后带 ids 跳到组卷页，可继续增减题目再打印 */
+  toggleFilter: function () { this.setData({ filterOpen: !this.filterOpen }); },
+  showMore: function () { this.setData({ shown: this.shown + 5 }); },
   toggleSelectMode: function () {
     if (this.selectMode) this.setData({ selectMode: false, selected: {} });
     else this.setData({ selectMode: true });
@@ -269,7 +277,7 @@ export default createPage({
   },
   selectAllVisible: function () {
     const s = Object.assign({}, this.selected || {});
-    (this.items || []).forEach(function (m) { s[String(m.id)] = true; });
+    (this.visibleItems || []).forEach(function (m) { s[String(m.id)] = true; });
     this.setData({ selected: s });
   },
   clearSelected: function () { this.setData({ selected: {} }); },
@@ -283,27 +291,30 @@ export default createPage({
 </script>
 
 <style>
-.sbtn { border-left: 2rpx solid #EDF0F6; padding-left: 20rpx; font-size: 23rpx; color: #4B63F0; }
+.sbtn { border-left: 2rpx solid #EDF0F6; padding-left: 20rpx; font-size: 24rpx; color: #4B63F0; }
+.filter-btn { padding-right: 4rpx; color: #6B7488; }
+.filter-btn.on { color: #4B63F0; font-weight: 700; }
+.more-btn { margin-top: 16rpx; font-weight: 600; }
 .filter-row { display: flex; gap: 12rpx; margin-bottom: 20rpx; }
 .filter-row .f { flex: 1; background: #fff; border-radius: 18rpx; padding: 14rpx 4rpx;
-                 text-align: center; font-size: 21rpx; color: #606B82;
+                 text-align: center; font-size: 24rpx; color: #606B82;
                  box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06);
                  display: flex; align-items: center; justify-content: center; gap: 4rpx; }
-.result-line { font-size: 21rpx; color: #B4BBC9; padding: 0 4rpx 12rpx; }
+.result-line { font-size: 24rpx; color: #B4BBC9; padding: 0 4rpx 12rpx; }
 .mcard .grow { flex: 1; min-width: 0; }
 .pick-link { color: var(--primary); font-weight: 600; }
 .pick-tools { position: sticky; top: 0; z-index: 12; display: flex; align-items: center; gap: 14rpx;
               background: #fff; border-radius: 18rpx; padding: 14rpx 16rpx; margin-bottom: 16rpx;
               box-shadow: 0 6rpx 20rpx rgba(31,45,92,.10); }
-.pick-tools .pt-n { font-size: 21rpx; color: var(--sub); margin-right: auto; white-space: nowrap; }
+.pick-tools .pt-n { font-size: 24rpx; color: var(--sub); margin-right: auto; white-space: nowrap; }
 .pick-tools .n { font-size: 28rpx; font-weight: 700; color: var(--primary); }
-.pick-tools .pt { font-size: 21rpx; color: var(--primary); white-space: nowrap; }
+.pick-tools .pt { font-size: 24rpx; color: var(--primary); white-space: nowrap; }
 .pick-tools .pt.main { background: var(--primary); color: #fff; border-radius: 14rpx; padding: 10rpx 18rpx; font-weight: 600; }
 .mcard.pickable { cursor: pointer; }
 .mcard.picked { border: 2rpx solid var(--primary); background: #FAFBFF; }
 .mcard .pk { flex: 0 0 36rpx; width: 36rpx; height: 36rpx; margin: 18rpx 0 0 4rpx;
              border: 2rpx solid #C9D1E4; border-radius: 10rpx; color: #fff;
-             display: flex; align-items: center; justify-content: center; font-size: 22rpx; }
+             display: flex; align-items: center; justify-content: center; font-size: 24rpx; }
 .mcard .pk.on { background: var(--primary); border-color: var(--primary); }
 .mthumb-row { display: flex; align-items: center; gap: 12rpx; margin: 10rpx 0 4rpx; }
 .mthumb { width: 96rpx; height: 72rpx; border-radius: 10rpx; background: #F2F3F7;
