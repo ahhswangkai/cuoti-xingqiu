@@ -28,7 +28,7 @@
     <view class="card">
       <view class="card-head"><view class="card-title"><view class="bar"></view>练习方式</view></view>
       <view class="entry" @click="openSheet" data-type="review">
-        <view class="ei" style="background:#EEF1FF"><view class="ic ic-refresh-on"></view></view>
+        <view class="ei" style="background:#FFEDE1"><view class="ic ic-refresh-on"></view></view>
         <view class="grow"><view class="et">错题再练</view><view class="ed">按提醒重做原来的错题，先不看答案</view></view>
         <view class="ic ic-right ic-sm"></view>
       </view>
@@ -50,7 +50,7 @@
         <view class="card-more" @click="openSheet" data-type="bank">看看报告 <view class="ic ic-right ic-sm"></view></view>
       </view>
       <view class="wk-stat">
-        <view><view class="v" style="color:#4B63F0">{{week.practiced || 0}}</view><view class="l">已练题目</view></view>
+        <view><view class="v" style="color:#D6561F">{{week.practiced || 0}}</view><view class="l">已练题目</view></view>
         <view><view class="v" style="color:#22B07D">{{week.accuracyText || '0%'}}</view><view class="l">正确率</view></view>
         <view><view class="v" style="color:#FF8A3D">{{weakCount}}</view><view class="l">要多练的</view></view>
         <view><view class="v">{{week.pending_review || 0}}</view><view class="l">待复习</view></view>
@@ -183,31 +183,31 @@ export default createPage({
 </script>
 
 <style>
-.ph { background: linear-gradient(120deg, #EEF1FF, #F6EEFF); border: 2rpx solid #E2E6FF;
+.ph { background: linear-gradient(120deg, #FFEDE1, #FFF3D9); border: 2rpx solid #FFE3CE;
       border-radius: 32rpx; padding: 28rpx; margin-bottom: 24rpx; }
-.ph-tag { display: inline-flex; align-items: center; gap: 6rpx; background: #4B63F0; color: #fff;
+.ph-tag { display: inline-flex; align-items: center; gap: 6rpx; background: #D6561F; color: #fff;
           font-size: 24rpx; padding: 6rpx 16rpx; border-radius: 40rpx; margin-bottom: 16rpx; }
 .ph-t { font-size: 30rpx; font-weight: 700; margin-bottom: 8rpx; }
-.ph-s { font-size: 24rpx; color: #77809A; line-height: 1.6; }
+.ph-s { font-size: 24rpx; color: #80746D; line-height: 1.6; }
 .ph-b { margin-top: 22rpx; display: flex; align-items: center; justify-content: space-between; }
 
 .grid2 { display: flex; flex-wrap: wrap; gap: 18rpx; }
 .kp-cell { width: calc(50% - 9rpx); background: #fff; border-radius: 24rpx; padding: 22rpx;
-           box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); box-sizing: border-box; }
+           box-shadow: 0 6rpx 20rpx rgba(198,126,78,.06); box-sizing: border-box; }
 .kp-cell .kn { font-size: 24rpx; font-weight: 600; margin-bottom: 14rpx; }
 .kp-cell .pbar { height: 10rpx; margin-bottom: 10rpx; }
-.kp-cell .ks { display: flex; justify-content: space-between; font-size: 24rpx; color: #8A93A6; }
+.kp-cell .ks { display: flex; justify-content: space-between; font-size: 24rpx; color: #8C817A; }
 
 .entry { display: flex; align-items: center; gap: 22rpx; padding: 22rpx 0;
-         border-bottom: 2rpx solid #EDF0F6; }
+         border-bottom: 2rpx solid #F7E9DC; }
 .entry:first-of-type { padding-top: 0; }
 .entry:last-of-type { border: 0; padding-bottom: 0; }
 .entry .ei { width: 72rpx; height: 72rpx; border-radius: 20rpx; flex: 0 0 72rpx;
              display: flex; align-items: center; justify-content: center; }
 .entry .et { font-size: 25rpx; font-weight: 600; }
-.entry .ed { font-size: 24rpx; color: #8A93A6; margin-top: 2rpx; }
+.entry .ed { font-size: 24rpx; color: #8C817A; margin-top: 2rpx; }
 .wk-stat { display: flex; justify-content: space-around; text-align: center; }
 .wk-stat .v { font-size: 34rpx; font-weight: 700; }
-.wk-stat .l { font-size: 24rpx; color: #8A93A6; }
-.bank-item { background: #F7F8FC; border-radius: 18rpx; padding: 20rpx; margin-bottom: 14rpx; }
+.wk-stat .l { font-size: 24rpx; color: #8C817A; }
+.bank-item { background: #FFF6EE; border-radius: 18rpx; padding: 20rpx; margin-bottom: 14rpx; }
 </style>

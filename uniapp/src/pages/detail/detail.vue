@@ -209,7 +209,7 @@ export default createPage({
 </script>
 
 <style>
-.breadcrumb { font-size: 24rpx; color: #8A93A6; margin-bottom: 20rpx; }
+.breadcrumb { font-size: 24rpx; color: #8C817A; margin-bottom: 20rpx; }
 .qtitle { font-size: 27rpx; line-height: 1.8; color: #252C40; }
 .ansbox { display: flex; gap: 18rpx; margin-top: 24rpx; }
 .ansbox .ab { flex: 1; border-radius: 20rpx; padding: 18rpx 20rpx; font-size: 24rpx; min-width: 0; }
@@ -221,7 +221,7 @@ export default createPage({
 .step { display: flex; gap: 14rpx; margin-bottom: 16rpx; font-size: 24rpx;
         line-height: 1.75; color: #4B546B; }
 .step:last-child { margin-bottom: 0; }
-.sn { width: 34rpx; height: 34rpx; border-radius: 50%; background: #EEF1FF; color: #4B63F0;
+.sn { width: 34rpx; height: 34rpx; border-radius: 50%; background: #FFEDE1; color: #D6561F;
       font-size: 24rpx; display: flex; align-items: center; justify-content: center;
       flex: 0 0 34rpx; font-weight: 700; }
 .note-box { border: 2rpx dashed #CFD7EA; border-radius: 20rpx; padding: 20rpx;
@@ -233,12 +233,12 @@ export default createPage({
 .tl-item:last-child { margin-bottom: 0; }
 .tl-item::before { content: ""; position: absolute; left: -33rpx; top: 10rpx;
                    width: 16rpx; height: 16rpx; border-radius: 50%; background: #fff;
-                   border: 4rpx solid #4B63F0; }
+                   border: 4rpx solid #D6561F; }
 .similar { display: flex; align-items: center; gap: 18rpx;
-           background: linear-gradient(120deg, #F5F1FF, #EEF1FF);
+           background: linear-gradient(120deg, #FFF0D9, #FFEDE1);
            border: 2rpx solid #E4E0FF; border-radius: 24rpx; padding: 24rpx; }
 .similar .si { width: 68rpx; height: 68rpx; border-radius: 20rpx; background: #fff;
                display: flex; align-items: center; justify-content: center; flex: 0 0 68rpx; }
-.edit-area { width: 100%; min-height: 160rpx; background: #F7F8FC; border-radius: 18rpx;
+.edit-area { width: 100%; min-height: 160rpx; background: #FFF6EE; border-radius: 18rpx;
              padding: 20rpx; font-size: 24rpx; line-height: 1.6; box-sizing: border-box; }
 </style>

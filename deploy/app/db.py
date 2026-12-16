@@ -279,7 +279,7 @@ def init_db(force=False):
 def _seed(c):
     c.executemany("INSERT INTO subjects(id,code,name,color) VALUES(?,?,?,?)", SUBJECTS)
     c.execute("""INSERT INTO users(id,openid,nickname,grade,textbook_version,daily_quota,quota_used,intervals)
-                 VALUES(1,'demo_openid_001','林同学','高二','人教版',10,4,'[1,3,7,15,30]')""")
+                 VALUES(1,'demo_openid_001','毛豆','高二','人教版',10,4,'[1,3,7,15,30]')""")
     c.executemany("""INSERT INTO knowledge_points(id,subject_id,parent_id,name,level,path,difficulty_base,related_ids)
                      VALUES(?,?,?,?,?,?,?,?)""",
                   [(a, b, d_, e, f, g, h, jdump(i2)) for a, b, d_, e, f, g, h, i2 in KP])

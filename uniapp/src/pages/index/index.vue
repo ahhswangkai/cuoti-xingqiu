@@ -21,7 +21,7 @@
   
     <view class="quick">
       <view class="q" @click="goCamera"><view class="qi" style="background:#FFF0E6"><view class="ic ic-camera-on"></view></view><text>拍照录题</text></view>
-      <view class="q" @click="goPractice"><view class="qi" style="background:#EEF1FF"><view class="ic ic-refresh-on"></view></view><text>错题再练</text></view>
+      <view class="q" @click="goPractice"><view class="qi" style="background:#E4F7EF"><view class="ic ic-refresh-on"></view></view><text>错题再练</text></view>
     </view>
   
     <view class="card">
@@ -57,7 +57,7 @@
         <view class="card-more">完整报告 <view class="ic ic-right ic-sm"></view></view>
       </view>
       <view class="wk-stat">
-        <view><view class="v" style="color:#4B63F0">{{week.practiced || 0}}</view><view class="l">练习题</view></view>
+        <view><view class="v" style="color:#D6561F">{{week.practiced || 0}}</view><view class="l">练习题</view></view>
         <view><view class="v" style="color:#22B07D">{{week.accuracyText || '0%'}}</view><view class="l">正确率</view></view>
         <view><view class="v" style="color:#FF8A3D">{{week.total_mistakes || 0}}</view><view class="l">累计错题</view></view>
         <view><view class="v">{{week.pending_review || 0}}</view><view class="l">待复习</view></view>
@@ -75,11 +75,12 @@
 import { createPage, ds, goTab } from '@/utils/page.js';
 import api from '@/utils/request.js';
 import util from '@/utils/util.js';
+import config from '@/config/index.js';
 
 export default createPage({
   data: {
     loading: true,
-    greeting: '下午好，林同学',
+    greeting: '下午好，' + config.NICKNAME,
     today: {},
     week: {},
     weak: [],
@@ -88,7 +89,7 @@ export default createPage({
 
   onLoad: function () {
     const h = new Date().getHours();
-    this.setData({ greeting: (h < 11 ? '早上好' : h < 18 ? '下午好' : '晚上好') + '，林同学' });
+    this.setData({ greeting: (h < 11 ? '早上好' : h < 18 ? '下午好' : '晚上好') + '，' + config.NICKNAME });
     this.load();
   },
   onShow: function () {
@@ -106,7 +107,7 @@ export default createPage({
       const weak = (d.weak_knowledge_points || []).map(function (w) {
         return Object.assign({}, w, {
           pct: Math.round((w.error_rate || 0) * 100),
-          color: w.error_rate >= 0.75 ? '#F5524C' : w.error_rate >= 0.6 ? '#F5A623' : '#4B63F0',
+          color: w.error_rate >= 0.75 ? '#F5524C' : w.error_rate >= 0.6 ? '#F5A623' : '#D6561F',
         });
       });
       const recent = (d.recent_mistakes || []).map(function (m) {
@@ -148,12 +149,17 @@ export default createPage({
 <style>
 .greet { padding: 16rpx 4rpx 24rpx; }
 .greet .h1 { font-size: 38rpx; font-weight: 700; }
-.greet .h2 { font-size: 24rpx; color: #8A93A6; margin-top: 6rpx; }
+.greet .h2 { font-size: 24rpx; color: #8C817A; margin-top: 6rpx; }
 
-.hero { background: linear-gradient(135deg, #546BF5, #7C5BEF); border-radius: 36rpx;
-        padding: 32rpx; color: #fff; display: flex; align-items: center;
-        justify-content: space-between; box-shadow: 0 16rpx 40rpx rgba(80,98,235,.28); margin-bottom: 28rpx; }
-.hero-l { flex: 1; }
+.hero { background: linear-gradient(135deg, #FFA45B, #FF6F6B); border-radius: 40rpx;
+        padding: 34rpx 32rpx; color: #fff; display: flex; align-items: center;
+        justify-content: space-between; box-shadow: 0 18rpx 40rpx rgba(255,107,61,.30);
+        margin-bottom: 28rpx; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; right: -60rpx; top: -90rpx;
+                width: 230rpx; height: 230rpx; border-radius: 50%; background: rgba(255,255,255,.13); }
+.hero::after { content: ''; position: absolute; right: 100rpx; bottom: -80rpx;
+               width: 150rpx; height: 150rpx; border-radius: 50%; background: rgba(255,255,255,.10); }
+.hero-l { flex: 1; position: relative; z-index: 1; }
 .hero .t { font-size: 24rpx; opacity: .88; }
 .hero .n { font-size: 58rpx; font-weight: 700; line-height: 1.2; margin: 6rpx 0 16rpx; }
 .hero .unit { font-size: 24rpx; font-weight: 400; opacity: .9; margin-left: 8rpx; }
@@ -162,14 +168,15 @@ export default createPage({
 .ring { width: 152rpx; height: 152rpx; border-radius: 50%; flex: 0 0 152rpx;
         border: 14rpx solid rgba(255,255,255,.25); border-top-color: #fff;
         border-right-color: #fff; transform: rotate(-45deg);
-        display: flex; flex-direction: column; align-items: center; justify-content: center; margin-left: 20rpx; }
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        margin-left: 20rpx; position: relative; z-index: 1; }
 .ring-num { font-size: 34rpx; font-weight: 700; transform: rotate(45deg); }
 .ring-cap { font-size: 22rpx; opacity: .9; transform: rotate(45deg); }
 
 .quick { display: flex; gap: 12rpx; margin-bottom: 28rpx; }
-.quick .q { flex: 1; background: #fff; border-radius: 28rpx; padding: 24rpx 8rpx 20rpx;
-            text-align: center; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); font-size: 24rpx; color: #4E586D; }
-.quick .qi { width: 72rpx; height: 72rpx; border-radius: 22rpx; margin: 0 auto 12rpx;
+.quick .q { flex: 1; background: #FFF3E9; border: 2rpx solid #FFE3CE; border-radius: 32rpx;
+            padding: 26rpx 8rpx 22rpx; text-align: center; font-size: 24rpx; color: #7E716A; }
+.quick .qi { width: 72rpx; height: 72rpx; border-radius: 26rpx; margin: 0 auto 12rpx;
              display: flex; align-items: center; justify-content: center; }
 .quick .ic { width: 38rpx; height: 38rpx; flex-basis: 38rpx; }
 
@@ -177,16 +184,16 @@ export default createPage({
 .weak-row .wk { font-size: 24rpx; width: 236rpx; flex: 0 0 236rpx; }
 .weak-row .pbar { flex: 1; }
 .weak-row .pct { font-size: 24rpx; font-weight: 700; width: 64rpx; text-align: right; }
-.tip { margin-top: 20rpx; background: #F7F9FE; padding: 16rpx; border-radius: 16rpx;
-       font-size: 24rpx; color: #6C768C; }
+.tip { margin-top: 20rpx; background: #FFF3E9; padding: 18rpx 20rpx; border-radius: 24rpx;
+       font-size: 24rpx; color: #7E716A; }
 
-.mini { display: flex; gap: 18rpx; padding: 18rpx 0; border-bottom: 2rpx solid #EDF0F6; }
+.mini { display: flex; gap: 18rpx; padding: 18rpx 0; border-bottom: 2rpx solid #F7E9DC; }
 .mini:first-of-type { padding-top: 0; }
 .mini:last-of-type { border: 0; padding-bottom: 0; }
-.mm-strip { width: 6rpx; border-radius: 6rpx; flex: 0 0 6rpx; }
+.mm-strip { width: 8rpx; border-radius: 8rpx; flex: 0 0 8rpx; }
 .mt4 { margin-top: 8rpx; }
 
 .wk-stat { display: flex; justify-content: space-around; text-align: center; }
 .wk-stat .v { font-size: 34rpx; font-weight: 700; }
-.wk-stat .l { font-size: 24rpx; color: #8A93A6; }
+.wk-stat .l { font-size: 24rpx; color: #8C817A; }
 </style>

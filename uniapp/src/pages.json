@@ -1,26 +1,88 @@
 {
   "pages": [
-    { "path": "pages/index/index", "style": { "navigationBarTitleText": "错题星球", "enablePullDownRefresh": true } },
-    { "path": "pages/mistakes/mistakes", "style": { "navigationBarTitleText": "错题本", "enablePullDownRefresh": true } },
-    { "path": "pages/practice/practice", "style": { "navigationBarTitleText": "练习" } },
-    { "path": "pages/mine/mine", "style": { "navigationBarTitleText": "我的" } },
-    { "path": "pages/camera/camera", "style": { "navigationBarTitleText": "拍照录题", "navigationStyle": "custom", "navigationBarBackgroundColor": "#0E1016", "navigationBarTextStyle": "white", "backgroundColor": "#0E1016" } },
-    { "path": "pages/recognize/recognize", "style": { "navigationBarTitleText": "AI 识别归类" } },
-    { "path": "pages/detail/detail", "style": { "navigationBarTitleText": "错题详情" } },
-    { "path": "pages/quiz/quiz", "style": { "navigationBarTitleText": "在线答题" } },
-    { "path": "pages/report/report", "style": { "navigationBarTitleText": "学情报告" } },
-    { "path": "pages/export/export", "style": { "navigationBarTitleText": "组卷打印" } }
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "错题星球",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/mistakes/mistakes",
+      "style": {
+        "navigationBarTitleText": "错题本",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/practice/practice",
+      "style": {
+        "navigationBarTitleText": "练习"
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    },
+    {
+      "path": "pages/camera/camera",
+      "style": {
+        "navigationBarTitleText": "拍照录题",
+        "navigationStyle": "custom",
+        "navigationBarBackgroundColor": "#0E1016",
+        "navigationBarTextStyle": "white",
+        "backgroundColor": "#0E1016"
+      }
+    },
+    {
+      "path": "pages/recognize/recognize",
+      "style": {
+        "navigationBarTitleText": "AI 识别归类"
+      }
+    },
+    {
+      "path": "pages/detail/detail",
+      "style": {
+        "navigationBarTitleText": "错题详情"
+      }
+    },
+    {
+      "path": "pages/quiz/quiz",
+      "style": {
+        "navigationBarTitleText": "在线答题"
+      }
+    },
+    {
+      "path": "pages/report/report",
+      "style": {
+        "navigationBarTitleText": "学情报告"
+      }
+    },
+    {
+      "path": "pages/export/export",
+      "style": {
+        "navigationBarTitleText": "组卷打印"
+      }
+    }
   ],
   "globalStyle": {
-    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarBackgroundColor": "#FFFDF9",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "错题星球",
-    "backgroundColor": "#F4F6FB",
+    "backgroundColor": "#FFF8F1",
     "backgroundTextStyle": "light",
     "enablePullDownRefresh": false
   },
   "condition": {
     "current": 0,
-    "list": [{ "name": "拍照录题", "path": "pages/camera/camera", "query": "" }]
+    "list": [
+      {
+        "name": "拍照录题",
+        "path": "pages/camera/camera",
+        "query": ""
+      }
+    ]
   }
 }

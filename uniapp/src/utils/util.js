@@ -1,6 +1,6 @@
 // 由 scripts/migrate.py 从原生小程序 utils 迁移生成
 const SUBJECT_COLORS = {
-  1: '#4B63F0', 2: '#7B5CF0', 3: '#12B3A8', 4: '#F2705A', 5: '#F5A623',
+  1: '#FF7A45', 2: '#7B5CF0', 3: '#12B3A8', 4: '#F2705A', 5: '#F5A623',
   6: '#3FAE5A', 7: '#A67C52', 8: '#3E9BD8', 9: '#E0618C',
 };
 const SUBJECT_NAMES = {
@@ -40,8 +40,8 @@ function setKPMap(list) {
 }
 function kpName(id) { return KP_MAP[id] || '未分类知识点'; }
 function subjectName(id) { return SUBJECT_NAMES[id] || '未分类'; }
-function subjectColor(id) { return SUBJECT_COLORS[id] || '#8A93A6'; }
-function masteryColor(m) { return MASTERY_COLORS[m] || '#8A93A6'; }
+function subjectColor(id) { return SUBJECT_COLORS[id] || '#A79A91'; }
+function masteryColor(m) { return MASTERY_COLORS[m] || '#A79A91'; }
 function masteryTag(m) { return MASTERY_TAGS[m] || 'gray'; }
 function safeBottom() {
   try {

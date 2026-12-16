@@ -12,10 +12,10 @@
     "pages/export/export"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarBackgroundColor": "#FFFDF9",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "错题星球",
-    "backgroundColor": "#F4F6FB",
+    "backgroundColor": "#FFF8F1",
     "backgroundTextStyle": "light",
     "enablePullDownRefresh": false
   },

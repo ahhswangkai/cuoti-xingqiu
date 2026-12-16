@@ -809,9 +809,9 @@ export default {
 .pl { height: 10rpx; background: #D9D9D5; border-radius: 6rpx; margin-bottom: 14rpx; }
 .pl.s { width: 72%; } .pl.m { width: 88%; } .pl.xs { width: 45%; }
 .pq { margin: 22rpx 0 12rpx; font-size: 24rpx; font-weight: 700; }
-.paper-block { background: rgba(75,99,240,.13); border: 3rpx dashed rgba(120,150,255,.9);
+.paper-block { background: rgba(214,86,31,.13); border: 3rpx dashed rgba(120,150,255,.9);
                border-radius: 8rpx; padding: 16rpx; margin-top: 16rpx; position: relative; }
-.paper-block .badge { position: absolute; top: -18rpx; left: 12rpx; background: #4B63F0;
+.paper-block .badge { position: absolute; top: -18rpx; left: 12rpx; background: #D6561F;
                       color: #fff; font-size: 22rpx; padding: 2rpx 10rpx; border-radius: 6rpx; }
 .bl { height: 8rpx; background: #C9CCD6; border-radius: 4rpx; margin-bottom: 10rpx; }
 .bl.short { width: 80%; } .bl.xshort { width: 55%; }
@@ -829,7 +829,7 @@ export default {
 .pb-thumb { width: 116rpx; height: 146rpx; border-radius: 10rpx; background: #2A2F3E;
             border: 2rpx solid rgba(255,255,255,.18); }
 .pb-no { position: absolute; left: 6rpx; top: 6rpx; min-width: 30rpx; height: 30rpx;
-         border-radius: 15rpx; background: #4B63F0; color: #fff; font-size: 24rpx;
+         border-radius: 15rpx; background: #D6561F; color: #fff; font-size: 24rpx;
          text-align: center; line-height: 30rpx; }
 .pb-del { position: absolute; right: -6rpx; top: -8rpx; width: 36rpx; height: 36rpx;
           border-radius: 18rpx; background: rgba(0,0,0,.75); color: #fff; font-size: 26rpx;
@@ -899,7 +899,7 @@ export default {
                touch-action: none; -webkit-user-select: none; user-select: none; cursor: crosshair; }
 .sel-box { position: absolute; border: 4rpx solid #FFD08A; border-radius: 8rpx;
            background: rgba(255,208,138,.14); box-sizing: border-box; }
-.sel-box.active { border-color: #6E86FF; background: rgba(75,99,240,.25); }
+.sel-box.active { border-color: #6E86FF; background: rgba(214,86,31,.25); }
 .sel-box.drawing { border-style: dashed; background: rgba(255,208,138,.08); }
 .sb-no { position: absolute; left: -4rpx; top: -34rpx; min-width: 34rpx; height: 34rpx;
          border-radius: 17rpx; background: #FFD08A; color: #241A08; font-size: 24rpx;

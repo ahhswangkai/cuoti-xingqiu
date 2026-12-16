@@ -6,7 +6,7 @@
     <template v-if="!loading && !finished">
       <view class="quiz-top">
         <text class="small bold">{{idx + 1}} / {{total}}</text>
-        <view class="pbar qp"><view class="fill" :style="'width:' + (progress) + '%;background:#4B63F0'"></view></view>
+        <view class="pbar qp"><view class="fill" :style="'width:' + (progress) + '%;background:#D6561F'"></view></view>
         <text class="small muted" @click="goBack">退出</text>
       </view>
       <view class="row gap8" style="flex-wrap:wrap;margin-bottom:24rpx">
@@ -190,18 +190,18 @@ export default createPage({
 .quiz-top .qp { flex: 1; }
 .qtitle { font-size: 28rpx; line-height: 1.85; color: #252C40; margin-bottom: 28rpx; }
 .opt { display: flex; align-items: center; gap: 20rpx; background: #fff;
-       border: 3rpx solid #EDF0F6; border-radius: 24rpx; padding: 24rpx; margin-bottom: 18rpx; }
-.opt .ol { width: 52rpx; height: 52rpx; border-radius: 16rpx; background: #F2F4F9;
-           color: #77809A; font-size: 24rpx; font-weight: 700; flex: 0 0 52rpx;
+       border: 3rpx solid #F7E9DC; border-radius: 24rpx; padding: 24rpx; margin-bottom: 18rpx; }
+.opt .ol { width: 52rpx; height: 52rpx; border-radius: 16rpx; background: #FFF1E6;
+           color: #80746D; font-size: 24rpx; font-weight: 700; flex: 0 0 52rpx;
            display: flex; align-items: center; justify-content: center; }
 .opt .grow { font-size: 25rpx; }
-.opt.pick { border-color: #4B63F0; background: #EEF1FF; }
-.opt.pick .ol { background: #4B63F0; color: #fff; }
+.opt.pick { border-color: #D6561F; background: #FFEDE1; }
+.opt.pick .ol { background: #D6561F; color: #fff; }
 .opt.ok { border-color: #22B07D; background: #EAF8F2; }
 .opt.ok .ol { background: #22B07D; color: #fff; }
 .opt.no { border-color: #F5524C; background: #FFF0EF; }
 .opt.no .ol { background: #F5524C; color: #fff; }
-.answer-input { background: #F7F8FC; border-radius: 20rpx; padding: 24rpx;
+.answer-input { background: #FFF6EE; border-radius: 20rpx; padding: 24rpx;
                 font-size: 26rpx; min-height: 88rpx; }
 .feedback { border-radius: 20rpx; padding: 22rpx; margin-top: 24rpx;
             font-size: 24rpx; line-height: 1.7; }
@@ -209,12 +209,12 @@ export default createPage({
 .feedback.no { background: #FFF0EF; color: #B63B36; border: 2rpx solid #FFDAD7; }
 .quiz-actions { display: flex; gap: 16rpx; margin-top: 28rpx; }
 .qa { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8rpx;
-      font-size: 24rpx; color: #77809A; background: #fff; border-radius: 20rpx;
-      padding: 20rpx 0; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); }
+      font-size: 24rpx; color: #80746D; background: #fff; border-radius: 20rpx;
+      padding: 20rpx 0; box-shadow: 0 6rpx 20rpx rgba(198,126,78,.06); }
 .finish { padding: 100rpx 20rpx; text-align: center; }
 .finish-icon { width: 140rpx; height: 140rpx; border-radius: 50%; background: #EAF8F2;
                display: flex; align-items: center; justify-content: center; margin: 0 auto 32rpx; }
 .finish-t { font-size: 38rpx; font-weight: 700; }
 .finish-s { font-size: 26rpx; color: #4B546B; margin-top: 12rpx; }
-.finish-tip { font-size: 24rpx; color: #8A93A6; margin-top: 20rpx; }
+.finish-tip { font-size: 24rpx; color: #8C817A; margin-top: 20rpx; }
 </style>

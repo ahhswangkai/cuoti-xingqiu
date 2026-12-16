@@ -13,7 +13,7 @@
       <view class="stat4">
         <view class="s"><view class="v">{{r.summary.total_mistakes}}</view><view class="l">累计错题</view></view>
         <view class="s"><view class="v" style="color:#22B07D">{{r.summary.mastered}}<text class="unit"> 道</text></view><view class="l">已掌握 · {{r.summary.masteryText}}</view></view>
-        <view class="s"><view class="v" style="color:#4B63F0">{{r.summary.practiced}}<text class="unit"> 题</text></view><view class="l">{{periodLabel}}练习</view></view>
+        <view class="s"><view class="v" style="color:#D6561F">{{r.summary.practiced}}<text class="unit"> 题</text></view><view class="l">{{periodLabel}}练习</view></view>
         <view class="s"><view class="v" style="color:#FF8A3D">{{r.summary.accuracyText}}</view><view class="l">正确率</view></view>
       </view>
   
@@ -94,7 +94,7 @@ export default createPage({
       const causes = (d.cause_distribution || []).map(function (c, i) {
         return Object.assign({}, c, {
           pct: Math.round(c.count / maxCause * 100),
-          color: ['#4B63F0', '#7B5CF0', '#FF8A3D', '#12B3A8', '#F5A623'][i % 5],
+          color: ['#D6561F', '#7B5CF0', '#FF8A3D', '#12B3A8', '#F5A623'][i % 5],
         });
       });
       const radar = (d.radar || []).map(function (s) {
@@ -121,17 +121,17 @@ export default createPage({
 </script>
 
 <style>
-.seg { display: flex; background: #EDF0F7; border-radius: 18rpx; padding: 6rpx; margin-bottom: 24rpx; }
+.seg { display: flex; background: #FFF1E6; border-radius: 18rpx; padding: 6rpx; margin-bottom: 24rpx; }
 .seg view { flex: 1; text-align: center; font-size: 24rpx; padding: 12rpx;
             border-radius: 14rpx; color: #78839A; }
-.seg view.on { background: #fff; color: #4B63F0; font-weight: 700;
-               box-shadow: 0 4rpx 12rpx rgba(30,45,90,.08); }
+.seg view.on { background: #fff; color: #D6561F; font-weight: 700;
+               box-shadow: 0 4rpx 12rpx rgba(198,126,78,.08); }
 .stat4 { display: flex; flex-wrap: wrap; gap: 18rpx; margin-bottom: 24rpx; }
 .stat4 .s { width: calc(50% - 9rpx); background: #fff; border-radius: 26rpx;
-            padding: 24rpx; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); box-sizing: border-box; }
+            padding: 24rpx; box-shadow: 0 6rpx 20rpx rgba(198,126,78,.06); box-sizing: border-box; }
 .stat4 .v { font-size: 42rpx; font-weight: 700; }
-.stat4 .unit { font-size: 24rpx; font-weight: 400; color: #8A93A6; }
-.stat4 .l { font-size: 24rpx; color: #8A93A6; margin-top: 4rpx; }
+.stat4 .unit { font-size: 24rpx; font-weight: 400; color: #8C817A; }
+.stat4 .l { font-size: 24rpx; color: #8C817A; margin-top: 4rpx; }
 .bar-row { display: flex; align-items: center; gap: 16rpx; margin-bottom: 18rpx; }
 .bar-row .bn { font-size: 24rpx; width: 132rpx; flex: 0 0 132rpx; color: #5E677D; }
 .bar-row .pbar { flex: 1; height: 16rpx; }
@@ -140,15 +140,15 @@ export default createPage({
          height: 260rpx; padding-top: 20rpx; }
 .chart .col { display: flex; flex-direction: column; align-items: center;
               justify-content: flex-end; height: 100%; width: 84rpx; }
-.chart .cv { font-size: 18rpx; color: #4B63F0; margin-bottom: 8rpx; }
+.chart .cv { font-size: 18rpx; color: #D6561F; margin-bottom: 8rpx; }
 .chart .bar { width: 40rpx; border-radius: 10rpx 10rpx 0 0;
-              background: linear-gradient(180deg, #6C82FF, #4B63F0); }
+              background: linear-gradient(180deg, #FFB96E, #D6561F); }
 .chart .cl { font-size: 18rpx; color: #9AA4B8; margin-top: 10rpx; }
 .rank { display: flex; align-items: center; gap: 18rpx; padding: 16rpx 0;
-        border-bottom: 2rpx solid #EDF0F6; }
+        border-bottom: 2rpx solid #F7E9DC; }
 .rank:last-child { border: 0; }
-.rank .rk { width: 36rpx; height: 36rpx; border-radius: 10rpx; background: #F2F4F9;
-            color: #8A93A6; font-size: 24rpx; font-weight: 700;
+.rank .rk { width: 36rpx; height: 36rpx; border-radius: 10rpx; background: #FFF1E6;
+            color: #8C817A; font-size: 24rpx; font-weight: 700;
             display: flex; align-items: center; justify-content: center; flex: 0 0 36rpx; }
 .rank .rk.top { background: #FFF0EF; color: #F5524C; }
 .advice { background: linear-gradient(120deg, #FFF8EE, #FFF3F0);

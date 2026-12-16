@@ -2,11 +2,11 @@
 <view class="uni-root">
   <view class="page-wrap has-tabbar">
     <view class="profile">
-      <view class="avatar">林</view>
+      <view class="avatar">豆</view>
       <view class="grow">
-        <view class="pn">{{me.nickname || '林同学'}}</view>
-        <view class="pd">{{me.grade || '高二'}} · {{me.textbook_version || '人教版'}} · 已加入 {{joinedDays}} 天</view>
-        <view class="vip">学习档案</view>
+        <view class="pn">{{me.nickname || nickname}}</view>
+        <view class="pd">已加入 {{joinedDays}} 天啦</view>
+        <view class="vip">错题星球小主人</view>
       </view>
       <view class="ic ic-right ic-sm"></view>
     </view>
@@ -20,7 +20,7 @@
     <view class="card">
       <view class="row between">
         <text class="small bold">AI 帮过你</text>
-        <text class="small" style="color:#4B63F0">{{me.quota_used || 0}} 次</text>
+        <text class="small" style="color:#D6561F">{{me.quota_used || 0}} 次</text>
       </view>
       <view class="tiny muted" style="margin-top:12rpx">用来生成你的学习报告和复习提醒</view>
     </view>
@@ -33,7 +33,7 @@
         <view class="ic ic-right ic-sm"></view>
       </view>
       <view v-if="showMore" class="li" @click="goReport">
-        <view class="lic" style="background:#EEF1FF"><view class="ic ic-chart-on"></view></view>
+        <view class="lic" style="background:#FFEDE1"><view class="ic ic-chart-on"></view></view>
         <view class="lt">学情报告</view>
         <view class="lv">看看学得怎么样</view>
         <view class="ic ic-right ic-sm"></view>
@@ -65,7 +65,7 @@ import config from '@/config/index.js';
 import auth from '@/utils/auth.js';
 
 const ITEMS = [
-  { key: 'subject', icon: 'ic-layers-on', bg: '#EEF1FF', title: '我的学科与教材', value: '6 学科 · 人教版',
+  { key: 'subject', icon: 'ic-layers-on', bg: '#FFEDE1', title: '我的学科与教材', value: '6 学科 · 人教版',
     options: ['数学 · 人教A版', '物理 · 人教版', '化学 · 人教版', '语文 · 统编版', '英语 · 外研版', '生物 · 人教版'] },
   { key: 'remind', icon: 'ic-bell-on', bg: '#FFF0E6', title: '复习提醒', value: '每天 19:30',
     options: ['每天 19:30 提醒', '仅工作日提醒', '考试前 7 天加强提醒', '关闭提醒'] },
@@ -73,9 +73,9 @@ const ITEMS = [
     advanced: true, options: ['全部错题 PDF（含答案）', '未掌握错题 PDF（隐藏答案）', '按知识点分册导出'] },
   { key: 'plan', icon: 'ic-calendar-on', bg: '#F2EEFF', title: '复习计划设置', value: '1/3/7/15/30 天',
     advanced: true, options: ['标准：1/3/7/15/30 天', '紧凑：1/2/4/7/15 天', '每日最大复习 20 题'] },
-  { key: 'privacy', icon: 'ic-shield-on', bg: '#EEF4FF', title: '隐私与数据', value: '原图仅本人可见',
+  { key: 'privacy', icon: 'ic-shield-on', bg: '#FFF1E6', title: '隐私与数据', value: '原图仅本人可见',
     advanced: true, options: ['试卷原图加密存储', '不对外共享题目数据', '注销并删除全部数据'] },
-  { key: 'help', icon: 'ic-bulb-on', bg: '#F2F4F9', title: '帮助与反馈', value: '',
+  { key: 'help', icon: 'ic-bulb-on', bg: '#FFF1E6', title: '帮助与反馈', value: '',
     options: ['拍照识别不准怎么办？', '如何修改知识点标签？', '题库题目来源说明', '提交反馈'] },
 ];
 
@@ -94,6 +94,7 @@ export default createPage({
   data: {
     // stats 预置空对象：接口返回前模板访问 me.stats.xxx 不会抛 TypeError
     me: { stats: {} }, items: ITEMS, joinedDays: 0, showMore: false,
+    nickname: config.NICKNAME,
     modeText: config.USE_MOCK ? '离线演示模式' : '已连接服务端',
     modeDesc: serverDesc(),
     apiBase: config.API_BASE_URL,
@@ -181,35 +182,39 @@ export default createPage({
 </script>
 
 <style>
-.profile { background: linear-gradient(135deg, #546BF5, #7C5BEF); border-radius: 36rpx;
+.profile { background: linear-gradient(135deg, #FFA45B, #FF6F6B); border-radius: 40rpx;
            padding: 32rpx; color: #fff; display: flex; align-items: center; gap: 24rpx;
-           margin-bottom: 24rpx; box-shadow: 0 16rpx 36rpx rgba(80,98,235,.24); }
+           margin-bottom: 24rpx; box-shadow: 0 18rpx 40rpx rgba(255,107,61,.28);
+           position: relative; overflow: hidden; }
+.profile::after { content: ''; position: absolute; right: -60rpx; top: -90rpx;
+                  width: 240rpx; height: 240rpx; border-radius: 50%; background: rgba(255,255,255,.12); }
+.profile .avatar, .profile .grow { position: relative; z-index: 1; }
 .avatar { width: 104rpx; height: 104rpx; border-radius: 50%;
-          background: rgba(255,255,255,.22); border: 4rpx solid rgba(255,255,255,.5);
+          background: rgba(255,255,255,.28); border: 5rpx solid rgba(255,255,255,.7);
           display: flex; align-items: center; justify-content: center;
           font-size: 44rpx; font-weight: 700; flex: 0 0 104rpx; }
 .pn { font-size: 32rpx; font-weight: 700; }
 .pd { font-size: 24rpx; opacity: .88; margin-top: 4rpx; }
 .vip { font-size: 24rpx; background: rgba(255,255,255,.2); padding: 4rpx 14rpx;
        border-radius: 40rpx; display: inline-block; margin-top: 10rpx; }
-.m3 { display: flex; background: #fff; border-radius: 26rpx; padding: 26rpx 0;
-      margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); }
-.m3 view { flex: 1; text-align: center; border-right: 2rpx solid #EDF0F6; }
+.m3 { display: flex; background: #fff; border-radius: 32rpx; padding: 26rpx 0;
+      border: 2rpx solid #FFE9D8; margin-bottom: 24rpx; box-shadow: 0 10rpx 30rpx rgba(198,126,78,.10); }
+.m3 view { flex: 1; text-align: center; border-right: 2rpx solid #F7E9DC; }
 .m3 view:last-child { border: 0; }
 .m3 .v { font-size: 34rpx; font-weight: 700; }
-.m3 .l { font-size: 24rpx; color: #8A93A6; }
+.m3 .l { font-size: 24rpx; color: #8C817A; }
 .mode-card { background: #fff; border-radius: 24rpx; padding: 24rpx;
-             margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); }
+             margin-bottom: 24rpx; box-shadow: 0 6rpx 20rpx rgba(198,126,78,.06); }
 .mode-dot { width: 20rpx; height: 20rpx; border-radius: 50%; flex: 0 0 20rpx; }
-.list { background: #fff; border-radius: 28rpx; overflow: hidden;
-        box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06); }
+.list { background: #fff; border-radius: 32rpx; overflow: hidden;
+        border: 2rpx solid #FFE9D8; box-shadow: 0 10rpx 30rpx rgba(198,126,78,.10); }
 .li { display: flex; align-items: center; gap: 22rpx; padding: 26rpx 24rpx;
-      border-bottom: 2rpx solid #EDF0F6; }
+      border-bottom: 2rpx solid #F7E9DC; }
 .li:last-child { border: 0; }
-.li .lic { width: 60rpx; height: 60rpx; border-radius: 18rpx; flex: 0 0 60rpx;
+.li .lic { width: 60rpx; height: 60rpx; border-radius: 20rpx; flex: 0 0 60rpx;
            display: flex; align-items: center; justify-content: center; }
 .li .lt { flex: 1; font-size: 26rpx; }
-.li .lv { font-size: 24rpx; color: #8A93A6; max-width: 220rpx; text-align: right; }
-.li.more { justify-content: center; background: #F7F8FC; }
-.li.more .lt { flex: 0 0 auto; color: #6B7488; font-size: 25rpx; }
+.li .lv { font-size: 24rpx; color: #8C817A; max-width: 220rpx; text-align: right; }
+.li.more { justify-content: center; background: #FFF3E9; }
+.li.more .lt { flex: 0 0 auto; color: #7E716A; font-size: 25rpx; }
 </style>

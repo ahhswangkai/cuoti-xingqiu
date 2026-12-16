@@ -276,10 +276,10 @@ export default createPage({
 
 <style>
 .ex-desc { font-size: 24rpx; color: var(--sub); line-height: 1.7; margin-bottom: 20rpx; }
-.title-input { background: #F7F8FC; border-radius: 16rpx; padding: 18rpx 20rpx;
+.title-input { background: #FFF6EE; border-radius: 16rpx; padding: 18rpx 20rpx;
                font-size: 25rpx; color: var(--text); }
 .opt-row { display: flex; align-items: center; gap: 14rpx; margin-top: 20rpx; font-size: 24rpx; }
-.opt-row .box { width: 34rpx; height: 34rpx; border: 2rpx solid #C9D1E4; border-radius: 8rpx;
+.opt-row .box { width: 34rpx; height: 34rpx; border: 2rpx solid #E8D6C6; border-radius: 8rpx;
                 display: flex; align-items: center; justify-content: center;
                 font-size: 24rpx; color: #fff; flex: 0 0 34rpx; }
 .opt-row .box.on { background: var(--primary); border-color: var(--primary); }
@@ -287,24 +287,24 @@ export default createPage({
 .filter-row { display: flex; gap: 12rpx; margin-bottom: 18rpx; }
 .filter-row .f { flex: 1; background: #fff; border-radius: 18rpx; padding: 14rpx 4rpx;
                  text-align: center; font-size: 24rpx; color: #606B82;
-                 box-shadow: 0 6rpx 20rpx rgba(31,45,92,.06);
+                 box-shadow: 0 6rpx 20rpx rgba(198,126,78,.06);
                  display: flex; align-items: center; justify-content: center; gap: 4rpx; }
 .tool-row { display: flex; gap: 12rpx; margin-bottom: 14rpx; }
 .tool-row .tl { flex: 1; text-align: center; background: #fff; border: 2rpx solid #E7EAF4;
                 border-radius: 16rpx; padding: 12rpx 0; font-size: 24rpx; color: var(--primary); }
-.result-line { font-size: 24rpx; color: #B4BBC9; padding: 0 4rpx 12rpx; }
+.result-line { font-size: 24rpx; color: #B9ACA3; padding: 0 4rpx 12rpx; }
 .ecard { display: flex; align-items: flex-start; gap: 18rpx; background: #fff;
          border: 2rpx solid transparent; border-radius: 24rpx; padding: 22rpx;
          box-shadow: var(--shadow); margin-bottom: 18rpx; }
-.ecard.on { border-color: var(--primary); background: #FAFBFF; }
+.ecard.on { border-color: var(--primary); background: #FFF9F3; }
 .ecard .ck { flex: 0 0 36rpx; width: 36rpx; height: 36rpx; margin-top: 4rpx;
-             border: 2rpx solid #C9D1E4; border-radius: 10rpx; color: #fff;
+             border: 2rpx solid #E8D6C6; border-radius: 10rpx; color: #fff;
              display: flex; align-items: center; justify-content: center; font-size: 24rpx; }
 .ecard .ck.on { background: var(--primary); border-color: var(--primary); }
 .ecard .stem { font-size: 25rpx; line-height: 1.6; margin-bottom: 10rpx; }
 .thumb-row { display: flex; align-items: center; gap: 12rpx; margin: 8rpx 0; }
-.thumb { width: 88rpx; height: 66rpx; border-radius: 10rpx; background: #F2F3F7;
-         border: 2rpx solid #EDF0F6; flex: 0 0 88rpx; }
+.thumb { width: 88rpx; height: 66rpx; border-radius: 10rpx; background: #F8EFE7;
+         border: 2rpx solid #F7E9DC; flex: 0 0 88rpx; }
 .fb-info { font-size: 24rpx; color: var(--sub); white-space: nowrap; }
 .fb-info .n { font-size: 34rpx; font-weight: 700; color: var(--primary); }
 </style>

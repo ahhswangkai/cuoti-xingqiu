@@ -11,6 +11,8 @@ const DEV_BASE = 'http://127.0.0.1:8000';
 const PROD_BASE = 'https://api.example.com';
 
 export default {
+  /** 小主人的昵称：首页问候、我的页兜底统一取这里，改一处即可 */
+  NICKNAME: '毛豆',
   USE_MOCK: true,
   /** 小程序端：必须用绝对地址，并在公众平台加入 request 合法域名 */
   API_BASE_URL: DEV_BASE,

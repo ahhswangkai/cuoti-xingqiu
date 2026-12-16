@@ -135,7 +135,7 @@ function handle(path, method, data) {
   } else if (p === '/knowledge-points') {
     res = KPS.filter(function (k) { return !q.subject_id || k.subject_id === Number(q.subject_id); });
   } else if (p === '/me') {
-    res = { id: 1, nickname: '林同学', grade: '高二', textbook_version: '人教版',
+    res = { id: 1, nickname: '毛豆', grade: '高二', textbook_version: '人教版',
             daily_quota: 10, quota_used: 4, remind_at: '19:30', intervals: [1, 3, 7, 15, 30],
             stats: { total_mistakes: 128, week_practiced: 46, mastered: 29 } };
   } else if (p === '/home') {
