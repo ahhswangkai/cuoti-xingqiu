@@ -36,6 +36,7 @@ from . import retrieve as retrieve_svc
 from . import stats as stats_svc
 from . import image_crop
 from . import paper_view
+from . import suggest_answer as suggest_svc
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(BASE, "..", "static")
@@ -581,6 +582,27 @@ def edit_ocr_question(ocr_id: int, payload: dict):
     cls = rule_based_classify(fresh["stem"], fresh["my_answer"], fresh["right_answer"])
     c.close()
     return ok({"ocr_id": ocr_id, "reclassified": cls}, "已修正并重新归类")
+
+
+@app.post("/api/suggest-answer")
+def suggest_answer(payload: dict):
+    """AI 推荐答案：只生成不写库，由用户在现有补答案弹层里核对/修改后采纳。
+
+    入参 ocr_id 时从识别结果补题干与学生答案；也可直接传 stem / my_answer。
+    """
+    oid = payload.get("ocr_id")
+    stem, my = str(payload.get("stem") or ""), str(payload.get("my_answer") or "")
+    if oid:
+        c = get_conn()
+        row = c.execute("SELECT * FROM ocr_questions WHERE id=?", (int(oid),)).fetchone()
+        c.close()
+        if not row:
+            fail("识别题目不存在", 404)
+        stem = stem or (row["stem"] or "")
+        my = my or (row["my_answer"] or "")
+    d = suggest_svc.suggest(stem, my)
+    return ok(d, "已给出 AI 参考答案，请核对后再采纳" if d["answer"]
+                 else "这题信息不足，建议手动补答案")
 
 
 # ---------------------------------------------------------------- 真实聚合字典 / 进度

@@ -61,7 +61,10 @@
           <text :class="['tag', (tg.cls)]">{{tg.text}}</text>
         </template>
       </view>
-      <view v-if="item.needs_review" class="warn-tip">置信度偏低或缺正确答案，建议核对后勾选</view>
+      <view v-if="item.needs_review" class="warn-tip">
+        <text>置信度偏低或缺正确答案，建议核对后勾选</text>
+        <view v-if="!item.right_answer" class="warn-ai" @click="suggestAnswer" :data-id="item.ocr_id">AI 推荐答案</view>
+      </view>
   
       <view class="qfoot">
         <view class="qf-b" @click="openSheet" data-type="tag" :data-id="item.ocr_id"><view class="ic ic-edit ic-sm"></view>改标签</view>
@@ -87,6 +90,10 @@
       <view class="sheet-label">题干</view>
       <textarea class="edit-area" :value="editText" @input="onEditInput" maxlength="500" auto-height=""></textarea>
       <view class="sheet-label">正确答案（红笔未写答案时在这里补）</view>
+      <view v-if="aiSuggested" class="ai-suggest-tip">
+        <view class="ic ic-sparkle-on ic-sm"></view>AI 推荐答案 · 建议核对后再保存
+        <view class="tiny muted">{{aiReason}}</view>
+      </view>
       <textarea class="edit-area edit-area-sm" :value="editAnswer" @input="onEditAnswer" maxlength="200" auto-height="" placeholder="例如 0.46 / ≈0.5"></textarea>
       <view class="btn" style="margin-top:24rpx" @click="confirmEdit">保存并重新归类</view>
     </template>
@@ -151,6 +158,7 @@ export default createPage({
     activeOcrId: 0,
     editText: '',
     editAnswer: '',
+    aiSuggested: false, aiReason: '',
     waitSec: 0,
     progress: 0, progressStep: 0, progressTotal: 5, progressText: '准备中…', failed: false,
   },
@@ -257,7 +265,8 @@ export default createPage({
     } else if (type === 'stem') {
       this.setData({ sheetShow: true, sheetType: type, activeOcrId: id,
                      sheetTitle: '编辑题干 / 补正确答案', sheetOptions: [],
-                     editText: card.stem || '', editAnswer: card.right_answer || '' });
+                     editText: card.stem || '', editAnswer: card.right_answer || '',
+                     aiSuggested: false, aiReason: '' });
     } else {
       this.reshoot(e);
     }
@@ -332,6 +341,28 @@ export default createPage({
     this.setData({ editAnswer: v });
   },
 
+  /** 缺标准答案时让 AI 给一个参考答案：只填进弹层，用户核对/修改并保存后才落库 */
+  suggestAnswer: function (e) {
+    const id = Number(ds(e, 'id'));
+    const card = this.cards.find(function (c) { return c.ocr_id === id; }) || {};
+    const that = this;
+    uni.showLoading({ title: 'AI 正在想答案…', mask: true });
+    api.post('/suggest-answer', { ocr_id: id }).then(function (d) {
+      uni.hideLoading();
+      if (!d || !d.answer) { util.toast((d && d.reason) || '这题 AI 没把握，建议手动补答案'); return; }
+      that.setData({
+        sheetShow: true, sheetType: 'stem', activeOcrId: id,
+        sheetTitle: '确认 AI 推荐答案', sheetOptions: [],
+        editText: card.stem || '', editAnswer: d.answer,
+        aiSuggested: true, aiReason: d.reason || 'AI 根据题干给出的参考答案',
+      });
+      util.toast('AI 给了个参考答案，核对后保存');
+    }).catch(function () {
+      uni.hideLoading();
+      util.toast('AI 暂时没连上，可手动补答案');
+    });
+  },
+
   confirmEdit: function () {
     const id = this.activeOcrId;
     const text = this.editText;
@@ -347,7 +378,7 @@ export default createPage({
       if (answer.trim() && c.confidence >= 0.70) nc.needs_review = false;
       return nc;
     });
-    that.setData({ cards: cards, sheetShow: false });
+    that.setData({ cards: cards, sheetShow: false, aiSuggested: false, aiReason: '' });
     util.toast(answer.trim() ? '题干与正确答案已保存，已重新归类' : '题干已修正并重新归类');
   },
 
@@ -430,7 +461,15 @@ export default createPage({
 .ai-line { display: flex; align-items: center; gap: 8rpx; font-size: 24rpx; color: #B6A2FF;
            background: #101A33; border-radius: 12rpx; padding: 8rpx 14rpx; margin-bottom: 18rpx; }
 .warn-tip { font-size: 24rpx; color: #FF7A45; background: #101A33; padding: 10rpx 14rpx;
-            border-radius: 12rpx; margin-top: 14rpx; }
+            border-radius: 12rpx; margin-top: 14rpx;
+            display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.warn-ai { color: #5BF0FF; font-weight: 700; white-space: nowrap; padding: 4rpx 10rpx;
+           border: 2rpx solid rgba(0,229,255,.45); border-radius: 10rpx; }
+.ai-suggest-tip { font-size: 24rpx; color: #5BF0FF; background: rgba(0,229,255,.08);
+                  border: 2rpx solid rgba(0,229,255,.25); border-radius: 14rpx;
+                  padding: 14rpx 16rpx; margin-bottom: 12rpx;
+                  display: flex; align-items: center; gap: 10rpx; flex-wrap: wrap; }
+.ai-suggest-tip .tiny { flex: 0 0 100%; }
 .qfoot { display: flex; justify-content: space-between; align-items: center;
          border-top: 2rpx solid #101A33; padding-top: 16rpx; margin-top: 18rpx; }
 .qf-b { font-size: 24rpx; color: #93A9D0; display: flex; align-items: center; gap: 6rpx; }
