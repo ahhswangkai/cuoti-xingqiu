@@ -13,7 +13,7 @@
       <text class="ct-title">拍照录入错题</text>
       <view class="ct-l" @click="toggleFlash"><view class="ic ic-flash"></view><text class="ct-txt">{{ flash === 'off' ? '闪光灯' : '已开启' }}</text></view>
     </view>
-    <view class="cam-tip">{{ platformTip }}</view>
+    <view v-if="platformTip" class="cam-tip">{{ platformTip }}</view>
 
     <!-- #ifdef MP-WEIXIN -->
     <view :class="['cam-frame', (pending.length ? 'compact' : '')]">
@@ -35,7 +35,7 @@
       <view class="h5-box">
         <view class="ic ic-image ic-lg"></view>
         <text class="h5-title">点这里从相册选试卷图片</text>
-        <text class="h5-sub">{{ pending.length ? '已选 ' + pending.length + ' 页 · 可点这里继续加图，点缩略图裁出题图' : '从相册选已有的试卷照片；现场拍照点下方「拍照」' }}</text>
+        <text v-if="pending.length" class="h5-sub">已选 {{ pending.length }} 页 · 点缩略图裁剪</text>
       </view>
     </view>
     <!-- #endif -->
@@ -94,7 +94,7 @@
       <!-- 未裁剪时的显式入口：点「去裁剪」把题目框出来，只上传裁出的小图 -->
       <view v-if="pending.length && !selBoxCount" class="select-cta" @click="openSelectFirst">
         <text class="sc-ic">▣</text>
-        <text class="sc-txt">裁出题目 · 只上传裁剪图（不裁则整页自动识别）</text>
+        <text class="sc-txt">框出题目，只传裁剪图</text>
         <text class="sc-go">去裁剪</text>
       </view>
       <!-- 有图才出现「开始识别」，无图时不存在点了没反应的按钮 -->
@@ -102,8 +102,7 @@
             @click="startRecognize">
         <text>{{ startLabel }}</text>
       </view>
-      <view v-else class="start-tip">选好图片后，这里会出现「开始识别」</view>
-      <view class="cam-hint">一框 = 一张题目小图 · 裁剪后只传裁剪图 · 不裁剪则整卷自动切题 · 最多 5 页 / 12 题</view>
+      <view v-else class="start-tip"></view>
     </view>
 
     <!-- 裁剪浮层：在预览图上拖拽框出题目，提交时只上传裁出的小图 -->
@@ -141,7 +140,7 @@
           <text :class="activeBoxIds.length >= 2 ? '' : 'off'" @click="mergeActive">合并为一题</text>
           <text @click="clearAllBoxes">清空全部</text>
         </view>
-        <view class="sel-foot">框好后点「完成」，再点「开始识别」</view>
+        <view class="sel-foot">框好后点「完成」</view>
       </view>
     </view>
     <!-- 小程序端裁剪用的离屏画布（H5 用内存 Canvas，无需 DOM） -->
@@ -279,11 +278,11 @@ export default {
   },
   onLoad() {
     // #ifdef MP-WEIXIN
-    this.platformTip = '请对准试卷，保持光线充足 · 拍完可裁出多道题';
+    this.platformTip = '对准试卷拍照';
     ensureCameraAuth();
     // #endif
     // #ifdef H5
-    this.platformTip = '点上方虚线框从相册选图 · 点下方「拍照」现场拍摄';
+    this.platformTip = '';
     this.cameraReady = false;
     this.isH5 = true;
     // #endif
@@ -872,7 +871,7 @@ export default {
              font-size: 30rpx; font-weight: 700; display: flex; align-items: center;
              justify-content: center; }
 .start-btn.busy { opacity: .7; }
-/* 无图时只给一句占位说明，绝不做成可点按钮（避免第二个相册入口） */
+/* 无图时留白，绝不做成可点按钮（避免第二个相册入口） */
 .start-tip { height: 88rpx; display: flex; align-items: center; justify-content: center;
              font-size: 24rpx; color: rgba(255,255,255,.42); }
 .select-cta { display: flex; align-items: center; gap: 10rpx; margin-bottom: 14rpx;
@@ -881,7 +880,6 @@ export default {
 .sc-ic { color: #FFD08A; font-size: 24rpx; }
 .sc-txt { flex: 1; color: #FFE6BF; font-size: 24rpx; line-height: 1.4; }
 .sc-go { color: #FFD08A; font-size: 24rpx; font-weight: 700; }
-.cam-hint { text-align: center; color: rgba(255,255,255,.45); font-size: 24rpx; margin-top: 14rpx; }
 
 /* 裁剪浮层 */
 .sel-mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9999;
