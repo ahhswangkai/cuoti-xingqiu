@@ -851,8 +851,9 @@ export default {
 .cam-modes .mode-tab.on { color: #fff; font-weight: 600; border-bottom: 4rpx solid #FFD08A;
                           padding-bottom: 8rpx; }
 /* 唯一拍照入口：白圆快门 + 文字标签，不再放无标签的小图标 */
-.cam-bottom { height: 190rpx; display: flex; flex-direction: column; align-items: center;
-              justify-content: center; gap: 14rpx; position: relative; z-index: 2; }
+.cam-bottom { height: 190rpx; margin-top: 48rpx; display: flex; flex-direction: column;
+              align-items: center; justify-content: center; gap: 14rpx;
+              position: relative; z-index: 2; }
 .shutter { width: 140rpx; height: 140rpx; border-radius: 50%; background: #fff;
            box-shadow: 0 0 0 10rpx rgba(255,255,255,.22);
            display: flex; align-items: center; justify-content: center; }
