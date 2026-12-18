@@ -76,6 +76,24 @@ class SubmitAnswerReq(BaseModel):
     mistake_id: Optional[int] = None    # 错题再练时回写复习计划
 
 
+class GradeFinalizeReq(BaseModel):
+    """自评 / 申诉回填：把唯一可信的判定结果写入流水并驱动复习回写。"""
+    user_id: int = 1
+    practice_id: int
+    question_id: int
+    correct: bool
+    mistake_id: Optional[int] = None
+    reason: str = ""            # self_eval / appeal
+    duration: int = 0
+
+
+class QuestionGradingReq(BaseModel):
+    """入库时预生成采分点；也支持人工核定后直接覆盖。"""
+    key_points: Optional[List[str]] = None
+    material: Optional[str] = None
+    grading_policy: Optional[str] = None
+
+
 class ReviewSubmitReq(BaseModel):
     user_id: int = 1
     mistake_id: int

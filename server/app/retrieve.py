@@ -7,6 +7,7 @@
 import datetime
 from .db import jload, jdump, today, dstr
 from .ai_adapter import vector
+from . import grading as grading_svc
 
 
 def _jarr(v):
@@ -162,29 +163,24 @@ def get_practice(conn, practice_id, include_answer=False):
 
 
 def _norm(v):
-    """答案归一化：去空白、全角符号与常见装饰，便于客观题比对。"""
-    import re
-    s = str(v or "").strip().upper()
-    return re.sub(r"[\s，,。.；;：:＝=（）()]", "", s)
+    """兼容旧调用：归一化走 grading.canon（全角/Unicode 数学符号一并处理）。"""
+    return grading_svc.canon(v)
 
 
 def grade(conn, question_id, answer, self_eval=None):
+    """四层路由判题；correct=None 表示不机判、待用户自评/申诉定案。"""
     q = conn.execute("SELECT * FROM questions WHERE id=?", (question_id,)).fetchone()
     if not q:
         return None
-    opts = jload(q["options"])
-    if opts or q["question_type"] in ("选择", "填空"):  # 有确定答案的客观题自动判题
-        correct = _norm(answer) == _norm(q["answer"])
-        mode = "auto"
-    else:     # 解答/证明题对照答案 + 自评
-        if self_eval:
-            correct = self_eval == "完全会"
-            mode = "self_eval"
-        else:
-            correct = bool(str(answer or "").strip()) and str(answer).strip() in str(q["answer"])
-            mode = "keyword_match"
+    mode, correct, hits, reason, degraded = grading_svc.judge(conn, q, answer)
+    # 自评只在不机判的层级生效，不能覆盖客观题的规则判定
+    if self_eval and mode == "needs_answer":
+        mode, correct, degraded = "self_eval", self_eval == "完全会", False
     return {
-        "question_id": question_id, "correct": bool(correct), "mode": mode,
+        "question_id": question_id, "correct": correct, "mode": mode,
+        "policy": grading_svc.infer_policy(q, q["grading_policy"] or None),
+        "hits": hits, "reason": reason, "degraded": degraded,
+        "key_points": jload(q["key_points"] or "[]", []),
         "answer": q["answer"], "analysis": q["analysis"],
     }
 

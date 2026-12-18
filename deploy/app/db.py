@@ -64,7 +64,8 @@ CREATE TABLE IF NOT EXISTS questions (
   id INTEGER PRIMARY KEY, subject_id INTEGER, kp_ids TEXT, question_type TEXT,
   stem TEXT, options TEXT DEFAULT '[]', answer TEXT, analysis TEXT,
   difficulty INTEGER DEFAULT 3, source TEXT, tags TEXT DEFAULT '[]',
-  correct_rate REAL DEFAULT 0.6, created_at TEXT DEFAULT (datetime('now','localtime'))
+  correct_rate REAL DEFAULT 0.6, created_at TEXT DEFAULT (datetime('now','localtime')),
+  grading_policy TEXT DEFAULT '', key_points TEXT DEFAULT '[]', material TEXT DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS papers (
   id INTEGER PRIMARY KEY, user_id INTEGER, name TEXT, exam_type TEXT, exam_date TEXT,
@@ -78,6 +79,7 @@ CREATE TABLE IF NOT EXISTS ocr_questions (
   has_figure INTEGER DEFAULT 0, cross_page INTEGER DEFAULT 0,
   bbox TEXT DEFAULT '', image_scope TEXT DEFAULT '', image_regions TEXT DEFAULT '',
   ocr_confidence REAL, status TEXT DEFAULT 'pending',
+  grading_policy TEXT DEFAULT '', key_points TEXT DEFAULT '[]', material TEXT DEFAULT '',
   created_at TEXT DEFAULT (datetime('now','localtime'))
 );
 CREATE TABLE IF NOT EXISTS mistakes (
@@ -111,7 +113,7 @@ CREATE TABLE IF NOT EXISTS practices (
 CREATE TABLE IF NOT EXISTS practice_records (
   id INTEGER PRIMARY KEY, user_id INTEGER, practice_id INTEGER, question_id INTEGER,
   answer TEXT, correct INTEGER, self_eval TEXT, duration INTEGER,
-  created_at TEXT
+  needs_grade INTEGER DEFAULT 0, created_at TEXT
 );
 CREATE TABLE IF NOT EXISTS question_favorites (
   id INTEGER PRIMARY KEY, user_id INTEGER, question_id INTEGER,
@@ -232,7 +234,18 @@ def _ensure_columns(c):
             "selections": "TEXT DEFAULT '[]'",
             "crop_only": "INTEGER DEFAULT 0",
         },
+        "questions": {
+            "grading_policy": "TEXT DEFAULT ''",
+            "key_points": "TEXT DEFAULT '[]'",
+            "material": "TEXT DEFAULT ''",
+        },
+        "practice_records": {
+            "needs_grade": "INTEGER DEFAULT 0",
+        },
         "ocr_questions": {
+            "grading_policy": "TEXT DEFAULT ''",
+            "key_points": "TEXT DEFAULT '[]'",
+            "material": "TEXT DEFAULT ''",
             "paper_image_url": "TEXT DEFAULT ''",
             "paper_image_urls": "TEXT DEFAULT ''",
             "has_figure": "INTEGER DEFAULT 0",
@@ -242,6 +255,7 @@ def _ensure_columns(c):
             "image_regions": "TEXT DEFAULT ''",
         },
         "mistakes": {
+            "grading_policy": "TEXT DEFAULT ''",
             "image_url": "TEXT DEFAULT ''",
             "paper_image_url": "TEXT DEFAULT ''",
             "paper_image_urls": "TEXT DEFAULT ''",

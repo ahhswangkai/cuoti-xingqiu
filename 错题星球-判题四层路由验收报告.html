@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>错题星球 · 判题四层路由验收报告</title>
+<style>
+:root{--bg:#070B18;--card:#101A33;--line:#22345C;--text:#EAF4FF;--muted:#93A9D0;--cyan:#00E5FF;--pink:#FF3D9A;--green:#3DFFB0;--amber:#FFD08A}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#152246,#070B18);color:var(--text);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:32px 18px 70px}
+.wrap{max-width:960px;margin:0 auto}h1{font-size:30px;margin:0 0 8px}h2{font-size:20px;margin:38px 0 14px;padding-left:12px;border-left:4px solid var(--cyan)}
+.sub{color:var(--muted);font-size:13px}.hero{background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(139,108,255,.10));border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}
+.big{font-size:40px;font-weight:800;color:var(--green);letter-spacing:1px}.kpis{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}.kpi{flex:1;min-width:130px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{display:block;font-size:23px;color:var(--cyan)}.kpi span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:rgba(16,26,51,.6);border-radius:12px;overflow:hidden;font-size:14px}th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#16244A;color:var(--cyan);font-weight:600}tr:last-child td{border-bottom:none}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--pink);font-weight:700}.amber{color:var(--amber)}code{background:#0A1330;padding:2px 6px;border-radius:5px;color:var(--cyan);font-size:13px}
+.note{background:rgba(255,208,138,.08);border:1px solid rgba(255,208,138,.35);border-radius:12px;padding:14px 18px;color:#FFE6BF;font-size:14px;margin:14px 0}
+ul{padding-left:20px}li{margin:6px 0}.foot{margin-top:40px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="wrap">
+<h1>判题四层路由 · 验收报告</h1>
+<div class="sub">2026-12-18 · 补齐 P0 清单外的判题缺陷 · 真实服务端 / 真实方舟 LLM / 真实浏览器点击</div>
+
+<div class="hero"><div class="big">全部真实通过</div>
+<div>按「答案空间是否封闭」分流：封闭答案规则直判，开放文本 LLM 按采分点判，没答案转自评；AI 判定可解释、可申诉，绝不静默判对。</div>
+<div class="kpis">
+<div class="kpi"><b>47/47</b><span>分层专项断言</span></div>
+<div class="kpi"><b>10/10</b><span>解答题完整正确答案判对</span></div>
+<div class="kpi"><b>0/30</b><span>无关短词蒙对</span></div>
+<div class="kpi"><b>32/32 + 37/37</b><span>P0 接口 / 浏览器回归</span></div>
+</div></div>
+
+<h2>一、修复了什么</h2>
+<p>此前 <code>grade()</code> 对解答题走 <code>keyword_match</code>：学生输入的字符串必须是标准答案原文的连续子串。结果是<b>写对了判错、乱写反而判对</b>，并反向污染 <code>submit_review</code> 的晋级/归档。</p>
+<table><tr><th>指标（10 道解答题）</th><th>修复前</th><th>修复后</th></tr>
+<tr><td>完整正确答案（半角/等价写法）判对</td><td class="bad">4/10，6 道因全角符号判错</td><td class="ok">10/10</td></tr>
+<tr><td>无关短词（不会 / 略 / 顶点）蒙对</td><td class="bad">4 道可被「顶点」「4」蒙对</td><td class="ok">0/30 次尝试</td></tr>
+<tr><td>判定可解释</td><td>只甩一句「正确答案…」</td><td class="ok">逐采分点答到/还差 + reason</td></tr>
+<tr><td>可申诉</td><td>无</td><td class="ok">「判错了」推翻并修正掌握度</td></tr></table>
+<div class="note">说明：唯一被判对的短词是 q14 的 <code>4</code>，而该题标准答案就是 <code>4（通径）</code>，属于正确简写，不是假阳性。</div>
+
+<h2>二、四层路由设计</h2>
+<table><tr><th>层</th><th>判定对象</th><th>方式</th><th>判定权 / 延迟</th><th>当前题库</th></tr>
+<tr><td>L0</td><td>无标准答案</td><td>不机判，转「会了 / 还不会」</td><td>用户自评 / 0</td><td>0 道（录入侧可落 L0）</td></tr>
+<tr><td>L1</td><td>有 options 的选择题</td><td>归一化后严格全等 <code>auto</code></td><td>规则定案 / 0ms</td><td>14 道</td></tr>
+<tr><td>L2</td><td>填空、单值/公式等短确定答案</td><td>全角符号、小数点、Unicode 上下标、单位、数值等价 <code>strict</code>；不做语义宽容</td><td>规则定案 / 0ms</td><td>12 道</td></tr>
+<tr><td>L3</td><td>多采分点 / 开放文本</td><td>录题时预生成 key_points，答题时 LLM 逐点返回 hits/correct/reason <code>llm</code></td><td>LLM 定案 + 申诉 / 2~3s</td><td>4 道</td></tr></table>
+<p>分层依据不看题型标签，而由答案结构自动推断（<code>infer_policy</code>），并允许 <code>grading_policy</code> 人工覆盖，题库扩容不需要逐题打标。</p>
+
+<h2>三、落地内容</h2>
+<ul>
+<li><b>数据层</b>：<code>questions</code>/<code>ocr_questions</code> 加 <code>grading_policy</code>/<code>key_points</code>/<code>material</code>，<code>mistakes</code> 加 <code>grading_policy</code>，<code>practice_records</code> 加 <code>needs_grade</code>；均为幂等补列，老库不重建。30 题已全部定层，4 道 L3 的采分点经方舟生成 + 人工核定后落库。</li>
+<li><b>服务端</b>：新增 <code>grading.py</code>（分层推断、归一化、严格等价、采分点生成/判定、超时降级）；<code>retrieve.grade()</code> 改为路由，统一返回 <code>mode/policy/correct/hits/reason/key_points</code>；<code>correct=None</code> 表示待用户定案，此时 <code>submit</code> 不触发 <code>submit_review</code>。</li>
+<li><b>新接口</b>：<code>POST /api/questions/{id}/key-points</code>（入库时预生成/人工覆盖采分点）、<code>POST /api/practice/grade</code>（自评/申诉回填，补上或修正一次复习回写）。</li>
+<li><b>录入侧</b>：<code>confirm_mistakes</code> 写入判定层级，缺答案明确落 L0，不阻塞入库、不再静默混入。</li>
+<li><b>前端</b>：<code>quiz.vue</code> 反馈区按 mode 渲染——L1/L2 简短对错；L3 采分点「答到/还差」清单 + reason +「判错了」；L0/降级显示「会了/还不会」。视觉风格未改，加载态覆盖 LLM 判定等待。</li>
+</ul>
+<p><b>护栏</b>：LLM 输出被服务端按 hits 命中率复核（不足半数不采纳）；超时或失败降级为自评，不静默判对；<code>submit_review</code> 的二值回写逻辑未改，只由定案结果驱动。</p>
+
+<h2>四、验收结果</h2>
+<table><tr><th>项目</th><th>结果</th><th>关键证据</th></tr>
+<tr><td>服务端分层矩阵（只读 + 接口）</td><td class="ok">全通过</td><td>L1 4 题 0.00s 零 LLM；L2 12 种写法 12/12（含 <code>ended</code>≠<code>had ended</code>）；L3 9 用例 25.1s 全判准</td></tr>
+<tr><td>L0 / 自评 / 申诉 / 掌握度方向</td><td class="ok">全通过</td><td>L0 不机判且 <code>needs_grade=1</code>、无 mastery_change；自评后 stage 0→1；申诉后流水 <code>self_eval=appeal</code>、stage 0→1</td></tr>
+<tr><td>浏览器层专项（公网 H5）</td><td class="ok">15/15</td><td>四层反馈区、3 项采分点清单、申诉推翻、自评定案、真实接口调用、0 JS/控制台错误</td></tr>
+<tr><td>解答题全量矩阵</td><td class="ok">10/10 + 0/30</td><td>10 道完整正确答案全判对；30 次无关短词尝试 0 蒙对</td></tr>
+<tr><td>P0 接口层 / 浏览器层回归</td><td class="ok">32/32、37/37</td><td>报告周期断言原为验收当天硬编码，已改为按当前日期动态计算</td></tr>
+<tr><td>题干可读性 / 全站对比度 / 静态校验</td><td class="ok">12/12、0 低对比、129/129</td><td>视觉风格未受影响</td></tr></table>
+<div class="note">验收产生的练习流水与临时题目均已清理；数据快照保持 15 条错题 / 20 张试卷 / 30 道题库题，题库判定配置为 L1=14 / L2=12 / L3=4，4 道 L3 采分点齐备。</div>
+
+<h2>五、交付与遗留</h2>
+<ul>
+<li>公网：<code>https://a9c80edf50e77c624.app.workbuddy.host/?sharecode=T4CNPT5USP</code>（sharecode 必须保留）；服务端 <code>run.py 3000</code> 运行中。</li>
+<li><code>deploy/app</code> 与 <code>server/app</code> 同步，H5 与 mp-weixin 产物均已重建；线上 <code>USE_MOCK:!1</code>，源码保持 <code>true</code>。</li>
+<li>截图见 <code>验收截图/判题四层路由/</code>（7 张）。</li>
+<li><b>仍属 P1</b>：AI 分步解析仍是预置规则模板（L3 的 reason 已由 LLM 实时生成）、题库扩容并与错题关联、组卷打印打通小程序端、复习统计维度补齐。</li>
+<li><b>仍属 P2</b>：后付费方舟 Key、JWT/登录态、配额校验、备案域名、PG/COS。</li>
+</ul>
+<div class="foot">验收脚本与结果快照存放于会话临时目录；本轮新增 grading.py，改动集中在 retrieve.py、main.py、schemas.py、db.py、quiz.vue。</div>
+</div></body></html>

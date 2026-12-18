@@ -30,8 +30,21 @@
   
         <view v-if="feedback" :class="['feedback', (feedback.cls)]">
           <view class="bold">{{feedback.title}}</view>
-          <view>{{feedback.analysis}}</view>
+          <view v-if="feedback.points.length" class="kp-list">
+            <view v-for="(p, pi) in feedback.points" :key="pi" :class="['kp-item', (p.hit ? 'hit' : 'miss')]">
+              {{p.hit ? '✓' : '○'}} {{p.text}}
+            </view>
+          </view>
+          <view v-if="feedback.reason">{{feedback.reason}}</view>
+          <view v-else>{{feedback.analysis}}</view>
           <view class="tiny" style="opacity:.8;margin-top:8rpx">关联错题知识点 · 判题方式 {{feedback.mode}}</view>
+          <view v-if="feedback.correct === null" class="grade-actions">
+            <view class="btn gray" @click="selfGrade" data-v="1">会了</view>
+            <view class="btn" @click="selfGrade" data-v="0">还不会</view>
+          </view>
+          <view v-else-if="feedback.mode === 'llm'" class="grade-actions">
+            <view class="btn gray" @click="appeal">判错了</view>
+          </view>
         </view>
       </view>
   
@@ -81,6 +94,18 @@ function decorate(q) {
   });
 }
 
+function buildFeedback(r, overrideCorrect) {
+  const c = overrideCorrect === undefined ? r.correct : overrideCorrect;
+  const kps = r.key_points || [];
+  const hits = r.hits || [];
+  return Object.assign({}, r, {
+    ok: c, correct: c,
+    title: c === null ? '这题先自己核对' : (c ? '回答正确' : '答错了，正确答案：' + r.answer),
+    cls: c === null ? 'pending' : (c ? 'ok' : 'no'),
+    points: kps.map(function (p, i) { return { text: p, hit: !!hits[i] }; }),
+  });
+}
+
 export default createPage({
   data: {
     practiceId: 0, mistakeId: 0,
@@ -125,23 +150,45 @@ export default createPage({
     const answer = q.isChoice ? this.picked : this.textAnswer;
     if (!answer) { util.toast(q.isChoice ? '请先选择一个答案' : '请先填写答案'); return; }
     const that = this;
+    uni.showLoading({ title: '判定中…', mask: true });
     api.post('/practice/submit', {
       user_id: 1, practice_id: this.practiceId, question_id: q.question_id,
       answer: answer, duration: 95,
       mistake_id: this.mistakeId || undefined,
     }).then(function (r) {
+      uni.hideLoading();
       that.setData({
         answered: true,
         correctCount: that.correctCount + (r.correct ? 1 : 0),
-        feedback: Object.assign({}, r, {
-          ok: r.correct,
-          title: r.correct ? '回答正确' : '答错了，正确答案：' + r.answer,
-          cls: r.correct ? 'ok' : 'no',
-        }),
+        feedback: buildFeedback(r),
       });
-      util.toast(r.correct ? '又熟练了一点' : '已记入错题本');
-    }).catch(function () { util.toast('提交失败'); });
+      util.toast(r.correct ? '又熟练了一点'
+                 : (r.correct === null ? '请自己核对答案' : '已记入错题本'));
+    }).catch(function () { uni.hideLoading(); util.toast('提交失败'); });
   },
+
+  /** 自评 / 申诉回填：唯一可信结果落库并补一次复习回写 */
+  finalize: function (correct, reason) {
+    const that = this;
+    const q = this.current;
+    const before = this.feedback ? this.feedback.correct : null;
+    uni.showLoading({ title: '提交中…', mask: true });
+    api.post('/practice/grade', {
+      user_id: 1, practice_id: this.practiceId, question_id: q.question_id,
+      correct: correct, reason: reason, duration: 95,
+      mistake_id: this.mistakeId || undefined,
+    }).then(function () {
+      uni.hideLoading();
+      const delta = (correct ? 1 : 0) - (before ? 1 : 0);
+      that.setData({
+        correctCount: that.correctCount + delta,
+        feedback: buildFeedback(Object.assign({}, that.feedback, { correct: correct }), correct),
+      });
+      util.toast(reason === 'appeal' ? '已按你的判断修正' : '已记录');
+    }).catch(function () { uni.hideLoading(); util.toast('提交失败'); });
+  },
+  appeal: function () { this.finalize(!this.feedback.correct, 'appeal'); },
+  selfGrade: function (e) { this.finalize(ds(e, 'v') === '1', 'self_eval'); },
 
   next: function () {
     const idx = this.idx + 1;
@@ -208,6 +255,13 @@ export default createPage({
             font-size: 24rpx; line-height: 1.7; }
 .feedback.ok { background: #101A33; color: #3DFFB0; border: 2rpx solid #101A33; }
 .feedback.no { background: #101A33; color: #FF3D9A; border: 2rpx solid #2A1028; }
+.feedback.pending { background: #101A33; color: #FFE6BF; border: 2rpx solid rgba(255,208,138,.45); }
+.kp-list { display: flex; flex-direction: column; gap: 8rpx; margin: 14rpx 0; }
+.kp-item { font-size: 24rpx; padding: 8rpx 14rpx; border-radius: 12rpx; background: rgba(0,0,0,.25); }
+.kp-item.hit { color: #3DFFB0; }
+.kp-item.miss { color: #FFB0C4; }
+.grade-actions { display: flex; gap: 16rpx; margin-top: 18rpx; }
+.grade-actions .btn { flex: 1; margin: 0; }
 .quiz-actions { display: flex; gap: 16rpx; margin-top: 28rpx; }
 .qa { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8rpx;
       font-size: 24rpx; color: #93A9D0; background: #101A33; border-radius: 20rpx;

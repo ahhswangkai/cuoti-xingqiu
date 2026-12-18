@@ -27,6 +27,7 @@ from .schemas import (
     UploadPaperReq, RecognizeReq, ConfirmMistakesReq, TagUpdateReq,
     PracticeGenerateReq, SubmitAnswerReq, ReviewSubmitReq, ExportPaperReq,
     WxLoginReq, WxH5LoginReq, UploadImageReq, QuestionActionReq, SettingsUpdateReq,
+    GradeFinalizeReq, QuestionGradingReq,
 )
 from .ai_adapter import ocr, classifier, vector
 from . import ai_client
@@ -37,6 +38,7 @@ from . import stats as stats_svc
 from . import image_crop
 from . import paper_view
 from . import suggest_answer as suggest_svc
+from . import grading as grading_svc
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(BASE, "..", "static")
@@ -498,6 +500,9 @@ def confirm_mistakes(req: ConfirmMistakesReq):
         stem = it.stem or row["stem"]
         my = it.my_answer if it.my_answer is not None else row["my_answer"]
         right = it.right_answer if it.right_answer is not None else row["right_answer"]
+        # 缺标准答案的题明确落 L0，不阻塞入库，也不会静默混进判定链路
+        gp = grading_svc.infer_policy({"answer": right, "options": "[]",
+                                      "question_type": it.question_type or ""})
         cached = _OCR_TAGS.get(it.ocr_id)
         if cached and it.subject_id is None and it.kp_ids is None:
             cls = dict(cached)   # 客户端未回传标签时，沿用识别阶段的 LLM 打标结果
@@ -536,14 +541,14 @@ def confirm_mistakes(req: ConfirmMistakesReq):
         else:
             cur = c.execute("""INSERT INTO mistakes(user_id,paper_id,q_no,question_id,stem,my_answer,
                               right_answer,subject_id,kp_ids,cause,sub_cause,question_type,difficulty,
-                              mastery,error_count,note,fingerprint,
+                              mastery,error_count,note,fingerprint,grading_policy,
                               image_url,paper_image_url,paper_image_urls,has_figure,cross_page,
                               image_scope,image_regions,
                               created_at,updated_at)
-                              VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?, '未掌握',1,?,?,?,?,?,?,?,?,?,?,?)""",
+                              VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?, '未掌握',1,?,?,?,?,?,?,?,?,?,?,?,?)""",
                             (req.user_id, req.paper_id, row["q_no"], None, stem, my, right,
                              subject, jdump(kps), cause, cls["sub_cause"], qtype, diff,
-                             note, _fingerprint(stem),
+                             note, _fingerprint(stem), gp,
                              rd.get("image_url") or "", rd.get("paper_image_url") or "",
                              rd.get("paper_image_urls") or "[]",
                              int(rd.get("has_figure") or 0), int(rd.get("cross_page") or 0),
@@ -554,7 +559,8 @@ def confirm_mistakes(req: ConfirmMistakesReq):
             created.append({"mistake_id": mid, "q_no": row["q_no"], "plan_id": plan_id,
                             "tags": {"subject_id": subject, "kp_ids": kps, "cause": cause,
                                      "question_type": qtype, "difficulty": diff}})
-        c.execute("UPDATE ocr_questions SET status='confirmed' WHERE id=?", (it.ocr_id,))
+        c.execute("UPDATE ocr_questions SET status='confirmed', grading_policy=? WHERE id=?",
+                  (gp, it.ocr_id))
     c.execute("UPDATE papers SET status='confirmed' WHERE id=?", (req.paper_id,))
     c.commit()
     c.close()
@@ -829,21 +835,75 @@ def practice_detail(practice_id: int):
 
 @app.post("/api/practice/submit")
 def practice_submit(req: SubmitAnswerReq):
-    """判题 + 记录流水 + 可选回写错题掌握度。"""
+    """分层判题 + 记录流水；只有定案的判定才回写错题掌握度。"""
     c = get_conn()
     g = retrieve_svc.grade(c, req.question_id, req.answer, req.self_eval)
     if not g:
         c.close(); fail("题目不存在", 404)
+    graded = g["correct"] is not None
     c.execute("""INSERT INTO practice_records(user_id,practice_id,question_id,answer,correct,
-                 self_eval,duration,created_at) VALUES(?,?,?,?,?,?,?,?)""",
+                 self_eval,duration,needs_grade,created_at) VALUES(?,?,?,?,?,?,?,?,?)""",
               (req.user_id, req.practice_id, req.question_id, req.answer,
-               1 if g["correct"] else 0, req.self_eval, req.duration, dstr(today())))
+               1 if g["correct"] else 0, req.self_eval, req.duration,
+               0 if graded else 1, dstr(today())))
     mastery_change = None
-    if req.mistake_id:
-        mastery_change = review_svc.submit_review(c, req.user_id, req.mistake_id, g["correct"],
-                                                  req.self_eval, req.duration)
+    if req.mistake_id and graded:
+        mastery_change = review_svc.submit_review(c, req.user_id, req.mistake_id,
+                                                  bool(g["correct"]), req.self_eval, req.duration)
     c.commit(); c.close()
-    return ok({**g, "mastery_change": mastery_change}, "判题完成")
+    return ok({**g, "mastery_change": mastery_change},
+              "判题完成" if graded else "请自己核对答案")
+
+
+@app.post("/api/practice/grade")
+def practice_grade_finalize(req: GradeFinalizeReq):
+    """自评 / 申诉回填：唯一可信结果落库，并补上（或修正）一次复习回写。"""
+    c = get_conn()
+    rec = c.execute("""SELECT * FROM practice_records
+                       WHERE user_id=? AND practice_id=? AND question_id=?
+                       ORDER BY id DESC LIMIT 1""",
+                    (req.user_id, req.practice_id, req.question_id)).fetchone()
+    if not rec:
+        c.close(); fail("未找到答题记录", 404)
+    old, pending = rec["correct"], rec["needs_grade"]
+    new = 1 if req.correct else 0
+    changed = bool(pending or old != new)
+    c.execute("""UPDATE practice_records SET correct=?, self_eval=?, needs_grade=0 WHERE id=?""",
+              (new, req.reason or "", rec["id"]))
+    mastery_change = None
+    if req.mistake_id and changed:
+        mastery_change = review_svc.submit_review(c, req.user_id, req.mistake_id,
+                                                  req.correct, req.reason, req.duration)
+    c.commit(); c.close()
+    return ok({"correct": req.correct, "reason": req.reason, "corrected": changed,
+               "mastery_change": mastery_change},
+              "已按你的判断修正" if changed else "判定未变化")
+
+
+@app.post("/api/questions/{qid}/key-points")
+def prepare_question_grading(qid: int, req: QuestionGradingReq):
+    """入库时一次性预生成采分点并定层；支持人工核定后覆盖（运行时不现拆）。"""
+    c = get_conn()
+    q = c.execute("SELECT * FROM questions WHERE id=?", (qid,)).fetchone()
+    if not q:
+        c.close(); fail("题目不存在", 404)
+    policy = req.grading_policy or grading_svc.infer_policy(q, q["grading_policy"] or None)
+    pts, need_material = [], False
+    generated = False
+    if req.key_points is not None:
+        pts = [str(x).strip() for x in req.key_points if str(x).strip()]
+    elif policy == "L3":
+        generated = True
+        pts, need_material = grading_svc.generate_key_points(
+            q["stem"], q["answer"], q["question_type"] or "")
+    material = req.material if req.material is not None else (q["material"] or "")
+    c.execute("""UPDATE questions SET grading_policy=?, key_points=?, material=? WHERE id=?""",
+              (policy, jdump(pts), material, qid))
+    c.commit(); c.close()
+    return ok({"question_id": qid, "grading_policy": policy, "key_points": pts,
+               "generated": generated, "material_needed": need_material,
+               "material": material},
+              "采分点已生成，建议人工核对" if generated else "判定配置已保存")
 
 
 @app.get("/api/questions")
